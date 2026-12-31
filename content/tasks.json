@@ -1,0 +1,320 @@
+[
+  {
+    "id": "1.1",
+    "name": "Progettare la soluzione",
+    "notes": [
+      "Amazon Bedrock",
+      "Amazon SageMaker"
+    ],
+    "scenario": "Scegliere una soluzione con un vincolo di latenza e uno di gestione del modello. Definire come provarla.",
+    "skills": [
+      "1.1.1",
+      "1.1.2",
+      "1.1.3"
+    ]
+  },
+  {
+    "id": "1.2",
+    "name": "Scegliere e configurare il modello",
+    "notes": [
+      "Dynamic Model Selection",
+      "Model Inference Parameters"
+    ],
+    "scenario": "Confrontare due modelli sugli stessi input usando qualità, costo e latenza.",
+    "skills": [
+      "1.2.1",
+      "1.2.2",
+      "1.2.3",
+      "1.2.4"
+    ]
+  },
+  {
+    "id": "1.3",
+    "name": "Validare e preparare i dati",
+    "notes": [
+      "AWS Glue Data Quality",
+      "Data Processing & Transformation"
+    ],
+    "scenario": "Gestire record incompleti prima dell’indicizzazione senza perdere le righe valide.",
+    "skills": [
+      "1.3.1",
+      "1.3.2",
+      "1.3.3",
+      "1.3.4"
+    ]
+  },
+  {
+    "id": "1.4",
+    "name": "Progettare l’archivio vettoriale",
+    "notes": [
+      "Data Storage Selection",
+      "Aurora pgvector"
+    ],
+    "scenario": "Confrontare due archivi per un team che usa già PostgreSQL e richiede filtri sui metadati.",
+    "skills": [
+      "1.4.1",
+      "1.4.2",
+      "1.4.3",
+      "1.4.4",
+      "1.4.5"
+    ]
+  },
+  {
+    "id": "1.5",
+    "name": "Progettare il recupero dei documenti",
+    "notes": [
+      "Hybrid Search",
+      "Bedrock Knowledge Bases"
+    ],
+    "scenario": "Confrontare ricerca ibrida, filtri e riordino dei risultati per codici prodotto e richieste in linguaggio naturale.",
+    "skills": [
+      "1.5.1",
+      "1.5.2",
+      "1.5.3",
+      "1.5.4",
+      "1.5.5",
+      "1.5.6"
+    ]
+  },
+  {
+    "id": "1.6",
+    "name": "Gestire i prompt",
+    "notes": [
+      "Prompt Engineering",
+      "Bedrock Prompt Management"
+    ],
+    "scenario": "Versionare un prompt e definire una prova di regressione prima del rilascio.",
+    "skills": [
+      "1.6.1",
+      "1.6.2",
+      "1.6.3",
+      "1.6.4",
+      "1.6.5",
+      "1.6.6"
+    ]
+  },
+  {
+    "id": "2.1",
+    "name": "Integrare agenti e strumenti",
+    "notes": [
+      "Bedrock Agents",
+      "AWS Step Functions"
+    ],
+    "scenario": "Progettare un rimborso con una fase esplorativa e una fase che richiede approvazione umana.",
+    "skills": [
+      "2.1.1",
+      "2.1.2",
+      "2.1.3",
+      "2.1.4",
+      "2.1.5",
+      "2.1.6",
+      "2.1.7"
+    ]
+  },
+  {
+    "id": "2.2",
+    "name": "Distribuire i modelli",
+    "notes": [
+      "Bedrock Custom Model Import",
+      "Amazon SageMaker"
+    ],
+    "scenario": "Confrontare due opzioni di rilascio per un modello personalizzato con picchi di traffico.",
+    "skills": [
+      "2.2.1",
+      "2.2.2",
+      "2.2.3"
+    ]
+  },
+  {
+    "id": "2.3",
+    "name": "Integrare sistemi aziendali",
+    "notes": [
+      "Cross-Account Access",
+      "Data Compliance & Residency"
+    ],
+    "scenario": "Disegnare i confini di accesso per due account e dati soggetti a vincoli geografici.",
+    "skills": [
+      "2.3.1",
+      "2.3.2",
+      "2.3.3",
+      "2.3.4",
+      "2.3.5"
+    ]
+  },
+  {
+    "id": "2.4",
+    "name": "Integrare le API dei modelli",
+    "notes": [
+      "Model Response Streaming",
+      "Exponential Backoff"
+    ],
+    "scenario": "Gestire errori temporanei e interruzioni durante una risposta in streaming.",
+    "skills": [
+      "2.4.1",
+      "2.4.2",
+      "2.4.3",
+      "2.4.4"
+    ]
+  },
+  {
+    "id": "2.5",
+    "name": "Integrare applicazioni e strumenti di sviluppo",
+    "notes": [
+      "Amazon Q Developer",
+      "AWS API Gateway"
+    ],
+    "scenario": "Aggiungere un assistente a un prodotto esistente. Distinguere il percorso utente dagli strumenti per chi sviluppa.",
+    "skills": [
+      "2.5.1",
+      "2.5.2",
+      "2.5.3",
+      "2.5.4",
+      "2.5.5",
+      "2.5.6"
+    ]
+  },
+  {
+    "id": "3.1",
+    "name": "Controllare input e output",
+    "notes": [
+      "Bedrock Guardrails",
+      "RAG Grounding"
+    ],
+    "scenario": "Separare i test per contenuti vietati dalle verifiche sul supporto delle fonti.",
+    "skills": [
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4",
+      "3.1.5"
+    ]
+  },
+  {
+    "id": "3.2",
+    "name": "Proteggere dati e accessi",
+    "notes": [
+      "IAM for ML Workloads",
+      "Data Security & Governance"
+    ],
+    "scenario": "Limitare l’accesso ai documenti per reparto ed evitare dati personali nei log.",
+    "skills": [
+      "3.2.1",
+      "3.2.2",
+      "3.2.3"
+    ]
+  },
+  {
+    "id": "3.3",
+    "name": "Governance e conformità",
+    "notes": [
+      "AWS CloudTrail",
+      "Organization-Wide Access Control"
+    ],
+    "scenario": "Definire quali evidenze conservare per ricostruire una modifica di configurazione.",
+    "skills": [
+      "3.3.1",
+      "3.3.2",
+      "3.3.3",
+      "3.3.4"
+    ]
+  },
+  {
+    "id": "3.4",
+    "name": "Applicare i principi di IA responsabile",
+    "notes": [
+      "Responsible AI",
+      "SageMaker Clarify"
+    ],
+    "scenario": "Indagare differenze nella qualità delle risposte fra gruppi di utenti e comunicarne i limiti.",
+    "skills": [
+      "3.4.1",
+      "3.4.2",
+      "3.4.3"
+    ]
+  },
+  {
+    "id": "4.1",
+    "name": "Ottimizzare i costi",
+    "notes": [
+      "Model Routing & Cascading",
+      "Caching Strategies in Gen AI"
+    ],
+    "scenario": "Confrontare costo per risposta utile e rischio di servire una risposta obsoleta.",
+    "skills": [
+      "4.1.1",
+      "4.1.2",
+      "4.1.3",
+      "4.1.4"
+    ]
+  },
+  {
+    "id": "4.2",
+    "name": "Ottimizzare le prestazioni",
+    "notes": [
+      "On-Demand vs Provisioned Throughput",
+      "Model Response Streaming"
+    ],
+    "scenario": "Distinguere tempo al primo token e tempo totale con traffico variabile.",
+    "skills": [
+      "4.2.1",
+      "4.2.2",
+      "4.2.3",
+      "4.2.4",
+      "4.2.5",
+      "4.2.6"
+    ]
+  },
+  {
+    "id": "4.3",
+    "name": "Monitorare l’applicazione",
+    "notes": [
+      "Amazon CloudWatch",
+      "X-Ray"
+    ],
+    "scenario": "Impostare un allarme e isolare la componente che introduce latenza.",
+    "skills": [
+      "4.3.1",
+      "4.3.2",
+      "4.3.3",
+      "4.3.4",
+      "4.3.5",
+      "4.3.6"
+    ]
+  },
+  {
+    "id": "5.1",
+    "name": "Valutare la qualità",
+    "notes": [
+      "Evaluation Metrics",
+      "Model Evaluation Strategy"
+    ],
+    "scenario": "Preparare un insieme di casi che misuri separatamente recupero e fedeltà della risposta.",
+    "skills": [
+      "5.1.1",
+      "5.1.2",
+      "5.1.3",
+      "5.1.4",
+      "5.1.5",
+      "5.1.6",
+      "5.1.7",
+      "5.1.8",
+      "5.1.9"
+    ]
+  },
+  {
+    "id": "5.2",
+    "name": "Diagnosticare i guasti",
+    "notes": [
+      "RAG Troubleshooting",
+      "Bedrock Knowledge Bases"
+    ],
+    "scenario": "Distinguere un indice vuoto da un recupero impreciso e scegliere quale evidenza raccogliere prima.",
+    "skills": [
+      "5.2.1",
+      "5.2.2",
+      "5.2.3",
+      "5.2.4",
+      "5.2.5"
+    ]
+  }
+]

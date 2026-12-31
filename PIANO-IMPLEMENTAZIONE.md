@@ -2,11 +2,13 @@
 
 **Obiettivo** · Preparare la certificazione AWS Certified Generative AI Developer – Professional (AIP-C01) con sessioni di studio che partono dalle note Obsidian e terminano con un esercizio, una spiegazione e un ripasso programmato.
 
+**Stato** · M0–M4 implementate nella versione locale. [Avvio e test](README.md) · [Bacheca](ROADMAP.md)
+
 **Prima consegna** · Aprire una nota su RAG, rispondere a cinque domande, ritrovare un errore dopo il riavvio e tornare al paragrafo che lo spiega. Questo percorso permette di provare l’app mentre si completa la libreria.
 
 [Apri la matrice dei 20 obiettivi, con note ed esercizi](MATRICE-AIP-C01.md)
 
-## 1. Tempi e priorità
+## 1. Stime iniziali e priorità
 
 Stima per una persona che dedica **10 ore alla settimana** al progetto, incluse la scrittura e la verifica dei contenuti. Le ore di studio personale sono escluse. Le fasi sono sequenziali fino a M4. Ricalibrare le stime dopo aver misurato il tempo necessario per le prime cinque domande.
 
@@ -23,7 +25,7 @@ Il primo percorso è previsto nella **seconda settimana**. La versione locale co
 ## 2. Scelte di progetto
 
 - **Esperienza personale e locale.** Interfaccia e spiegazioni in italiano, domande in inglese. Dopo l’installazione, lettura, quiz e ripassi funzionano senza rete e senza credenziali AWS. I collegamenti esterni alle fonti richiedono rete.
-- **Interfaccia.** Next.js con TypeScript e Tailwind. Sei viste progressivamente disponibili a partire dal lettore e dai quiz, poi libreria, percorso, flashcard e riepilogo con statistiche.
+- **Interfaccia.** Next.js con TypeScript e Tailwind. Oggi, Percorso, Libreria, Quiz, Flashcard, Cronologia, Statistiche e Impostazioni.
 - **Logica e dati.** FastAPI in Python gestisce importazione, correzione, pianificazione e statistiche. SQLite conserva indice di ricerca, contenuti versionati e attività in tabelle separate. Il browser accede ai dati tramite API locali.
 - **Sorgente in sola lettura.** Configurare `VAULT_PATH` con il percorso assoluto della cartella `obsidian-vault` sul proprio computer. Limitare la scansione ai Markdown interni a questa cartella. Escludere directory nascoste e collegamenti simbolici esterni. Le correzioni dei riferimenti restano nel progetto.
 - **Organizzazione prevista.** `frontend/` per la UI, `backend/` per API e test, `content/` per alias, mappature, quiz e carte, `data/` per database e backup locali. Escludere da Git dati personali, segreti e copie del vault. Conservare attribuzione e provenienza secondo il [README del repository](https://github.com/agentslx/AWS-Generative-AI-Resources/blob/6faa4822a16d4faaeeaf01642973af459afb98e0/README.md).
@@ -33,20 +35,20 @@ Il primo percorso è previsto nella **seconda settimana**. La versione locale co
 ### M0 · Avviare il progetto
 
 - [x] **M0.0** Inizializzare il repository con piano, matrice e README.
-- [ ] **M0.1** Preparare dipendenze bloccate, `.env.example` e istruzioni di avvio per macOS.
-- [ ] **M0.2** Creare l’interfaccia minima, l’API di stato e la prima migrazione SQLite. Rendere disponibili i servizi solo sul computer locale.
-- [ ] **M0.3** Implementare la lettura di tre note pilota. Usare un piccolo vault di prova per i test automatici e quello reale per il collaudo in sola lettura.
+- [x] **M0.1** Preparare dipendenze bloccate, `.env.example` e istruzioni di avvio per macOS.
+- [x] **M0.2** Creare l’interfaccia minima, l’API di stato e la prima migrazione SQLite. Rendere disponibili i servizi solo sul computer locale.
+- [x] **M0.3** Implementare la lettura di tre note pilota. Usare un piccolo vault di prova per i test automatici e quello reale per il collaudo in sola lettura.
 
-**Collaudo** · Un comando documentato avvia i due servizi. L’interfaccia elenca le tre note. Un percorso errato produce un messaggio utile e lascia intatto l’indice precedente.
+**Collaudo** · Un comando documentato avvia l’interfaccia e le API su un unico server locale. L’interfaccia elenca le tre note. Un percorso errato produce un messaggio utile e lascia intatto l’indice precedente.
 
 ### M1 · Completare la prima sessione di studio
 
 Dipende da M0. Usare [Bedrock Knowledge Bases](https://github.com/agentslx/AWS-Generative-AI-Resources/blob/6faa4822a16d4faaeeaf01642973af459afb98e0/obsidian-vault/topics/services/Bedrock%20Knowledge%20Bases.md), [Hybrid Search](https://github.com/agentslx/AWS-Generative-AI-Resources/blob/6faa4822a16d4faaeeaf01642973af459afb98e0/obsidian-vault/topics/ai-practices/Hybrid%20Search.md) e [RAG Troubleshooting](https://github.com/agentslx/AWS-Generative-AI-Resources/blob/6faa4822a16d4faaeeaf01642973af459afb98e0/obsidian-vault/topics/ai-practices/RAG%20Troubleshooting.md).
 
-- [ ] **M1.1** Mostrare titoli, paragrafi, tabelle, avvisi e codice. Disattivare HTML non sicuro e caricamenti remoti automatici. Consentire il ritorno alla sezione di origine.
-- [ ] **M1.2** Scrivere e verificare tre scenari sulla scelta del metodo di ricerca e due sulla diagnosi del recupero. Usare le competenze [1.5.4](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html) e [5.2.4](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain5.html).
-- [ ] **M1.3** Implementare domande a risposta singola, correzione dopo l’invio, spiegazione delle alternative e collegamento alla nota. Salvare ogni risposta una sola volta, anche con doppio clic.
-- [ ] **M1.4** Aggiungere lo storico e l’azione «Ripassa gli errori». Conservare il tentativo originale quando si risponde di nuovo.
+- [x] **M1.1** Mostrare titoli, paragrafi, tabelle, avvisi e codice. Disattivare HTML non sicuro e caricamenti remoti automatici. Consentire il ritorno alla sezione di origine.
+- [x] **M1.2** Scrivere e verificare tre scenari sulla scelta del metodo di ricerca e due sulla diagnosi del recupero. Usare le competenze [1.5.4](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain1.html) e [5.2.4](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain5.html).
+- [x] **M1.3** Implementare domande a risposta singola, correzione dopo l’invio, spiegazione delle alternative e collegamento alla nota. Salvare ogni risposta una sola volta, anche con doppio clic.
+- [x] **M1.4** Aggiungere lo storico e l’azione «Ripassa gli errori». Conservare il tentativo originale quando si risponde di nuovo.
 
 **Collaudo** · Sbagliare intenzionalmente la domanda sui codici prodotto, completare le altre quattro correttamente e riavviare. Lo storico mostra 4/5. Dal solo errore si apre la sezione pertinente di Hybrid Search. Un nuovo tentativo corretto lascia visibile il primo risultato.
 
@@ -54,10 +56,10 @@ Dipende da M0. Usare [Bedrock Knowledge Bases](https://github.com/agentslx/AWS-G
 
 Dipende da M1. La revisione locale `6faa482` contiene 10 note principali e 87 approfondimenti. Importare dal filesystem perché le note prive di collegamenti in ingresso devono rimanere accessibili.
 
-- [ ] **M2.1** Aggiungere «Aggiorna libreria». Identificare le note con ID stabili, percorso relativo e impronta del contenuto. Gestire in transazione modifiche, rimozioni e rinomine. Per rinomine ambigue offrire una riconciliazione manuale. Conservare lo storico delle note archiviate.
-- [ ] **M2.2** Risolvere nomi, alias, ancore e separatori nelle tabelle. Ignorare le sequenze simili a link nei blocchi di codice. Registrare destinazioni mancanti e ambigue in un rapporto. Provare gli alias `CloudWatch → Amazon CloudWatch` e `IAM → IAM for ML Workloads`.
-- [ ] **M2.3** Indicizzare titoli, sezioni e testo con SQLite FTS5. Mostrare ricerca, filtri per categoria e dominio, preferiti, stato di lettura e ultima nota visitata.
-- [ ] **M2.4** Creare un percorso per dominio a partire dalla matrice. Consentire più obiettivi per nota e una sezione «Da classificare». Mostrare esplicitamente le competenze ancora prive di esercizi.
+- [x] **M2.1** Aggiungere «Aggiorna libreria». Identificare le note con ID stabili, percorso relativo e impronta del contenuto. Gestire in transazione modifiche, rimozioni e rinomine. Per rinomine ambigue offrire una riconciliazione manuale. Conservare lo storico delle note archiviate.
+- [x] **M2.2** Risolvere nomi, alias, ancore e separatori nelle tabelle. Ignorare le sequenze simili a link nei blocchi di codice. Registrare destinazioni mancanti e ambigue in un rapporto. Provare gli alias `CloudWatch → Amazon CloudWatch` e `IAM → IAM for ML Workloads`.
+- [x] **M2.3** Indicizzare titoli, sezioni e testo con SQLite FTS5. Mostrare ricerca, filtri per categoria e dominio, preferiti, stato di lettura e ultima nota visitata.
+- [x] **M2.4** Creare un percorso per dominio a partire dalla matrice. Consentire più obiettivi per nota e una sezione «Da classificare». Mostrare esplicitamente le competenze ancora prive di esercizi.
 
 **Collaudo** · Sul vault di riferimento compaiono 97 note anche dopo due importazioni. La ricerca trova «Amazon Q Developer» e «Hybrid Search». Una modifica nel vault di prova aggiorna il testo senza perdere preferiti o tentativi. I file sorgente rimangono invariati.
 
@@ -67,10 +69,10 @@ Dipende da M1. La revisione locale `6faa482` contiene 10 note principali e 87 ap
 
 Dipende da M2 per i collegamenti alle fonti. La scrittura può iniziare dopo M1.
 
-- [ ] **M3.1** Aggiungere 20 domande alle 5 del prototipo seguendo la [matrice](MATRICE-AIP-C01.md). Distribuzione D1–D5 prevista di **8, 6, 5, 3, 3**. Creare 25 flashcard sulle decisioni e sugli errori ricorrenti.
-- [ ] **M3.2** Supportare risposta multipla con confronto dell’intero insieme selezionato. Aggiungere filtri per dominio, obiettivo ed errori precedenti. Mescolare le opzioni preservandone gli ID.
-- [ ] **M3.3** Introdurre gli stati «bozza», «verificata», «da rivedere». Per ogni domanda richiedere competenza, risposta, motivazione per ogni alternativa, nota e sezione, URL tecnico AWS, data di verifica e versione. Segnalare le modifiche alla fonte e sospendere i quesiti da ricontrollare.
-- [ ] **M3.4** Verificare anche le carte e distinguere i suggerimenti mnemonici dalle regole tecniche. Scrivere casi originali. Escludere le banche dati proprietarie.
+- [x] **M3.1** Aggiungere 20 domande alle 5 del prototipo seguendo la [matrice](MATRICE-AIP-C01.md). Distribuzione D1–D5 prevista di **8, 6, 5, 3, 3**. Creare 25 flashcard sulle decisioni e sugli errori ricorrenti.
+- [x] **M3.2** Supportare risposta multipla con confronto dell’intero insieme selezionato. Aggiungere filtri per dominio, obiettivo ed errori precedenti. Mescolare le opzioni preservandone gli ID.
+- [x] **M3.3** Introdurre gli stati «bozza», «verificata», «da rivedere». Per ogni domanda richiedere competenza, risposta, motivazione per ogni alternativa, nota e sezione, URL tecnico AWS, data di verifica e versione. Segnalare le modifiche alla fonte e sospendere i quesiti da ricontrollare.
+- [x] **M3.4** Verificare anche le carte e distinguere i suggerimenti mnemonici dalle regole tecniche. Scrivere casi originali. Escludere le banche dati proprietarie.
 
 **Collaudo** · I 20 obiettivi hanno almeno un quesito verificato ciascuno. Nessuna bozza appare in sessione. Una risposta multipla parziale è errata. La revisione di una domanda conserva testo e risultato dei tentativi precedenti.
 
@@ -78,10 +80,10 @@ Dipende da M2 per i collegamenti alle fonti. La scrittura può iniziare dopo M1.
 
 Dipende da M3.
 
-- [ ] **M4.1** Integrare una libreria FSRS per le flashcard. Salvare valutazione, stato e prossima scadenza. Provare il calcolo con orologio simulato, inclusi i cambi di giorno.
-- [ ] **M4.2** Comporre «Oggi» entro un limite di tempo configurabile. Dare precedenza alle carte scadute, poi agli errori e agli obiettivi mai esercitati. Usare i pesi di dominio per ordinare attività di pari priorità. Consentire di rinviare una proposta.
-- [ ] **M4.3** Separare note lette, obiettivi esercitati, accuratezza al primo tentativo e ripassi. Mostrare numeratore e denominatore. Con zero risposte visualizzare «Da esercitare». Con pochi dati evitare classifiche di preparazione.
-- [ ] **M4.4** Aggiungere esportazione e ripristino versionati dei dati personali. Documentare avvio, aggiornamento del vault, recupero dei dati e limiti della versione.
+- [x] **M4.1** Integrare una libreria FSRS per le flashcard. Salvare valutazione, stato e prossima scadenza. Provare il calcolo con orologio simulato, inclusi i cambi di giorno.
+- [x] **M4.2** Comporre «Oggi» entro un limite di tempo configurabile. Dare precedenza alle carte scadute, poi agli errori e agli obiettivi mai esercitati. Usare i pesi di dominio per ordinare attività di pari priorità. Consentire di rinviare una proposta.
+- [x] **M4.3** Separare note lette, obiettivi esercitati, accuratezza al primo tentativo e ripassi. Mostrare numeratore e denominatore. Con zero risposte visualizzare «Da esercitare». Con pochi dati evitare classifiche di preparazione.
+- [x] **M4.4** Aggiungere esportazione e ripristino versionati dei dati personali. Documentare avvio, aggiornamento del vault, recupero dei dati e limiti della versione.
 
 **Collaudo di rilascio** · A rete disattivata completare una sessione da 20 minuti, chiudere l’app e riaprirla il giorno successivo simulato. Controllare scadenze e statistiche. Ripristinare il backup in un database vuoto, reimportare le note e confrontare tentativi, preferiti e scadenze. Prima del rilascio devono passare i test automatici M0–M4.
 

@@ -1,0 +1,1051 @@
+[
+  {
+    "id": "rag-01",
+    "task": "1.5",
+    "skill": "1.5.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Hybrid Search",
+    "section": "When to Use",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A parts assistant uses Amazon Bedrock Knowledge Bases with OpenSearch Serverless and a filterable text field. Semantic search finds similar products but often misses manuals containing the exact code PRD-9821-X. The same search must still support natural-language descriptions. What should the team test first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep semantic search and reduce the number of results.",
+        "explanation": "Ridurre i risultati può eliminare proprio il manuale cercato se compare in fondo alla lista."
+      },
+      {
+        "id": "b",
+        "text": "Set overrideSearchType to HYBRID for retrieval.",
+        "explanation": "La ricerca ibrida combina corrispondenze nel testo e somiglianza tra vettori. Misura quante volte il manuale del codice cercato compare fra i primi risultati."
+      },
+      {
+        "id": "c",
+        "text": "Use an exact phrase query as the only retrieval method.",
+        "explanation": "Una frase esatta aiuta con i codici, ma può escludere descrizioni equivalenti formulate con parole diverse."
+      },
+      {
+        "id": "d",
+        "text": "Keep retrieval unchanged and lower the generation temperature.",
+        "explanation": "La temperatura influenza la generazione della risposta. Il manuale manca già tra i documenti recuperati."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Come cercheresti sia i codici prodotto sia le descrizioni in linguaggio naturale?",
+      "back": "Prova la ricerca ibrida su un archivio compatibile. Valuta separatamente le ricerche per codice e quelle per significato."
+    }
+  },
+  {
+    "id": "rag-02",
+    "task": "1.5",
+    "skill": "1.5.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "RAG Troubleshooting",
+    "section": "Retrieval Quality Deep Dive",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "For 95% of test questions, a Bedrock knowledge base retrieves the relevant paragraph among the top 20 candidates. It rarely places it in the first three. The application can send only three paragraphs to the generator. Which change directly addresses the measured problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reduce the initial candidate set to three.",
+        "explanation": "Rimarrebbero solo i primi tre risultati del metodo che ha già mostrato il limite."
+      },
+      {
+        "id": "b",
+        "text": "Fetch 40 candidates and keep the first three in the original order.",
+        "explanation": "Più candidati possono ampliare la copertura, ma manca un secondo criterio per riposizionare quelli già trovati."
+      },
+      {
+        "id": "c",
+        "text": "Require the model to cite all three paragraphs.",
+        "explanation": "Le citazioni riguardano il testo già passato al modello. Il passaggio utile resta spesso escluso."
+      },
+      {
+        "id": "d",
+        "text": "Rerank the 20 candidates against the query and keep the best three.",
+        "explanation": "Il paragrafo utile è spesso tra i candidati. Una seconda valutazione della pertinenza può portarlo tra i tre passaggi inviati al modello."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "card": {
+      "front": "Quando è utile il reranking in una pipeline RAG?",
+      "back": "Quando il recupero include il passaggio utile ma lo posiziona troppo in basso. Il reranker riordina i candidati disponibili."
+    }
+  },
+  {
+    "id": "rag-03",
+    "task": "1.5",
+    "skill": "1.5.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Knowledge Bases",
+    "section": "Metadata",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A support portal searches several editions of the same manual. Every chunk has an indexed string attribute named edition. Users choose an edition before asking a question. Only passages for that edition may enter the candidate set. What should the application do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply an equals metadata filter using the selected edition in the retrieval request.",
+        "explanation": "Il filtro opera sul metadato già indicizzato e limita la ricerca all’edizione scelta."
+      },
+      {
+        "id": "b",
+        "text": "Append the edition to the query and use semantic similarity alone.",
+        "explanation": "Aggiungere il testo può orientare il punteggio, ma lascia in gara le altre edizioni."
+      },
+      {
+        "id": "c",
+        "text": "Rerank all editions using the original question.",
+        "explanation": "Il riordino per pertinenza può premiare un testo simile di un’edizione diversa."
+      },
+      {
+        "id": "d",
+        "text": "Ask the generator to ignore passages from the other editions.",
+        "explanation": "Il generatore riceverebbe comunque passaggi che il requisito esclude già durante la ricerca."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "card": {
+      "front": "Come limiti il recupero a una precisa versione del manuale?",
+      "back": "Usa un filtro di uguaglianza sul metadato che identifica la versione. Controlla che il campo sia indicizzato con il tipo atteso."
+    }
+  },
+  {
+    "id": "rag-04",
+    "task": "5.2",
+    "skill": "5.2.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Knowledge Bases",
+    "section": "Data Ingestion",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+    "question": "The first sync of an Amazon S3 data source returned an ingestionJobId. An unfiltered search still returns no documents, even for known titles. Which check best distinguishes an unfinished import from an import in which documents failed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check whether the generation model has enough output tokens.",
+        "explanation": "Il budget di uscita entra in gioco dopo la ricerca. Qui mancano i documenti già prima della generazione."
+      },
+      {
+        "id": "b",
+        "text": "Confirm that the documents are visible in the S3 console.",
+        "explanation": "La presenza nel bucket dimostra che esistono i file di origine. Serve anche conoscere l’esito dell’importazione."
+      },
+      {
+        "id": "c",
+        "text": "Use GetIngestionJob to inspect the job status and document statistics.",
+        "explanation": "Lo stato distingue un processo in corso da uno terminato. Le statistiche permettono di verificare quanti documenti sono stati indicizzati e quanti sono falliti."
+      },
+      {
+        "id": "d",
+        "text": "Run the same query with a larger result limit.",
+        "explanation": "Il limite modifica il numero massimo di risultati. Le due possibili cause richiedono dati sul processo di importazione."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Che cosa dimostra la ricezione di un ingestionJobId?",
+      "back": "Identifica il processo avviato. Consulta GetIngestionJob per controllare lo stato e le statistiche sui documenti prima di valutare il recupero."
+    }
+  },
+  {
+    "id": "rag-05",
+    "task": "5.2",
+    "skill": "5.2.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "RAG Troubleshooting",
+    "section": "Diagnostic Flowchart",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A regression test uses a public corpus. A known document appears for an unfiltered query. The same query returns no results when the only new condition is an equals filter with the string \"2025\". The indexed year attribute is numeric. What is the smallest diagnostic change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Increase the embedding dimensions and rebuild the index.",
+        "explanation": "Il documento viene già recuperato senza il filtro. Reindicizzare cambierebbe più variabili insieme."
+      },
+      {
+        "id": "b",
+        "text": "Repeat the query with the numeric value 2025 in the filter.",
+        "explanation": "Il campo è numerico. Usare lo stesso tipo nella condizione permette di verificare il filtro mantenendo invariato il resto della ricerca."
+      },
+      {
+        "id": "c",
+        "text": "Enable reranking after retrieval.",
+        "explanation": "Con zero candidati il riordino non ha documenti da confrontare."
+      },
+      {
+        "id": "d",
+        "text": "Add the year to the prompt while keeping the filter unchanged.",
+        "explanation": "Il filtro continua a escludere i candidati prima che il modello riceva il contesto."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Un documento scompare appena attivi un filtro. Quali dettagli controlli?",
+      "back": "Confronta chiave, valore e tipo del metadato con quelli della richiesta. Su dati di prova autorizzati varia una condizione alla volta."
+    }
+  },
+  {
+    "id": "design-01",
+    "task": "1.1",
+    "skill": "1.1.2",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Amazon Bedrock",
+    "section": "Key Features",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
+    "question": "A team needs a text chat prototype to compare quality and latency across two providers. Both selected models support Amazon Bedrock Converse. The prototype must use one message format and minimize provider-specific code. How should the team run the comparison?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Invoke each provider with its native request body using InvokeModel.",
+        "explanation": "È possibile invocare entrambi i modelli, ma occorre gestire i formati nativi dei due fornitori."
+      },
+      {
+        "id": "b",
+        "text": "Use one provider for short queries and the other for long queries.",
+        "explanation": "Due insiemi di domande diversi confonderebbero l’effetto del modello con quello della difficoltà."
+      },
+      {
+        "id": "c",
+        "text": "Replay identical cases in Converse, varying only the model ID, and compare the results.",
+        "explanation": "Converse offre un formato condiviso per i modelli compatibili. Misurare qualità e latenza sugli stessi casi consente di confrontare le prestazioni a parità di carico."
+      },
+      {
+        "id": "d",
+        "text": "Use a different prompt template and test dataset for each provider.",
+        "explanation": "Cambiare sia il prompt sia il campione rende difficile attribuire le differenze al modello."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Come confronti due modelli compatibili con Converse in un prototipo?",
+      "back": "Usa gli stessi messaggi e criteri di valutazione. Cambia il modello, ripeti le prove e confronta qualità e latenza."
+    }
+  },
+  {
+    "id": "model-01",
+    "task": "1.2",
+    "skill": "1.2.2",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Dynamic Model Selection",
+    "section": "How It Works",
+    "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/what-is-appconfig.html",
+    "question": "Two models have passed the same evaluation suite. The application already supports both. Operators must shift traffic gradually to the new model and reverse the change without deploying application code. Which design fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Choose the model at runtime with a gradual AWS AppConfig rollout.",
+        "explanation": "L’applicazione legge la configurazione aggiornata a runtime. Il rilascio graduale permette di limitare l’impatto del cambiamento e ripristinare la selezione precedente."
+      },
+      {
+        "id": "b",
+        "text": "Bake the approved model ID into each new application container.",
+        "explanation": "Cambiare la scelta richiederebbe una nuova immagine e il rilascio dei container."
+      },
+      {
+        "id": "c",
+        "text": "Write the preferred model ID in a system message sent to the old model.",
+        "explanation": "Il servizio ha già scelto il modello quando questo riceve il messaggio."
+      },
+      {
+        "id": "d",
+        "text": "Update a configuration file that each process reads only at build time.",
+        "explanation": "I processi già in esecuzione non vedrebbero la nuova selezione senza un’altra build."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "card": {
+      "front": "Come separi il rilascio di un modello da quello del codice?",
+      "back": "Leggi l’identificativo del modello da una configurazione dinamica come AWS AppConfig. Verifica prima la compatibilità e predisponi il ritorno alla versione precedente."
+    }
+  },
+  {
+    "id": "quality-01",
+    "task": "1.3",
+    "skill": "1.3.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "AWS Glue Data Quality",
+    "section": "Running Data Quality in a Glue ETL Job",
+    "source": "https://docs.aws.amazon.com/glue/latest/dg/tutorial-data-quality.html",
+    "question": "An AWS Glue ETL job prepares documents for embedding. Some records lack a product ID. Valid rows must proceed immediately and failed rows must be retained for repair. The quality rule supports row-level evaluation. Which two actions meet the requirements? (Choose TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stop the entire job on the first invalid record.",
+        "explanation": "Il blocco dell’intero lotto ritarderebbe anche i record validi."
+      },
+      {
+        "id": "b",
+        "text": "Enable row-level outcomes with data quality columns in the Evaluate Data Quality transform.",
+        "explanation": "Le colonne aggiuntive consentono di conoscere l’esito di ciascuna riga."
+      },
+      {
+        "id": "c",
+        "text": "Send the entire batch to the embedding model if its overall quality score exceeds 95%.",
+        "explanation": "Un buon punteggio aggregato può nascondere singole righe prive di identificativo."
+      },
+      {
+        "id": "d",
+        "text": "Split rows by DataQualityEvaluationResult and send failures to a quarantine location.",
+        "explanation": "Separare gli esiti consente di proseguire con le righe valide e conservare quelle da correggere."
+      },
+      {
+        "id": "e",
+        "text": "Drop all rows with null IDs before evaluation and keep only aggregate counts.",
+        "explanation": "I conteggi da soli non permettono di recuperare le righe necessarie alla correzione."
+      }
+    ],
+    "correct": [
+      "b",
+      "d"
+    ],
+    "card": {
+      "front": "Come eviti che poche righe errate fermino una pipeline di embedding?",
+      "back": "Con regole compatibili usa gli esiti per riga di Glue Data Quality. Avvia l’elaborazione dei record validi e conserva quelli falliti per la correzione."
+    }
+  },
+  {
+    "id": "vector-01",
+    "task": "1.4",
+    "skill": "1.4.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Aurora pgvector",
+    "section": "When to Use",
+    "source": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+    "question": "A team has an eligible Amazon Aurora PostgreSQL cluster and wants to store embeddings for a Bedrock knowledge base alongside its relational data. Policy rules out a separate search service. Which design meets both constraints?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replicate the relational tables into an OpenSearch Serverless collection.",
+        "explanation": "La raccolta introdurrebbe un servizio di ricerca separato."
+      },
+      {
+        "id": "b",
+        "text": "Store only the source documents in Aurora and compute all embeddings on each query.",
+        "explanation": "Ricalcolare i vettori a ogni richiesta elude il requisito di conservarli nel database."
+      },
+      {
+        "id": "c",
+        "text": "Add a full-text index to the existing document column without storing vectors.",
+        "explanation": "L’indice testuale lavora sui termini e da solo non conserva le rappresentazioni vettoriali."
+      },
+      {
+        "id": "d",
+        "text": "Enable pgvector in Aurora and configure a table with embeddings, text and metadata for the knowledge base.",
+        "explanation": "L’estensione permette di conservare e interrogare vettori in PostgreSQL. La tabella può ospitare anche il testo e i metadati associati."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "card": {
+      "front": "Quale opzione valutare se i vettori devono risiedere in un cluster Aurora PostgreSQL esistente?",
+      "back": "Verifica compatibilità e requisiti della knowledge base, poi configura pgvector e una tabella con le colonne e gli indici necessari."
+    }
+  },
+  {
+    "id": "prompt-01",
+    "task": "1.6",
+    "skill": "1.6.3",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Prompt Management",
+    "section": "Features",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-version-create.html",
+    "question": "A prompt has passed regression tests in Amazon Bedrock Prompt management. Authors must continue editing the draft while the application uses the exact template that passed. What should the release process do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Record the draft name and let production resolve its latest content.",
+        "explanation": "Un nome stabile può comunque indicare una bozza modificata dopo il collaudo."
+      },
+      {
+        "id": "b",
+        "text": "Create a version from the tested draft and pin the application to that version.",
+        "explanation": "La versione fotografa il contenuto collaudato. Le modifiche successive alla bozza rimangono separate dal riferimento di produzione."
+      },
+      {
+        "id": "c",
+        "text": "Use the live draft and set the model temperature to zero.",
+        "explanation": "La temperatura influenza il campionamento. Non congela il contenuto del prompt."
+      },
+      {
+        "id": "d",
+        "text": "Save only the model ID and a sample generated answer.",
+        "explanation": "Questi dati non identificano il testo e le variabili del template approvato."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Come continui a modificare una bozza senza cambiare il prompt già rilasciato?",
+      "back": "Crea una versione del prompt collaudato e usa quel riferimento in produzione. Per il rilascio successivo ripeti i test sulla nuova bozza."
+    }
+  },
+  {
+    "id": "agent-01",
+    "task": "2.1",
+    "skill": "2.1.6",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Agents",
+    "section": "Key Concepts",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_ActionGroupExecutor.html",
+    "question": "A Bedrock agent can answer questions about the refund policy. It must now choose between looking up an order and estimating a refund. The company already exposes both operations in an OpenAPI definition and has a Lambda handler. Which change makes the operations available to the agent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ingest the OpenAPI definition into a knowledge base for semantic retrieval.",
+        "explanation": "Il recupero può fornire una descrizione dell’API. Per eseguire un’operazione serve anche un percorso di invocazione."
+      },
+      {
+        "id": "b",
+        "text": "Add both API names to a prompt template and let the agent infer the request format.",
+        "explanation": "Il prompt può orientare la scelta, ma manca il collegamento al codice che esegue le operazioni."
+      },
+      {
+        "id": "c",
+        "text": "Add a denied topic for requests that lack an order number.",
+        "explanation": "Una regola sui contenuti non descrive i parametri delle operazioni né attiva il gestore."
+      },
+      {
+        "id": "d",
+        "text": "Define an action group with the OpenAPI schema and configure the Lambda function as its executor.",
+        "explanation": "Lo schema descrive operazioni e parametri. Il gruppo di azioni li rende disponibili all’agente e collega l’esecuzione alla funzione."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "card": {
+      "front": "Che cosa collega una decisione di un agente Bedrock alle API aziendali?",
+      "back": "Un gruppo di azioni descrive le operazioni e i parametri. L’esecuzione può essere affidata a Lambda oppure restituita all’applicazione."
+    }
+  },
+  {
+    "id": "agent-02",
+    "task": "2.1",
+    "skill": "2.1.5",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "AWS Step Functions",
+    "section": "Wait for Human Approval (Callback Pattern)",
+    "source": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+    "question": "An AI agent drafts a refund proposal. An authorized reviewer must approve it before payment. Decisions can take hours. The team uses a Step Functions Standard workflow and wants to resume the same execution without polling. What should the workflow do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use a callback task and route payment based on the verified reviewer decision returned with the task token.",
+        "explanation": "Il flusso resta sospeso in attesa della decisione. Il servizio verifica il revisore e il passaggio successivo autorizza il pagamento solo in caso di approvazione."
+      },
+      {
+        "id": "b",
+        "text": "Use a fixed Wait state and approve automatically when it expires.",
+        "explanation": "Il tempo trascorso non dimostra che un revisore abbia autorizzato il pagamento."
+      },
+      {
+        "id": "c",
+        "text": "Send a notification with a request-response task and treat delivery as approval.",
+        "explanation": "La conferma di consegna indica che il messaggio è arrivato al servizio di notifica. La decisione umana deve ancora avvenire."
+      },
+      {
+        "id": "d",
+        "text": "Ask the agent to check an approval table once a minute until the status changes.",
+        "explanation": "La lettura periodica è polling e richiede lavoro ripetuto durante l’attesa."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "card": {
+      "front": "Come sospendi un flusso Standard fino a una decisione umana?",
+      "back": "Usa il modello di callback con task token. Un servizio autorizzato comunica la decisione e il flusso verifica esplicitamente l’approvazione prima di procedere."
+    }
+  },
+  {
+    "id": "deploy-01",
+    "task": "2.2",
+    "skill": "2.2.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Amazon SageMaker",
+    "section": "Deployment Options — When to Use What",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+    "question": "A SageMaker AI summarizer takes four minutes per document. Jobs arrive in bursts and must start as capacity becomes available. Clients can submit an S3 input location and collect results later. Which deployment supports managed queuing and scaling the instance count to zero?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deploy a synchronous real-time endpoint and keep a connection open per document.",
+        "explanation": "Una connessione sincrona occupata per ogni richiesta è inadatta a questo flusso a coda con consegna differita."
+      },
+      {
+        "id": "b",
+        "text": "Run a nightly Batch Transform job over all pending requests.",
+        "explanation": "Il lotto notturno aggiunge un’attesa fino alla prossima esecuzione e richiede una logica separata per raccogliere le richieste."
+      },
+      {
+        "id": "c",
+        "text": "Use a SageMaker Asynchronous Inference endpoint and configure autoscaling with a minimum capacity of zero.",
+        "explanation": "Il servizio accoda le richieste e deposita i risultati in S3. Con la configurazione appropriata il numero di istanze può scendere a zero nei periodi inattivi."
+      },
+      {
+        "id": "d",
+        "text": "Maintain a fixed pool of real-time instances and reserve enough capacity for the largest burst.",
+        "explanation": "Le istanze fisse rimarrebbero attive anche quando la coda è vuota."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Quale modalità SageMaker si adatta a elaborazioni singole di diversi minuti con carico intermittente?",
+      "back": "Asynchronous Inference gestisce la coda e i risultati differiti. Configura l’autoscaling se vuoi scendere a zero istanze nei periodi inattivi."
+    }
+  },
+  {
+    "id": "access-01",
+    "task": "2.3",
+    "skill": "2.3.3",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Cross-Account Access",
+    "section": "The Core Pattern: Role Assumption",
+    "source": "https://docs.aws.amazon.com/cli/latest/reference/sts/assume-role.html",
+    "question": "An application role in account A must assume a new role in account B to invoke a model. The target role already has exactly the required model permissions. No trust or delegation between the accounts exists. Which two changes enable the cross-account role assumption? (Choose TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allow the application role in A to call sts:AssumeRole on the target role ARN in B.",
+        "explanation": "L’identità chiamante deve avere il permesso di assumere lo specifico ruolo di destinazione."
+      },
+      {
+        "id": "b",
+        "text": "Add the target role in B as a trusted principal of the application role in A.",
+        "explanation": "La direzione è invertita. È il ruolo in B a dover accettare il chiamante in A."
+      },
+      {
+        "id": "c",
+        "text": "Grant the application role in A direct permission to invoke a model in A.",
+        "explanation": "Quel permesso riguarda l’inferenza locale e lascia invariata l’assunzione del ruolo remoto."
+      },
+      {
+        "id": "d",
+        "text": "Add model invocation permissions to a session policy instead of configuring role trust.",
+        "explanation": "Una policy di sessione limita le autorizzazioni della sessione e non crea una relazione di fiducia."
+      },
+      {
+        "id": "e",
+        "text": "Configure the target role trust policy in B to trust the application role in A for sts:AssumeRole.",
+        "explanation": "La policy di fiducia nell’account di destinazione identifica il soggetto esterno autorizzato ad assumere il ruolo."
+      }
+    ],
+    "correct": [
+      "a",
+      "e"
+    ],
+    "card": {
+      "front": "Quali autorizzazioni controlli prima dell’assunzione di un ruolo tra account diversi?",
+      "back": "Il chiamante deve poter eseguire sts:AssumeRole sul ruolo di destinazione. La trust policy di quel ruolo deve accettare il chiamante. I permessi del ruolo governano poi le azioni disponibili."
+    }
+  },
+  {
+    "id": "api-01",
+    "task": "2.4",
+    "skill": "2.4.3",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Exponential Backoff",
+    "section": "Pattern",
+    "source": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+    "question": "A burst of Bedrock calls receives retryable throttling errors before any response content arrives. Workers retry at the same fixed interval and create repeated spikes. Which change reduces synchronized retries while keeping the retry budget bounded?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give every worker the same exponentially increasing delay without randomness.",
+        "explanation": "Il ritardo cresce, ma i processi partiti insieme possono continuare a ritentare nello stesso istante."
+      },
+      {
+        "id": "b",
+        "text": "Use exponential backoff with jitter and cap the number of attempts.",
+        "explanation": "Il ritardo crescente riduce la pressione. La componente casuale distribuisce i tentativi nel tempo e il limite impedisce di ritentare indefinitamente."
+      },
+      {
+        "id": "c",
+        "text": "Start several parallel retries as soon as the first request is throttled.",
+        "explanation": "Il lavoro aggiuntivo aumenta il carico nel momento in cui il servizio sta limitando le richieste."
+      },
+      {
+        "id": "d",
+        "text": "Retry every failure with a random delay until one attempt succeeds.",
+        "explanation": "Il ritardo casuale riduce la sincronizzazione, ma mancano sia un limite ai tentativi sia la distinzione tra errori temporanei e permanenti."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Perché aggiungere jitter al backoff esponenziale?",
+      "back": "Il jitter evita che molti client ritentino insieme. Limita i tentativi ai guasti temporanei e rispetta il tempo massimo disponibile."
+    }
+  },
+  {
+    "id": "tools-01",
+    "task": "2.5",
+    "skill": "2.5.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Amazon Q Developer",
+    "section": "Inline Code Suggestions",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/inline-suggestions.html",
+    "question": "A team is adding a customer support assistant to a web product. Developers also want code suggestions based on comments and surrounding code as they type in their IDE. They must keep developer assistance independent of the customer request path. Which approach fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route customer messages and source files through a shared support knowledge base.",
+        "explanation": "Questa soluzione confonde dati destinati ad ambienti diversi e non offre suggerimenti nell’editor durante la digitazione."
+      },
+      {
+        "id": "b",
+        "text": "Add a code generation tool to the customer-facing agent.",
+        "explanation": "Lo strumento cambierebbe le capacità dell’assistente rivolto ai clienti anziché supportare chi scrive il codice."
+      },
+      {
+        "id": "c",
+        "text": "Enable Amazon Q Developer inline suggestions in the IDE separately from the customer assistant.",
+        "explanation": "L’integrazione dell’editor usa il contesto del codice per proporre completamenti. L’applicazione può mantenere indipendente il servizio destinato ai clienti."
+      },
+      {
+        "id": "d",
+        "text": "Run a code review only after each pull request is merged.",
+        "explanation": "Una revisione successiva al merge arriva troppo tardi per il requisito di suggerimenti durante la scrittura."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Quale funzione di Amazon Q Developer propone codice mentre scrivi?",
+      "back": "I suggerimenti inline nell’IDE usano il contesto del codice e dei commenti. Il servizio usato dai clienti può rimanere indipendente."
+    }
+  },
+  {
+    "id": "safety-01",
+    "task": "3.1",
+    "skill": "3.1.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Guardrails",
+    "section": "Guardrail Types",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.html",
+    "question": "A travel assistant must explain existing baggage rules but must reject requests to negotiate new airline contracts. Both types of request contain similar words and callers often paraphrase them. Which Bedrock Guardrails control is most appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Block every occurrence of the words airline and contract.",
+        "explanation": "Un filtro lessicale colpirebbe anche domande ammesse e potrebbe perdere le parafrasi."
+      },
+      {
+        "id": "b",
+        "text": "Define a denied topic for contract negotiations with examples.",
+        "explanation": "La definizione delimita il comportamento vietato. Esempi e prove con formulazioni diverse aiutano a verificare anche i casi vicini al confine."
+      },
+      {
+        "id": "c",
+        "text": "Raise the contextual grounding threshold for generated answers.",
+        "explanation": "Una risposta supportata da una fonte può comunque riguardare un argomento vietato."
+      },
+      {
+        "id": "d",
+        "text": "Mask company names with a sensitive information filter.",
+        "explanation": "La mascheratura modifica le entità rilevate. La richiesta di negoziare rimane presente."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Come blocchi un argomento anche quando cambia la formulazione?",
+      "back": "Definisci un argomento vietato in Bedrock Guardrails. Prova parafrasi da bloccare e richieste simili da consentire per valutare i falsi positivi."
+    }
+  },
+  {
+    "id": "safety-02",
+    "task": "3.1",
+    "skill": "3.1.3",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "RAG Grounding",
+    "section": "AWS Enforcement Mechanisms",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+    "question": "An employee asks when a training course starts. A RAG system returns the cancellation policy verbatim from the supplied source. The policy is accurate but gives no start date. Which contextual grounding check most directly detects this failure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grounding, because a copied policy is necessarily unsupported.",
+        "explanation": "Il testo della policy proviene dalla fonte. Il problema è che risponde a una domanda diversa."
+      },
+      {
+        "id": "b",
+        "text": "Sensitive information detection, because dates are always private.",
+        "explanation": "Il problema riguarda l’assenza della data richiesta. La ricerca di dati personali misura altro."
+      },
+      {
+        "id": "c",
+        "text": "A denied topic for training courses.",
+        "explanation": "Il corso è un argomento consentito. Vietarlo impedirebbe anche le risposte corrette."
+      },
+      {
+        "id": "d",
+        "text": "Relevance, because it compares the response with the user query.",
+        "explanation": "Il controllo di pertinenza confronta la risposta con la richiesta. Essere fedeli alla fonte e rispondere alla domanda sono proprietà distinte."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "card": {
+      "front": "Una risposta può essere fedele alla fonte ma inutile per la domanda?",
+      "back": "Sì. Il grounding controlla il supporto nelle fonti. La pertinenza valuta se la risposta affronta ciò che è stato chiesto."
+    }
+  },
+  {
+    "id": "privacy-01",
+    "task": "3.2",
+    "skill": "3.2.2",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Bedrock Guardrails",
+    "section": "Key Principles",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+    "question": "A summarization service should continue processing ordinary text after it detects email addresses. End users should see placeholders instead of detected addresses. The team also wants to avoid storing the original request in Bedrock model invocation logs. Which two actions meet these constraints? (Choose TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Block the entire request whenever an email address is detected.",
+        "explanation": "Il blocco impedirebbe di elaborare il resto del testo anche quando la mascheratura è sufficiente."
+      },
+      {
+        "id": "b",
+        "text": "Enable full invocation logging and assume the guardrail rewrites every log field.",
+        "explanation": "Il campo di input nei log può conservare la richiesta originale anche dopo l’intervento del guardrail."
+      },
+      {
+        "id": "c",
+        "text": "Configure a sensitive information filter to mask detected email addresses in text inputs and outputs.",
+        "explanation": "La mascheratura sostituisce le entità rilevate con segnaposto e consente di continuare l’elaborazione."
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the original invocation logs and retain the full request text.",
+        "explanation": "La cifratura protegge il dato conservato. Il requisito è evitare di registrare il testo originale."
+      },
+      {
+        "id": "e",
+        "text": "Keep model invocation logging disabled for this dedicated environment.",
+        "explanation": "Disattivare questa registrazione evita che il canale salvi la richiesta originale. Gli eventuali log dell’applicazione richiedono controlli separati."
+      }
+    ],
+    "correct": [
+      "c",
+      "e"
+    ],
+    "card": {
+      "front": "La mascheratura del testo in Bedrock Guardrails protegge automaticamente tutti i log?",
+      "back": "Il campo di input dei log di invocazione può contenere la richiesta originale. Valuta separatamente quali dati registrare e applica controlli anche ai log applicativi."
+    }
+  },
+  {
+    "id": "audit-01",
+    "task": "3.3",
+    "skill": "3.3.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "AWS CloudTrail",
+    "section": "Event Types",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+    "question": "A Bedrock guardrail was updated yesterday. An auditor needs the identity that issued the control-plane request and the time of the change. The team must avoid collecting customer prompts just to answer this question. Which evidence should it inspect first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CloudTrail management events for the Bedrock update operation.",
+        "explanation": "Gli eventi di gestione registrano le operazioni di configurazione. Il nome dell’operazione, l’identità e l’orario consentono di ricostruire la modifica. Per classificare le singole API di Bedrock consulta la documentazione AWS aggiornata."
+      },
+      {
+        "id": "b",
+        "text": "CloudWatch charts of guardrail interventions per hour.",
+        "explanation": "Il conteggio degli interventi può cambiare dopo una modifica ma non identifica il soggetto che l’ha effettuata."
+      },
+      {
+        "id": "c",
+        "text": "The most recent model invocation request and response payloads.",
+        "explanation": "I contenuti delle inferenze riguardano il traffico applicativo e aumenterebbero la raccolta di dati dei clienti."
+      },
+      {
+        "id": "d",
+        "text": "A new evaluation run against the current guardrail.",
+        "explanation": "Una prova odierna può mostrare come si comporta la configurazione, ma non chi l’ha modificata ieri."
+      }
+    ],
+    "correct": [
+      "a"
+    ],
+    "card": {
+      "front": "Come ricostruisci l’autore e l’orario di una modifica alla configurazione di Bedrock?",
+      "back": "Cerca in CloudTrail l’evento di gestione relativo alla modifica. Controlla eventName, userIdentity ed eventTime."
+    }
+  },
+  {
+    "id": "fairness-01",
+    "task": "3.4",
+    "skill": "3.4.2",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "SageMaker Clarify",
+    "section": "Capabilities",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-post-training-bias-metric-rd.html",
+    "question": "A classifier routes urgent assistant conversations to a human. For group A it flags 90 of 100 genuinely urgent conversations. For group D it flags 60 of 80 genuinely urgent conversations. In SageMaker Clarify, which metric and value express the gap in sensitivity, using A minus D?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Precision difference of 0.15.",
+        "explanation": "Per la precisione serve anche il numero di falsi positivi. Qui conosciamo solo gli esiti delle conversazioni realmente urgenti."
+      },
+      {
+        "id": "b",
+        "text": "Recall difference of 0.30.",
+        "explanation": "La differenza tra 90 e 60 casi corretti va rapportata alle diverse numerosità dei due gruppi."
+      },
+      {
+        "id": "c",
+        "text": "Recall difference of 0.15.",
+        "explanation": "Le sensibilità sono 90/100 e 60/80. Sottraendo 0,75 da 0,90 si ottiene 0,15. Prima di attribuire una causa al divario servono ulteriori verifiche."
+      },
+      {
+        "id": "d",
+        "text": "Difference in predicted positive proportions of 0.15.",
+        "explanation": "Servirebbero tutti i casi esaminati per gruppo e tutte le predizioni positive, inclusi i falsi positivi."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Che cosa misura la Recall Difference fra due gruppi?",
+      "back": "Confronta le quote di veri positivi fra i casi realmente positivi in ciascun gruppo. Un divario segnala un aspetto da indagare e da interpretare nel contesto."
+    }
+  },
+  {
+    "id": "cost-01",
+    "task": "4.1",
+    "skill": "4.1.4",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Caching Strategies in Gen AI",
+    "section": "2. Prompt Caching (API-Level KV State Reuse)",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "question": "A Bedrock application processes many different questions about the same long manual within a few minutes. The model supports explicit prompt caching and the manual exceeds the minimum prefix size. Every request needs a newly generated answer. How should the team structure the prompt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reuse the last generated answer for all questions about the same manual.",
+        "explanation": "Due domande sullo stesso documento possono richiedere risposte diverse. Il requisito impone una nuova generazione."
+      },
+      {
+        "id": "b",
+        "text": "Place a unique request ID before the manual and cache the entire prompt.",
+        "explanation": "Il prefisso cambierebbe fin dal primo elemento a ogni nuova richiesta."
+      },
+      {
+        "id": "c",
+        "text": "Put each changing user question first and add a checkpoint after the manual.",
+        "explanation": "Includere la domanda variabile nel prefisso riduce le possibilità di riuso tra richieste diverse."
+      },
+      {
+        "id": "d",
+        "text": "Put the stable manual first, add a cache checkpoint, then append the changing question.",
+        "explanation": "Il prefisso riutilizzabile rimane invariato. Il modello può elaborare la nuova domanda e produrre una risposta specifica."
+      }
+    ],
+    "correct": [
+      "d"
+    ],
+    "card": {
+      "front": "Dove collochi un checkpoint esplicito quando molte domande riguardano lo stesso manuale?",
+      "back": "Dopo il prefisso stabile che contiene il manuale e prima della domanda variabile. Verifica che il modello supporti la funzione e che il prefisso raggiunga la soglia richiesta."
+    }
+  },
+  {
+    "id": "speed-01",
+    "task": "4.2",
+    "skill": "4.2.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Model Response Streaming",
+    "section": "Benefits",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html",
+    "question": "A team measures streaming requests made with ConverseStream. Users see text much sooner after a change, but complete answers take about as long as before. Which two CloudWatch metrics should the team compare to test this observation at the Bedrock API boundary? (Choose TWO.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "TimeToFirstToken",
+        "explanation": "Misura il tempo fino al primo token e permette di valutare quando inizia la risposta in streaming."
+      },
+      {
+        "id": "b",
+        "text": "OutputTokenCount",
+        "explanation": "Conta i token prodotti. Può spiegare una variazione della durata ma non misura un intervallo di tempo."
+      },
+      {
+        "id": "c",
+        "text": "InvocationLatency",
+        "explanation": "Misura il tempo fino alla ricezione dell’ultimo token. Il confronto con il primo token separa avvio e completamento."
+      },
+      {
+        "id": "d",
+        "text": "InputTokenCount",
+        "explanation": "Misura la quantità di testo in ingresso, utile per confrontare carichi analoghi."
+      },
+      {
+        "id": "e",
+        "text": "InvocationThrottles",
+        "explanation": "Misura le limitazioni delle richieste. Da sola non descrive quando iniziano o terminano quelle riuscite."
+      }
+    ],
+    "correct": [
+      "a",
+      "c"
+    ],
+    "card": {
+      "front": "Come distingui l’avvio della risposta dal suo completamento con ConverseStream?",
+      "back": "Confronta TimeToFirstToken e InvocationLatency su richieste comparabili. Per valutare l’esperienza dell’utente misura anche la latenza di rete e il tempo di visualizzazione."
+    }
+  },
+  {
+    "id": "trace-01",
+    "task": "4.3",
+    "skill": "4.3.1",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "X-Ray",
+    "section": "What X-Ray Shows",
+    "source": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
+    "question": "A CloudWatch alarm reports high end-to-end latency. A Lambda function calls a retrieval API, a reranker and a model in sequence. The team must determine which step dominated a particular slow request. What evidence should it collect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The sum of monthly model invocation counts by model.",
+        "explanation": "Il volume mensile non contiene le durate delle singole operazioni della richiesta lenta."
+      },
+      {
+        "id": "b",
+        "text": "A distributed trace in X-Ray with a timed subsegment for each downstream call.",
+        "explanation": "La traccia collega le operazioni della stessa richiesta. Le durate dei sottosegmenti mostrano quale dipendenza ha contribuito di più."
+      },
+      {
+        "id": "c",
+        "text": "The average execution time of each dependency across all tenants.",
+        "explanation": "Le medie aggregate possono nascondere il ritardo osservato in una singola richiesta."
+      },
+      {
+        "id": "d",
+        "text": "A log of the generated answer without timestamps or correlation IDs.",
+        "explanation": "Il contenuto della risposta non permette di associare tempi e chiamate della stessa esecuzione."
+      }
+    ],
+    "correct": [
+      "b"
+    ],
+    "card": {
+      "front": "Una richiesta RAG è lenta. Come capisci quale componente ha causato il ritardo?",
+      "back": "Esamina una traccia distribuita della richiesta e confronta le durate di recupero, riordino e inferenza nei sottosegmenti."
+    }
+  },
+  {
+    "id": "eval-01",
+    "task": "5.1",
+    "skill": "5.1.6",
+    "version": 1,
+    "status": "verified",
+    "verifiedAt": "2026-12-31",
+    "note": "Evaluation Metrics",
+    "section": "For RAG / Grounded Generation",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html",
+    "question": "A team is evaluating a new retrieval pipeline and a new generation prompt separately. First it needs to measure whether retrieved passages relate to each question. Then it needs to measure whether answers are supported by the retrieved passages. Which pair of Amazon Bedrock evaluation metrics fits, in that order?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ContextCoverage and Helpfulness.",
+        "explanation": "La copertura confronta il recupero con informazioni di riferimento. L’utilità complessiva non isola il supporto delle affermazioni nelle fonti."
+      },
+      {
+        "id": "b",
+        "text": "CitationPrecision and Completeness.",
+        "explanation": "Queste metriche riguardano la correttezza delle citazioni e la completezza della risposta. Nessuna delle due isola la pertinenza del recupero rispetto alla domanda."
+      },
+      {
+        "id": "c",
+        "text": "ContextRelevance and Faithfulness.",
+        "explanation": "La prima metrica confronta i passaggi con la domanda nella valutazione del recupero. La seconda controlla le affermazioni generate rispetto ai passaggi recuperati."
+      },
+      {
+        "id": "d",
+        "text": "Faithfulness and ContextRelevance.",
+        "explanation": "L’ordine è invertito. La fedeltà richiede una risposta generata, mentre la pertinenza del contesto può essere valutata prima della generazione."
+      }
+    ],
+    "correct": [
+      "c"
+    ],
+    "card": {
+      "front": "Quali due confronti separano pertinenza del recupero e fedeltà della risposta?",
+      "back": "ContextRelevance confronta i passaggi recuperati con la domanda. Faithfulness confronta la risposta generata con quei passaggi."
+    }
+  }
+]

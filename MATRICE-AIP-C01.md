@@ -6,7 +6,7 @@ Questa matrice serve a scegliere cosa costruire e quali domande scrivere. Per og
 
 **Prima sessione** · Parti da 1.5 e 5.2. Le cinque domande previste per queste due righe costituiscono il prototipo e rientrano nel traguardo delle prime 25.
 
-**Come leggere le colonne** · Le cifre indicano obiettivi cumulativi di scrittura. La colonna «100» comprende le prime 25 domande e le 75 riservate alla prima simulazione. Al momento nessuna domanda è contrassegnata come verificata. Registra ogni domanda sotto un unico obiettivo principale, anche quando riguarda più argomenti.
+**Come leggere le colonne** · Le cifre indicano obiettivi cumulativi di scrittura. La colonna «100» comprende le prime 25 domande e le 75 riservate alla prima simulazione. Le [25 domande di allenamento](content/questions.json) sono disponibili con le motivazioni di ogni opzione e le fonti AWS. La simulazione resta pianificata. Registra ogni domanda sotto un unico obiettivo principale, anche quando riguarda più argomenti.
 
 I pesi per dominio provengono dalla [guida AWS AIP-C01](https://docs.aws.amazon.com/pdfs/aws-certification/latest/ai-professional-01/ai-professional-01.pdf#page=9). La distribuzione per singolo obiettivo e gli scenari sono proposte per il progetto. Ogni collegamento a una nota è un punto di partenza. Per approvare un quesito occorre verificare la specifica competenza e il comportamento del servizio sulla documentazione AWS.
 
@@ -72,9 +72,9 @@ I pesi per dominio provengono dalla [guida AWS AIP-C01](https://docs.aws.amazon.
 
 ## Controllo editoriale
 
-- [ ] Per ogni riga, assegnare alle domande una competenza precisa della guida, ad esempio 1.5.4 per la ricerca ibrida.
-- [ ] Controllare che ogni scenario renda espliciti i vincoli che determinano la scelta. Se mancano elementi per decidere, correggere la domanda.
-- [ ] Aggiungere una spiegazione per ciascuna alternativa, un riferimento alla sezione della nota e una fonte tecnica AWS con data di verifica.
+- [x] Per ogni riga, assegnare alle domande una competenza precisa della guida, ad esempio 1.5.4 per la ricerca ibrida.
+- [x] Controllare che ogni scenario renda espliciti i vincoli che determinano la scelta. Se mancano elementi per decidere, correggere la domanda.
+- [x] Aggiungere una spiegazione per ciascuna alternativa, un riferimento alla sezione della nota e una fonte tecnica AWS con data di verifica.
 - [ ] Tenere separate le domande di allenamento e quelle riservate. Escludere dalle flashcard testi e soluzioni della simulazione.
 - [ ] Confrontare le competenze ancora scoperte con la guida prima di espandere la banca. Una domanda per obiettivo consente di iniziare, ma lascia molte competenze da esercitare.
 

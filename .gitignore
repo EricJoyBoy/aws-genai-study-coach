@@ -27,3 +27,8 @@ node_modules/
 .next/
 coverage/
 cdk.out/
+
+/frontend/out/
+*.tsbuildinfo
+frontend/next-env.d.ts
+study-coach*.json
