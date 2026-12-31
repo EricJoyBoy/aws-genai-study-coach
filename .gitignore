@@ -1,0 +1,29 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Personal study data, backups and Obsidian sources
+/data/
+/backups/
+.obsidian/
+obsidian-vault/
+AWS-Generative-AI-Resources/
+*.sqlite*
+*.db
+*.db-*
+
+# Local tooling
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+coverage/
+cdk.out/
