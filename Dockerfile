@@ -18,6 +18,7 @@ RUN python -m pip install --no-cache-dir -r backend/requirements.txt && \
     python -m pip check && \
     useradd --uid 10001 --create-home coach && mkdir -p /data /vault && chown coach:coach /data
 COPY backend/ ./backend/
+COPY LICENSE THIRD_PARTY_NOTICES.md ./
 COPY content/ ./content/
 COPY --from=ui /study/frontend/out/ ./frontend/out/
 USER coach

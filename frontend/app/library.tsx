@@ -466,7 +466,7 @@ export function Preferences() {
           </form>
         ))}
       </section>
-      {state.coach && <TutorSettings />}
+      {state.coach && !state.demo && <TutorSettings />}
       <section className="panel pad task">
         <h2>{t.backup}</h2>
         <p>{t.backupInfo}</p>

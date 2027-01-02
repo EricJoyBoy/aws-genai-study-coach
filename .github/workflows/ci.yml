@@ -61,6 +61,10 @@ jobs:
           npm --prefix frontend run build
       - name: Test desktop and mobile in Chrome with a synthetic vault
         run: npm --prefix frontend run test:browser -- --synthetic
+      - name: Verify the public study pages
+        run: |
+          npm --prefix frontend run build:pages
+          npm --prefix frontend run test:pages
 
   container:
     name: Container smoke test

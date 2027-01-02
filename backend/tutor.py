@@ -65,7 +65,7 @@ def converse(config, message):
     return response["output"]["message"]["content"][0]["text"]
 
 
-def mount(app, database, path, lock):
+def mount(app, database, path, lock, *, demo=False):
     config = Settings()
     spent = 0.0
     previews = {}
@@ -81,6 +81,8 @@ def mount(app, database, path, lock):
     @app.post("/api/tutor/settings")
     def configure(body: Settings):
         nonlocal config
+        if demo:
+            raise HTTPException(403, "Bedrock is disabled in the demo.")
         with lock:
             if body.enabled and not all((body.model, body.region, body.inputRate, body.outputRate,
                                          body.limit, body.budget)):
@@ -120,6 +122,8 @@ def mount(app, database, path, lock):
     @app.post("/api/tutor/ask")
     def ask(body: Confirm):
         nonlocal spent
+        if demo:
+            raise HTTPException(403, "Bedrock is disabled in the demo.")
         with lock:
             entry = previews.pop(body.previewId, None)
             if not entry or not config.enabled:

@@ -418,6 +418,11 @@ export default function App() {
               </label>
             )}
           </header>
+          {state.demo && (
+            <p className="notice">
+              Demo · Synthetic notes · Temporary progress · Bedrock disabled
+            </p>
+          )}
           {state.error && page !== "settings" && (
             <a href="#settings" className="notice">
               {t.setupVault} <ArrowRight size={16} />

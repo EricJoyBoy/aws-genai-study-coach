@@ -1,0 +1,34 @@
+name: Bug report
+description: Help us reproduce a problem in the local app.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples. Remove personal data and local paths from screenshots. Report vulnerabilities privately.
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system, browser and launch method
+      placeholder: macOS, Chrome, ./start.sh
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the screen, the study mode and whether the vault or Bedrock was enabled.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

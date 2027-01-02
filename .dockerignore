@@ -19,6 +19,9 @@ backend/test_*.py
 backend/evaluate_tutor.py
 !backend/requirements.txt
 !backend/requirements-bedrock.txt
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!content/LICENSE.md
 **/.env*
 **/*.key
 **/*.pem

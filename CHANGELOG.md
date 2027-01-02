@@ -2,12 +2,19 @@
 
 This log tracks changes to [AWS GenAI Study Coach](README.md) by date, newest first.
 
-## 2027-01-02
+## v0.1.0 · 2027-01-02
+
+### First public release
+
+- Study online with the [public lessons and practice sets](https://ericjoyboy.github.io/aws-genai-study-coach/) or use the local app for private notes and spaced repetition.
+- Run `./start.sh --demo` for a disposable profile with synthetic notes and cloud calls disabled. Docker Compose is now an alternative to the local launcher.
+- Added CI for the app, study materials, public site and container, plus a repeatable local search benchmark.
+- Original software is available under MIT. Original learning materials use CC BY 4.0. See the [third-party notices](https://github.com/EricJoyBoy/aws-genai-study-coach/blob/main/THIRD_PARTY_NOTICES.md).
 
 ### Upgrading
 
 - Start the app with `./start.sh`. The launcher was previously named `avvia.sh`. Update any shortcuts or scripts that use the old name. The `--rebuild` option still works.
-- Study Coach upgrades the local database on startup. [Backup format v2](README.md#data-and-backups) preserves guided attempts, check deadlines, deferrals and previously seen cases. You can still import v1 backups. Restoring one clears tutor progress.
+- Study Coach upgrades the local database on startup. [Backup format v2](https://github.com/EricJoyBoy/aws-genai-study-coach#data-and-backups) preserves guided attempts, check deadlines, deferrals and previously seen cases. You can still import v1 backups. Restoring one clears tutor progress.
 
 ### Practice and review
 
