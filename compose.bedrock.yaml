@@ -1,0 +1,15 @@
+services:
+  coach:
+    build:
+      context: .
+      args:
+        WITH_BEDROCK: "true"
+    environment:
+      AWS_PROFILE: ${STUDY_COACH_PROFILE:-default}
+      AWS_SHARED_CREDENTIALS_FILE: /run/secrets/bedrock_profile
+    secrets:
+      - bedrock_profile
+
+secrets:
+  bedrock_profile:
+    file: ${STUDY_COACH_CREDENTIALS:?Provide a dedicated short-lived credentials file}

@@ -1,0 +1,25 @@
+# Allow only the files needed to build Study Coach.
+**
+!frontend/
+!frontend/package*.json
+!frontend/next.config.mjs
+!frontend/postcss.config.mjs
+!frontend/tsconfig.json
+!frontend/app/
+!frontend/app/**
+!frontend/public/
+!frontend/public/**
+!content/
+!content/*.json
+!content/lessons/
+!content/lessons/*.md
+!backend/
+!backend/*.py
+backend/test_*.py
+backend/evaluate_tutor.py
+!backend/requirements.txt
+!backend/requirements-bedrock.txt
+**/.env*
+**/*.key
+**/*.pem
+**/.DS_Store

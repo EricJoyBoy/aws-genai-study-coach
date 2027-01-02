@@ -1,0 +1,84 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  AWS_EC2_METADATA_DISABLED: "true"
+  PYTHONUTF8: "1"
+
+jobs:
+  checks:
+    name: Study Coach checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install pinned dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r backend/requirements.txt -r backend/requirements-bedrock.txt -r backend/requirements-dev.txt
+          .venv/bin/python -m pip check
+          npm --prefix frontend ci --no-fund --no-audit
+      - name: Check launcher and formatting
+        run: |
+          test -x start.sh
+          bash -n start.sh
+          ./start.sh --help
+          .venv/bin/ruff check --select E9,F63,F7,F82,F401,F841 backend
+          frontend/node_modules/.bin/prettier --check 'frontend/app/**/*.{tsx,ts,css}' 'frontend/check*.mjs'
+      - name: Validate study content, API and offline tutor
+        run: |
+          .venv/bin/python -m coverage run --source=backend --omit='backend/test_*.py' -m pytest -q backend
+          .venv/bin/python -m coverage report --show-missing --fail-under=80
+          .venv/bin/python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - name: Type-check and build the app
+        run: |
+          npm --prefix frontend run typecheck
+          npm --prefix frontend run build
+      - name: Test desktop and mobile in Chrome with a synthetic vault
+        run: npm --prefix frontend run test:browser -- --synthetic
+
+  container:
+    name: Container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start an isolated instance
+        run: |
+          docker compose config --quiet
+          docker compose up --wait --build --wait-timeout 90
+          curl --fail --silent --show-error http://127.0.0.1:8765/ > /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8765/api/health | jq -e '.ok and .notes >= 8'
+          curl --fail --silent --show-error http://127.0.0.1:8765/api/tutor/settings | jq -e '.enabled == false'
+          curl --fail --silent --show-error http://127.0.0.1:8765/api/state | jq -e '(.questions | length) >= 115'
+      - if: failure()
+        run: docker compose logs --tail 50
+      - if: always()
+        run: docker compose down

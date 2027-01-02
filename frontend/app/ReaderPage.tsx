@@ -337,7 +337,10 @@ function Reader({
               )}
             </div>
             {note.corrected && (
-              <p className="edition-note">Study Coach corrections applied. The original vault file is unchanged.</p>
+              <p className="edition-note">
+                Study Coach corrections applied. The original vault file is
+                unchanged.
+              </p>
             )}
             <article
               ref={article}
