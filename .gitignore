@@ -29,6 +29,8 @@ coverage/
 cdk.out/
 
 /frontend/out/
+/frontend/website/.build/
+/frontend/website/dist/
 *.tsbuildinfo
 frontend/next-env.d.ts
 study-coach*.json
