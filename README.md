@@ -1,6 +1,10 @@
 # AWS GenAI Study Coach
 
+[**Study online**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
+
 Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **115 scenario questions and 115 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
+
+The English website includes all eight lessons, all 20 practice sets and two short guides on [Amazon Bedrock](https://ericjoyboy.github.io/aws-genai-study-coach/bedrock/) and [RAG](https://ericjoyboy.github.io/aws-genai-study-coach/rag/). It keeps completion counts in your browser. The local app has its own study history, spaced repetition and optional integrations.
 
 Make an architecture decision, compare the alternatives and open the passage that explains the trade-off. Review with spaced repetition or try a guided RAG case and come back seven days later for a new scenario.
 
@@ -130,6 +134,20 @@ The Next.js frontend uses TypeScript and Tailwind CSS. The launcher builds a sta
 - Edit [interface labels](frontend/app/messages.ts), [exam objectives](content/tasks.json) and [lesson files](content/lessons/) in English.
 - Update [guides](content/guides.json), [questions](content/questions.json) and [source records](content/sources.json) together. In a guide binding, `phase` and `practiceSet` both default to 1. A binding can override the title, summary, decision, example or limitation for a particular case.
 - The [guide validator](backend/guides.py) checks URLs, pinned GitHub revisions, skill mappings and question versions. `GET /api/guides` reports the loaded guides and question availability. If an update fails validation, the server retains the last valid guide catalog in memory. Fix the files and select **Refresh library**.
+
+### Public website
+
+The [Pages workflow](.github/workflows/pages.yml) publishes only the generated static site when its inputs change on `main`. Run these checks from the repository root with Python, Node.js, npm and Chrome installed.
+
+```bash
+npm --prefix frontend ci
+npm --prefix frontend run build:pages
+npm --prefix frontend run test:pages
+```
+
+The [generator](frontend/website/build.tsx) reuses the dashboard styles and illustrations. It renders English HTML, metadata, structured data and a [sitemap](https://ericjoyboy.github.io/aws-genai-study-coach/sitemap.xml) under `frontend/website/dist/`. The build validates the public file list, page metadata and internal links. The browser test serves the generated files in an isolated Chrome session.
+
+To connect [Google Search Console](https://search.google.com/search-console), add the URL-prefix property `https://ericjoyboy.github.io/aws-genai-study-coach/`. For HTML tag verification, save just the tag’s `content` value as the GitHub Actions repository variable `GOOGLE_SITE_VERIFICATION`. Run **Publish Study Coach** on `main`, verify the property and submit `sitemap.xml`. Keep the variable in place. Google reads `robots.txt` at the host root, outside this project’s Pages directory.
 
 ### Run the checks
 

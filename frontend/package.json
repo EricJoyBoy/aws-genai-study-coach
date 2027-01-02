@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "next build --webpack",
+    "build:pages": "tsc -p website/tsconfig.json && node website/.build/build.js && node --check website/client.js && python3 website/check.py",
+    "test:pages": "node website/browser.mjs",
     "typecheck": "tsc --noEmit",
     "test:browser": "node check.mjs"
   },
