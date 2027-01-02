@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { t } from "./messages";
+import { GuideLinks } from "./GuideCard";
+import { CoachHistory, GuidedPractice, FollowUp } from "./Coaching";
+import { useEntryState } from "./navigation";
 import {
   ArrowRight,
   ArrowLeft,
@@ -13,7 +17,6 @@ import {
   Shuffle,
 } from "lucide-react";
 import {
-  domains,
   tasks,
   lookup,
   Session,
@@ -21,10 +24,10 @@ import {
   useCoach,
   metrics,
   isCorrect,
+  useExposure,
   done,
   score,
   nextStep,
-  formatDate,
   rag,
 } from "./model";
 
@@ -39,10 +42,10 @@ function DomainFilter({
     <select
       value={value}
       onChange={(e) => change(e.target.value)}
-      aria-label="Dominio"
+      aria-label={t.domain}
     >
-      <option value="">Tutti i domini</option>
-      {domains.map((d, i) => (
+      <option value="">{t.allDomains}</option>
+      {t.domains.map((d, i) => (
         <option key={i} value={i + 1}>
           D{i + 1} · {d}
         </option>
@@ -61,38 +64,36 @@ export function Quiz() {
   const { state, start, busy } = useCoach();
   const { errors } = metrics(state);
   const [d, setD] = useState(""),
-    [t, setT] = useState(""),
+    [taskId, setTaskId] = useState(""),
     [n, setN] = useState(5);
   const list = state.questions.filter(
-    (q) => (!d || d === q.task[0]) && (!t || t === q.task),
+    (q) => (!d || d === q.task[0]) && (!taskId || taskId === q.task),
   );
   const pilot = rag(state.questions);
   const filterLabel =
-    tasks.find((task) => task.id === t)?.name ||
-    domains[Number(d) - 1] ||
-    "Quiz misto";
+    tasks.find((task) => task.id === taskId)?.name ||
+    t.domains[Number(d) - 1] ||
+    "Mixed quiz";
   return (
     <div className="stack">
+      <GuidedPractice />
       <section className="panel pad task">
-        <h2>Configura il quiz</h2>
-        <p>
-          {list.length} domande disponibili. Leggi le spiegazioni dopo ogni
-          risposta.
-        </p>
+        <h2>{t.configureQuiz}</h2>
+        <p>{t.availableQuestions(list.length)}</p>
         <div className="filters">
           <DomainFilter
             value={d}
             change={(v) => {
               setD(v);
-              setT("");
+              setTaskId("");
             }}
           />
           <select
-            aria-label="Obiettivo"
-            value={t}
-            onChange={(e) => setT(e.target.value)}
+            aria-label={t.objective}
+            value={taskId}
+            onChange={(e) => setTaskId(e.target.value)}
           >
-            <option value="">Tutti gli obiettivi</option>
+            <option value="">{t.allObjectives}</option>
             {tasks
               .filter((x) => !d || x.id[0] === d)
               .map((x) => (
@@ -102,13 +103,13 @@ export function Quiz() {
               ))}
           </select>
           <select
-            aria-label="Numero di domande"
+            aria-label={t.numberQuestions}
             value={Math.min(n, list.length)}
             onChange={(e) => setN(Number(e.target.value))}
           >
             {list.map((_, i) => (
               <option key={i} value={i + 1}>
-                {i + 1} {i ? "domande" : "domanda"}
+                {t.questions(i + 1)}
               </option>
             ))}
           </select>
@@ -121,18 +122,20 @@ export function Quiz() {
           }
         >
           <Shuffle size={17} />
-          Inizia quiz
+          {t.startQuiz}
         </button>
       </section>
       <div className="split">
         <button
           disabled={busy || !pilot.length}
           className="panel pad quick"
-          onClick={() => start(pilot, "RAG e ricerca ibrida")}
+          onClick={() => start(pilot, "RAG and hybrid search")}
         >
           <BookOpen />
-          <strong>RAG e ricerca ibrida</strong>
-          <small>{pilot.length} domande · Percorso iniziale</small>
+          <strong>RAG and hybrid search</strong>
+          <small>
+            {t.questions(pilot.length)} · {t.introPath}
+          </small>
           <ArrowRight />
         </button>
         <button
@@ -141,25 +144,23 @@ export function Quiz() {
           onClick={() =>
             start(
               errors.map((q) => q.id),
-              "Ripassa gli errori",
+              "Review mistakes",
             )
           }
         >
           <RotateCcw />
-          <strong>Ripassa gli errori</strong>
+          <strong>Review mistakes</strong>
           <small>
-            {errors.length
-              ? errors.length + " da rivedere"
-              : "Nessun errore da rivedere"}
+            {errors.length ? errors.length + " " + t.toReview : t.noMistakes}
           </small>
           <ArrowRight />
         </button>
       </div>
       <section className="panel pad">
         <div className="section-title">
-          <h2>Sessioni recenti</h2>
-          <a href="#storico" className="link">
-            Cronologia <History size={16} />
+          <h2>{t.recentSessions}</h2>
+          <a href="#history" className="link">
+            {t.pages.history} <History size={16} />
           </a>
         </div>
         <HistoryList list={state.history.slice(0, 4)} />
@@ -177,20 +178,20 @@ function HistoryList({ list }: { list: Session[] }) {
           href={"#quiz/" + s.id + "/" + nextStep(s)}
         >
           <span className="grow">
-            <strong>{s.label}</strong>
-            <small>{formatDate(s.createdAt)}</small>
+            <strong>{t.label(s.label)}</strong>
+            <small>{t.dateTime(s.createdAt)}</small>
           </span>
           <span className="tag">
             {done(s)
               ? score(s) + " / " + s.items.length
-              : "Riprendi · " + nextStep(s) + "/" + s.items.length}
+              : t.resume + " · " + nextStep(s) + "/" + s.items.length}
           </span>
           <ChevronRight size={17} />
         </a>
       ))}
     </>
   ) : (
-    <p className="empty">Le sessioni che inizierai verranno salvate qui.</p>
+    <p className="empty">{t.emptyHistory}</p>
   );
 }
 export function HistoryPage() {
@@ -198,29 +199,45 @@ export function HistoryPage() {
   return (
     <section className="panel pad">
       <div className="section-title">
-        <h2>Sessioni di quiz</h2>
+        <h2>{t.sessions}</h2>
         <a href="#quiz" className="link">
-          Nuovo quiz <ArrowRight size={16} />
+          {t.newQuiz} <ArrowRight size={16} />
         </a>
       </div>
       <HistoryList list={state.history} />
+      <CoachHistory />
     </section>
+  );
+}
+function QuestionGuides({ q }: { q: Pick<Item, "id" | "version"> }) {
+  return (
+    <GuideLinks
+      source={"review-" + q.id}
+      matches={(b) => b.questionId === q.id && b.version === q.version}
+    />
   );
 }
 function References({ q }: { q: Item }) {
   const { openNote, state } = useCoach();
   return (
-    <div className="filters">
-      {lookup(state, q.note) && (
-        <button className="link" onClick={() => openNote(q.note, q.section)}>
-          <BookOpen size={16} />
-          {q.note}
-        </button>
-      )}
-      <a className="link" href={q.source} target="_blank" rel="noreferrer">
-        Fonte AWS <ExternalLink size={14} />
-      </a>
-    </div>
+    <>
+      <div className="filters">
+        {lookup(state, q.note) && (
+          <button
+            id={"ref-" + q.id}
+            className="link"
+            onClick={() => openNote(q.note, q.section)}
+          >
+            <BookOpen size={16} />
+            {q.note}
+          </button>
+        )}
+        <a className="link" href={q.source} target="_blank" rel="noreferrer">
+          {t.awsSource} <ExternalLink size={14} />
+        </a>
+      </div>
+      <QuestionGuides q={q} />
+    </>
   );
 }
 function Result({ session: s }: { session: Session }) {
@@ -232,25 +249,27 @@ function Result({ session: s }: { session: Session }) {
   return (
     <div className="stack">
       <section className="panel pad task">
-        <p className="eyebrow">Sessione completata · {s.label}</p>
+        <p className="eyebrow">
+          {t.finished} · {t.label(s.label)}
+        </p>
         <h2>
-          {score(s)} / {s.items.length} risposte corrette
+          {score(s)} / {s.items.length} {t.correctCount}
         </h2>
         <div className="filters">
           {ids.length > 0 && (
             <button
               className="primary"
-              onClick={() => start(ids, "Ripassa gli errori")}
+              onClick={() => start(ids, "Review mistakes")}
             >
               <RotateCcw size={16} />
-              Ripassa gli errori
+              Review mistakes
             </button>
           )}
           <a href="#quiz" className="secondary">
-            Altri quiz
+            {t.otherQuizzes}
           </a>
-          <a href="#storico" className="secondary">
-            Cronologia
+          <a href="#history" className="secondary">
+            {t.pages.history}
           </a>
         </div>
       </section>
@@ -258,7 +277,7 @@ function Result({ session: s }: { session: Session }) {
         <article key={q.id} className="panel pad stack compact">
           <a className="result" href={"#quiz/" + s.id + "/" + i}>
             {isCorrect(q) ? <Check className="ok" /> : <X className="wrong" />}
-            <strong>{q.question}</strong>
+            <strong lang="en">{q.question}</strong>
             <ChevronRight size={17} />
           </a>
           <References q={q} />
@@ -275,7 +294,7 @@ export function Run({
   index: number;
 }) {
   const { post, busy, go } = useCoach();
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [chosen, setChosen] = useEntryState<string[]>("chosen", []);
   const q = s.items[i];
   const path = "quiz/" + s.id + "/";
   if (!q || i > nextStep(s))
@@ -283,7 +302,7 @@ export function Run({
       <Result session={s} />
     ) : (
       <a href={"#" + path + nextStep(s)} className="primary">
-        Riprendi quiz
+        {t.resumeQuiz}
       </a>
     );
   const checked = q.selected ?? chosen;
@@ -298,15 +317,17 @@ export function Run({
       <div className="section-title">
         <a href="#quiz" className="link">
           <ArrowLeft size={16} />
-          Torna ai quiz
+          {t.backQuizzes}
         </a>
-        <span className="quiet">{s.label}</span>
+        <span className="quiet">{t.label(s.label)}</span>
       </div>
       <section className="panel pad stack">
         <div className="section-title">
-          <span className="tag">Obiettivo {q.task}</span>
+          <span className="tag">
+            {t.objective} {q.task}
+          </span>
           <strong>
-            Domanda {i + 1} di {s.items.length}
+            {t.question} {i + 1} {t.of} {s.items.length}
           </strong>
         </div>
         <progress value={i + (q.selected ? 1 : 0)} max={s.items.length} />
@@ -314,11 +335,7 @@ export function Run({
           <h2 className="question" lang="en">
             {q.question}
           </h2>
-          <p className="quiet">
-            {q.count > 1
-              ? "Seleziona " + q.count + " risposte"
-              : "Scegli una risposta"}
-          </p>
+          <p className="quiet">{t.selectAnswers(q.count)}</p>
         </div>
         <div className="answers">
           {q.options.map((o, j) => {
@@ -364,18 +381,16 @@ export function Run({
               })
             }
           >
-            Conferma risposta <ArrowRight size={17} />
+            {t.submit} <ArrowRight size={17} />
           </button>
         ) : (
           <div className="feedback stack compact">
             <div className="section-title">
               <h3 role="status" className={isCorrect(q) ? "ok" : "wrong"}>
-                {isCorrect(q) ? "Risposta corretta" : "Risposta errata"}
+                {isCorrect(q) ? t.correct : t.incorrect}
               </h3>
               <button className="primary" onClick={() => go(path + (i + 1))}>
-                {i + 1 === s.items.length
-                  ? "Vedi risultati"
-                  : "Prossima domanda"}{" "}
+                {i + 1 === s.items.length ? t.viewResults : t.nextQuestion}{" "}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -386,6 +401,7 @@ export function Run({
               </p>
             ))}
             <References q={q} />
+            <FollowUp origin={s.id} question={q}/>
           </div>
         )}
       </section>
@@ -395,7 +411,7 @@ export function Run({
 
 export function Cards({ preset }: { preset?: string }) {
   const { state, post, busy, openNote, go } = useCoach();
-  const [d, setD] = useState("");
+  const [d, setD] = useEntryState("cardDomain", "");
   const cards = state.questions.filter((q) => !d || q.task[0] === d);
   const due = cards
     .filter((q) => q.due)
@@ -408,29 +424,29 @@ export function Cards({ preset }: { preset?: string }) {
             ? -1
             : a.dueAt.localeCompare(b.dueAt),
     );
-  const [ids, setIds] = useState<string[]>(() =>
+  const [ids, setIds] = useEntryState<string[]>(
+    "cardIds",
     preset
       ? preset.split(",").filter((id) => cards.some((c) => c.id === id))
       : [],
   );
-  const [index, setIndex] = useState(0),
-    [shown, setShown] = useState(false);
+  const [index, setIndex] = useEntryState("cardIndex", 0),
+    [shown, setShown] = useEntryState("cardShown", false);
   const card = cards.find((q) => q.id === ids[index]);
   function reset() {
     setIndex(0);
     setIds([]);
     setShown(false);
-    go("flashcard");
+    go("flashcards");
   }
+  useExposure(card?.id);
   if (ids.length && !card)
     return (
       <section className="panel pad task">
-        <h2>Sessione completata</h2>
-        <p>
-          Hai ripassato {index} carte. Le nuove scadenze sono state salvate.
-        </p>
+        <h2>{t.finished}</h2>
+        <p>{t.reviewed(index)}</p>
         <button className="primary" onClick={reset}>
-          Torna alle flashcard
+          {t.backCards}
         </button>
       </section>
     );
@@ -440,21 +456,25 @@ export function Cards({ preset }: { preset?: string }) {
         <div className="section-title">
           <button className="link" onClick={reset}>
             <ArrowLeft size={16} />
-            Termina
+            {t.end}
           </button>
           <span>
-            Carta {index + 1} di {ids.length}
+            {t.card} {index + 1} {t.of} {ids.length}
           </span>
         </div>
         <section className="panel flash stack">
-          <span className="tag">Obiettivo {card.task}</span>
+          <span className="tag">
+            {t.objective} {card.task}
+          </span>
           <h2>{card.card.front}</h2>
           {shown ? (
             <>
               <p>{card.card.back}</p>
+              <QuestionGuides q={card} />
               {lookup(state, card.note) && (
                 <button
                   className="link"
+                  id={"card-" + card.id}
                   onClick={() => openNote(card.note, card.section)}
                 >
                   <BookOpen size={16} />
@@ -464,15 +484,15 @@ export function Cards({ preset }: { preset?: string }) {
             </>
           ) : (
             <button className="primary" onClick={() => setShown(true)}>
-              Mostra risposta
+              {t.reveal}
             </button>
           )}
         </section>
         {shown && (
           <div className="stack compact text-center">
-            <h3>Quanto è stato facile ricordarlo?</h3>
+            <h3>{t.recall}</h3>
             <div className="ratings">
-              {["Da rifare", "Difficile", "Buono", "Facile"].map((label, i) => (
+              {t.ratings.map((label, i) => (
                 <button
                   key={i}
                   className="secondary"
@@ -496,13 +516,12 @@ export function Cards({ preset }: { preset?: string }) {
     <div className="stack">
       <section className="panel pad task">
         <div className="section-title">
-          <h2>Ripasso programmato</h2>
+          <h2>{t.scheduledReview}</h2>
           <DomainFilter value={d} change={setD} />
         </div>
         <p>
-          {due.filter((q) => q.reviews).length} da ripassare ·{" "}
-          {due.filter((q) => !q.reviews).length} nuove. La prossima scadenza
-          dipende dalla tua valutazione.
+          {due.filter((q) => q.reviews).length} {t.dueCount} ·{" "}
+          {due.filter((q) => !q.reviews).length} {t.newCount}
         </p>
         <button
           disabled={!due.length}
@@ -511,12 +530,12 @@ export function Cards({ preset }: { preset?: string }) {
         >
           <Layers size={17} />
           {due.length
-            ? "Studia " + Math.min(5, due.length) + " carte"
-            : "Ripasso completato"}
+            ? t.studyCards(Math.min(5, due.length))
+            : t.reviewComplete}
         </button>
       </section>
       <section className="panel pad">
-        <h2>Tutte le carte</h2>
+        <h2>{t.allCards}</h2>
         {cards.map((q) => (
           <button
             key={q.id}
@@ -529,9 +548,9 @@ export function Cards({ preset }: { preset?: string }) {
                 {q.note} ·{" "}
                 {q.reviews
                   ? q.due
-                    ? "Da ripassare"
-                    : "Prossimo ripasso " + formatDate(q.dueAt!)
-                  : "Nuova"}
+                    ? t.due
+                    : t.nextReview + " " + t.dateTime(q.dueAt!)
+                  : t.newCard}
               </small>
             </span>
             <ChevronRight size={17} />

@@ -2,7 +2,7 @@
 
 **Obiettivo** · Preparare la certificazione AWS Certified Generative AI Developer – Professional (AIP-C01) con sessioni di studio che partono dalle note Obsidian e terminano con un esercizio, una spiegazione e un ripasso programmato.
 
-**Stato** · M0–M4 implementate nella versione locale. [Avvio e test](README.md) · [Bacheca](ROADMAP.md)
+**Stato** · M0–M4 e [sette lotti di guide e quiz](docs/PIANO-GUIDE-QUIZ-AIP-C01.md) implementati nella versione locale. Le 58 guide e i 115 quiz con altrettante carte coprono tutte le 98 competenze. Il dominio 2 comprende 39 quiz per 25 competenze, inclusi i 14 della [seconda serie L4](http://127.0.0.1:8765/#guides/phase/4/2). [Avvio e test](README.md) · [Bacheca](ROADMAP.md)
 
 **Prima consegna** · Aprire una nota su RAG, rispondere a cinque domande, ritrovare un errore dopo il riavvio e tornare al paragrafo che lo spiega. Questo percorso permette di provare l’app mentre si completa la libreria.
 
@@ -24,7 +24,7 @@ Il primo percorso è previsto nella **seconda settimana**. La versione locale co
 
 ## 2. Scelte di progetto
 
-- **Esperienza personale e locale.** Interfaccia e spiegazioni in italiano, domande in inglese. Dopo l’installazione, lettura, quiz e ripassi funzionano senza rete e senza credenziali AWS. I collegamenti esterni alle fonti richiedono rete.
+- **Esperienza personale e locale.** Interfaccia, domande, spiegazioni e flashcard in inglese. Dopo l’installazione, lettura, quiz e ripassi funzionano senza rete e senza credenziali AWS. I collegamenti esterni alle fonti richiedono rete.
 - **Interfaccia.** Next.js con TypeScript e Tailwind. Oggi, Percorso, Libreria, Quiz, Flashcard, Cronologia, Statistiche e Impostazioni.
 - **Logica e dati.** FastAPI in Python gestisce importazione, correzione, pianificazione e statistiche. SQLite conserva indice di ricerca, contenuti versionati e attività in tabelle separate. Il browser accede ai dati tramite API locali.
 - **Sorgente in sola lettura.** Configurare `VAULT_PATH` con il percorso assoluto della cartella `obsidian-vault` sul proprio computer. Limitare la scansione ai Markdown interni a questa cartella. Escludere directory nascoste e collegamenti simbolici esterni. Le correzioni dei riferimenti restano nel progetto.
@@ -89,9 +89,13 @@ Dipende da M3.
 
 ## 4. Dopo la versione locale
 
-Le estensioni seguenti sono indipendenti tra loro. Per la preparazione all’esame dare precedenza alla simulazione. Per esercitarsi su AWS iniziare dal laboratorio Bedrock. Le stime aggiuntive sono indicative e non rientrano nelle 46–66 ore.
+Il [pilota del tutor e del ripasso guidato](docs/PIANO-IMPLEMENTAZIONE-TUTOR.md) include due casi RAG con indizi, due confronti, quattro verifiche a sette giorni e la consultazione delle fonti. [Istruzioni per provarlo](README.md#tutor-e-verifica-a-sette-giorni)
 
-### M5 · Prima simulazione completa · 28–47 ore
+Le estensioni M5, M6 e M7 sono indipendenti tra loro. Per allenare il ritmo d’esame partire dalla simulazione. Per esercitarsi su AWS iniziare dal laboratorio Bedrock. Le stime aggiuntive sono indicative e non rientrano nelle 46–66 ore.
+
+### M5 · Prima simulazione completa
+
+Il [piano operativo per lo studio e le simulazioni](docs/PIANO-IMPLEMENTAZIONE-STUDIO.md) suddivide M5 in una prova breve da 5 domande (fase A, 15–24 ore) e una simulazione con banca riservata (fase D, 85–168 ore aggiuntive). La stima aggiornata di **100–192 ore** comprende la scrittura e la verifica dei 75 nuovi quesiti. Il piano dettaglia anche il ripasso mirato, il calendario d’esame e la prima verifica delle fonti di M6.
 
 - [ ] Preparare 75 nuovi quesiti verificati e tenerli fuori da allenamento e flashcard fino alla prima simulazione. Con i primi 25 si raggiungono 100 quesiti totali.
 - [ ] Implementare timer da 180 minuti, salvataggio, segnalibri e correzione finale. Modellare 65 quesiti valutati e 10 esclusi dal calcolo, indistinguibili durante la prova. [Formato AWS](https://aws.amazon.com/certification/certified-generative-ai-developer-professional/) · [Guida e criteri di valutazione](https://docs.aws.amazon.com/pdfs/aws-certification/latest/ai-professional-01/ai-professional-01.pdf#page=8)
@@ -99,10 +103,12 @@ Le estensioni seguenti sono indipendenti tra loro. Per la preparazione all’esa
 
 **Collaudo** · Nessun duplicato fra allenamento e prima simulazione. Un riavvio conserva la scadenza. Il tempo esaurito chiude la prova e le risposte mancanti contano come errori tra i 65 quesiti valutati. Le simulazioni successive segnalano eventuali quesiti già visti.
 
-### M6 · Tutor con fonti · 16–28 ore
+### M6 · Tutor con fonti
 
-- [ ] Preparare 20 richieste di prova, incluse 5 senza risposta nel vault. Definire per le altre 15 le sezioni attese e misurare prima la ricerca locale. Confrontare poi una variante con embeddings sullo stesso insieme.
-- [ ] Aggiungere Amazon Bedrock come opzione disattivata all’avvio. Prima dell’attivazione definire regione, modello, limite di spesa e contenuti inviabili. Inviare solo gli estratti necessari. Lasciare lo storico personale in locale e separare le istruzioni del tutor dal testo recuperato.
+La [fase G4](docs/PIANO-IMPLEMENTAZIONE-TUTOR.md#g4--chat-con-citazioni-delle-note-e-delle-guide) include la ricerca per sezione e l'integrazione opzionale di Bedrock. Il test di integrazione usa risposte simulate. Rimane da valutare la qualità delle risposte di un modello reale.
+
+- [x] Confrontare sulle 20 richieste di prova la ricerca ordinaria e quella per sezione. Valutare gli embeddings solo se emergono lacune su un insieme più ampio.
+- [x] Aggiungere Amazon Bedrock come opzione disattivata all’avvio. Configurare regione, modello e limiti di spesa. Richiedere la conferma degli estratti e mantenere lo storico personale in locale.
 - [ ] Richiedere collegamenti alle sezioni usate, segnalare prove insufficienti e salvare eventuali quiz generati come bozze. Mantenere disponibile la ricerca locale se il servizio è assente.
 
 **Collaudo proposto** · Per almeno 12 richieste su 15 la sezione attesa compare fra i primi tre risultati. Controllare manualmente che le citazioni sostengano le risposte. Per i cinque casi scoperti il tutor dichiara il limite. Con il tutor spento l’app non invia richieste ad AWS.

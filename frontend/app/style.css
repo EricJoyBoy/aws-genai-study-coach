@@ -243,7 +243,7 @@ nav a[aria-current],
   max-width: 1380px;
 }
 .top {
-  justify-content: space-between;
+  gap: 14px;
   margin-bottom: 26px;
   min-height: 59px;
 }
@@ -256,7 +256,9 @@ nav a[aria-current],
   text-transform: uppercase;
 }
 .search {
+  margin-left: auto;
   width: 292px;
+  min-width: 0;
   height: 44px;
   background: white;
   border-radius: 12px;
@@ -677,8 +679,7 @@ select:hover {
   width: 100%;
 }
 .task p,
-.feedback p,
-.markdown p {
+.feedback p {
   line-height: 1.7;
   color: #4b546b;
 }
@@ -732,6 +733,10 @@ details p {
 }
 .quick strong {
   font-size: 17px;
+}
+.focus,
+.result {
+  overflow-wrap: anywhere;
 }
 .focus {
   max-width: 845px;
@@ -873,114 +878,10 @@ h2 + .quiet {
 .fav {
   color: #f3a229;
 }
-dialog {
-  border: none;
-  margin: auto;
-  padding: 0;
-  width: min(860px, 96vw);
-  height: min(88dvh, 1000px);
-  border-radius: 18px;
-  background: white;
-  color: var(--ink);
-  overscroll-behavior: contain;
-}
 dialog::backdrop,
 .shade {
   background: #12152b70;
   backdrop-filter: blur(4px);
-}
-.reader-bar {
-  padding: 15px 20px;
-  position: sticky;
-  top: 0;
-  background: white;
-  border-bottom: 1px solid var(--line);
-  z-index: 2;
-}
-.reader-bar small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.reader-bar .secondary {
-  flex-shrink: 0;
-}
-.markdown {
-  padding: 24px 36px 64px;
-  overflow-wrap: anywhere;
-  font-size: 15px;
-  line-height: 1.75;
-  color: #343e56;
-}
-.markdown :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--ink);
-  scroll-margin-top: 96px;
-  font-weight: 750;
-  margin: 24px 0 12px;
-}
-.markdown h1 {
-  font-size: 27px;
-  margin-top: 0;
-}
-.markdown :is(p, ul, ol, table, blockquote, pre, hr) {
-  margin: 14px 0;
-}
-.markdown :is(ul, ol) {
-  padding-left: 22px;
-  list-style: disc;
-}
-.markdown ol {
-  list-style: decimal;
-}
-.markdown li {
-  margin: 5px 0;
-}
-.markdown :is(a, .wiki) {
-  display: inline;
-  color: #5940d0;
-  font-weight: 540;
-  text-align: left;
-}
-.markdown :is(a, .wiki):hover {
-  text-decoration: underline;
-}
-.markdown blockquote {
-  border-left: 3px solid var(--brand);
-  background: #f6f3ff;
-  padding: 1px 18px;
-  border-radius: 0 10px 10px 0;
-}
-.markdown table {
-  border-collapse: collapse;
-  display: block;
-  overflow: auto;
-  font-size: 14px;
-}
-.markdown :is(th, td) {
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  text-align: left;
-  min-width: 100px;
-}
-.markdown th,
-.markdown :not(pre) > code {
-  background: #f1f2f9;
-}
-.markdown pre {
-  background: #1b2034;
-  color: #f4f4ff;
-  border-radius: 12px;
-  padding: 18px;
-  overflow: auto;
-  font-size: 13px;
-}
-.markdown hr {
-  border-color: var(--line);
-}
-.markdown .highlight {
-  background: #fff2ba;
-  border-radius: 6px;
-  padding: 5px 9px;
 }
 @media (min-width: 1611px) {
   .workspace {
@@ -1049,9 +950,6 @@ dialog::backdrop,
   .top {
     justify-content: flex-start;
     gap: 14px;
-  }
-  .search {
-    margin-left: auto;
   }
   .workspace {
     padding-top: 24px;
@@ -1232,28 +1130,6 @@ dialog::backdrop,
   }
   .flash p {
     font-size: 15px;
-  }
-  dialog {
-    max-width: 100%;
-    max-height: 100%;
-    height: 100dvh;
-    width: 100%;
-    border-radius: 0;
-  }
-  .reader-bar {
-    gap: 5px;
-    padding: 10px 12px;
-  }
-  .reader-bar .secondary {
-    padding: 7px;
-    font-size: 12px;
-  }
-  .markdown {
-    padding: 15px 19px 40px;
-    font-size: 14px;
-  }
-  .markdown h1 {
-    font-size: 23px;
   }
 }
 @media (max-width: 370px) {

@@ -1,12 +1,12 @@
 [
   {
     "id": "1.1",
-    "name": "Progettare la soluzione",
+    "name": "Design a solution",
     "notes": [
       "Amazon Bedrock",
       "Amazon SageMaker"
     ],
-    "scenario": "Scegliere una soluzione con un vincolo di latenza e uno di gestione del modello. Definire come provarla.",
+    "scenario": "Choose an architecture that meets latency and model management requirements. Decide how to test it.",
     "skills": [
       "1.1.1",
       "1.1.2",
@@ -15,12 +15,12 @@
   },
   {
     "id": "1.2",
-    "name": "Scegliere e configurare il modello",
+    "name": "Select and configure a model",
     "notes": [
       "Dynamic Model Selection",
       "Model Inference Parameters"
     ],
-    "scenario": "Confrontare due modelli sugli stessi input usando qualità, costo e latenza.",
+    "scenario": "Compare two models on the same inputs. Measure quality, cost, and latency.",
     "skills": [
       "1.2.1",
       "1.2.2",
@@ -30,12 +30,12 @@
   },
   {
     "id": "1.3",
-    "name": "Validare e preparare i dati",
+    "name": "Validate and prepare data",
     "notes": [
       "AWS Glue Data Quality",
       "Data Processing & Transformation"
     ],
-    "scenario": "Gestire record incompleti prima dell’indicizzazione senza perdere le righe valide.",
+    "scenario": "Handle incomplete records before indexing while keeping valid rows.",
     "skills": [
       "1.3.1",
       "1.3.2",
@@ -45,12 +45,12 @@
   },
   {
     "id": "1.4",
-    "name": "Progettare l’archivio vettoriale",
+    "name": "Design a vector store",
     "notes": [
       "Data Storage Selection",
       "Aurora pgvector"
     ],
-    "scenario": "Confrontare due archivi per un team che usa già PostgreSQL e richiede filtri sui metadati.",
+    "scenario": "Compare two vector stores for a team that already uses PostgreSQL and needs metadata filters.",
     "skills": [
       "1.4.1",
       "1.4.2",
@@ -61,12 +61,12 @@
   },
   {
     "id": "1.5",
-    "name": "Progettare il recupero dei documenti",
+    "name": "Design document retrieval",
     "notes": [
       "Hybrid Search",
       "Bedrock Knowledge Bases"
     ],
-    "scenario": "Confrontare ricerca ibrida, filtri e riordino dei risultati per codici prodotto e richieste in linguaggio naturale.",
+    "scenario": "Compare hybrid search, filtering, and reranking for product codes and natural language queries.",
     "skills": [
       "1.5.1",
       "1.5.2",
@@ -78,12 +78,12 @@
   },
   {
     "id": "1.6",
-    "name": "Gestire i prompt",
+    "name": "Manage prompts",
     "notes": [
       "Prompt Engineering",
       "Bedrock Prompt Management"
     ],
-    "scenario": "Versionare un prompt e definire una prova di regressione prima del rilascio.",
+    "scenario": "Create a version of a prompt and design a regression test to run before release.",
     "skills": [
       "1.6.1",
       "1.6.2",
@@ -95,12 +95,12 @@
   },
   {
     "id": "2.1",
-    "name": "Integrare agenti e strumenti",
+    "name": "Integrate agents and tools",
     "notes": [
       "Bedrock Agents",
       "AWS Step Functions"
     ],
-    "scenario": "Progettare un rimborso con una fase esplorativa e una fase che richiede approvazione umana.",
+    "scenario": "Design a refund workflow that starts with an investigation and requires human approval before payment.",
     "skills": [
       "2.1.1",
       "2.1.2",
@@ -113,12 +113,12 @@
   },
   {
     "id": "2.2",
-    "name": "Distribuire i modelli",
+    "name": "Deploy models",
     "notes": [
       "Bedrock Custom Model Import",
       "Amazon SageMaker"
     ],
-    "scenario": "Confrontare due opzioni di rilascio per un modello personalizzato con picchi di traffico.",
+    "scenario": "Compare two ways to deploy a custom model that handles spikes in traffic.",
     "skills": [
       "2.2.1",
       "2.2.2",
@@ -127,12 +127,12 @@
   },
   {
     "id": "2.3",
-    "name": "Integrare sistemi aziendali",
+    "name": "Integrate enterprise systems",
     "notes": [
       "Cross-Account Access",
       "Data Compliance & Residency"
     ],
-    "scenario": "Disegnare i confini di accesso per due account e dati soggetti a vincoli geografici.",
+    "scenario": "Define access boundaries for two accounts that handle data subject to geographic restrictions.",
     "skills": [
       "2.3.1",
       "2.3.2",
@@ -143,12 +143,12 @@
   },
   {
     "id": "2.4",
-    "name": "Integrare le API dei modelli",
+    "name": "Integrate model APIs",
     "notes": [
       "Model Response Streaming",
       "Exponential Backoff"
     ],
-    "scenario": "Gestire errori temporanei e interruzioni durante una risposta in streaming.",
+    "scenario": "Handle transient errors and interruptions while streaming a response.",
     "skills": [
       "2.4.1",
       "2.4.2",
@@ -158,12 +158,12 @@
   },
   {
     "id": "2.5",
-    "name": "Integrare applicazioni e strumenti di sviluppo",
+    "name": "Integrate applications and developer tools",
     "notes": [
       "Amazon Q Developer",
       "AWS API Gateway"
     ],
-    "scenario": "Aggiungere un assistente a un prodotto esistente. Distinguere il percorso utente dagli strumenti per chi sviluppa.",
+    "scenario": "Add an assistant to an existing product. Identify which features serve end users and which tools support developers.",
     "skills": [
       "2.5.1",
       "2.5.2",
@@ -175,12 +175,12 @@
   },
   {
     "id": "3.1",
-    "name": "Controllare input e output",
+    "name": "Check inputs and outputs",
     "notes": [
       "Bedrock Guardrails",
       "RAG Grounding"
     ],
-    "scenario": "Separare i test per contenuti vietati dalle verifiche sul supporto delle fonti.",
+    "scenario": "Design separate tests for prohibited content and for claims supported by source material.",
     "skills": [
       "3.1.1",
       "3.1.2",
@@ -191,12 +191,12 @@
   },
   {
     "id": "3.2",
-    "name": "Proteggere dati e accessi",
+    "name": "Protect data and manage access",
     "notes": [
       "IAM for ML Workloads",
       "Data Security & Governance"
     ],
-    "scenario": "Limitare l’accesso ai documenti per reparto ed evitare dati personali nei log.",
+    "scenario": "Restrict document access by department and keep personal data out of logs.",
     "skills": [
       "3.2.1",
       "3.2.2",
@@ -205,12 +205,12 @@
   },
   {
     "id": "3.3",
-    "name": "Governance e conformità",
+    "name": "Governance and compliance",
     "notes": [
       "AWS CloudTrail",
       "Organization-Wide Access Control"
     ],
-    "scenario": "Definire quali evidenze conservare per ricostruire una modifica di configurazione.",
+    "scenario": "Decide what evidence to retain so you can trace a configuration change.",
     "skills": [
       "3.3.1",
       "3.3.2",
@@ -220,12 +220,12 @@
   },
   {
     "id": "3.4",
-    "name": "Applicare i principi di IA responsabile",
+    "name": "Apply responsible AI principles",
     "notes": [
       "Responsible AI",
       "SageMaker Clarify"
     ],
-    "scenario": "Indagare differenze nella qualità delle risposte fra gruppi di utenti e comunicarne i limiti.",
+    "scenario": "Investigate differences in response quality across user groups and explain the limits of your findings.",
     "skills": [
       "3.4.1",
       "3.4.2",
@@ -234,12 +234,12 @@
   },
   {
     "id": "4.1",
-    "name": "Ottimizzare i costi",
+    "name": "Optimize costs",
     "notes": [
       "Model Routing & Cascading",
       "Caching Strategies in Gen AI"
     ],
-    "scenario": "Confrontare costo per risposta utile e rischio di servire una risposta obsoleta.",
+    "scenario": "Weigh the cost per useful response against the risk of serving outdated information.",
     "skills": [
       "4.1.1",
       "4.1.2",
@@ -249,12 +249,12 @@
   },
   {
     "id": "4.2",
-    "name": "Ottimizzare le prestazioni",
+    "name": "Optimize performance",
     "notes": [
       "On-Demand vs Provisioned Throughput",
       "Model Response Streaming"
     ],
-    "scenario": "Distinguere tempo al primo token e tempo totale con traffico variabile.",
+    "scenario": "Compare time to first token with total response time as traffic varies.",
     "skills": [
       "4.2.1",
       "4.2.2",
@@ -266,12 +266,12 @@
   },
   {
     "id": "4.3",
-    "name": "Monitorare l’applicazione",
+    "name": "Monitor the application",
     "notes": [
       "Amazon CloudWatch",
       "X-Ray"
     ],
-    "scenario": "Impostare un allarme e isolare la componente che introduce latenza.",
+    "scenario": "Set up an alarm and identify the component that adds latency.",
     "skills": [
       "4.3.1",
       "4.3.2",
@@ -283,12 +283,12 @@
   },
   {
     "id": "5.1",
-    "name": "Valutare la qualità",
+    "name": "Evaluate quality",
     "notes": [
       "Evaluation Metrics",
       "Model Evaluation Strategy"
     ],
-    "scenario": "Preparare un insieme di casi che misuri separatamente recupero e fedeltà della risposta.",
+    "scenario": "Build a test set that measures retrieval quality and response faithfulness separately.",
     "skills": [
       "5.1.1",
       "5.1.2",
@@ -303,12 +303,12 @@
   },
   {
     "id": "5.2",
-    "name": "Diagnosticare i guasti",
+    "name": "Troubleshoot failures",
     "notes": [
       "RAG Troubleshooting",
       "Bedrock Knowledge Bases"
     ],
-    "scenario": "Distinguere un indice vuoto da un recupero impreciso e scegliere quale evidenza raccogliere prima.",
+    "scenario": "Distinguish an empty index from poor retrieval and decide what evidence to collect first.",
     "skills": [
       "5.2.1",
       "5.2.2",

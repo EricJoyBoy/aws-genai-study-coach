@@ -1,72 +1,165 @@
 # AWS GenAI Study Coach
 
-Applicazione locale per preparare la certificazione **AWS Certified Generative AI Developer – Professional (AIP-C01)**. Parti da un problema di architettura, scegli la soluzione e riapri la sezione degli appunti che spiega la decisione.
+Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **115 scenario questions and 115 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
 
-[Avvio](#avvio) · [Matrice di studio](MATRICE-AIP-C01.md) · [Bacheca e issue](ROADMAP.md) · [Piano di implementazione](PIANO-IMPLEMENTAZIONE.md)
+Make an architecture decision, compare the alternatives and open the passage that explains the trade-off. Review with spaced repetition or try a guided RAG case and come back seven days later for a new scenario.
 
-![Dashboard di Study Coach con un piano da venti minuti, il primo quiz RAG e i cinque domini](docs/dashboard.png)
+The English study library includes **8 lessons and 58 guides**. You can search the bundled material without an AWS account, connect your own Obsidian vault or opt in to Amazon Bedrock for answers with citations.
 
-## Avvio
+[Quick start](#quick-start) · [First session](#your-first-20-minutes) · [Library](#library) · [Guided practice](#guided-practice-and-independent-checks) · [Source tutor](#source-tutor) · [Backups](#data-and-backups) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
 
-Su macOS o Linux servono Python 3.11 o successivo con `venv` e SQLite FTS5, Node.js 20.9 o successivo e npm. Il primo avvio richiede Internet per installare le dipendenze. Non servono account o credenziali AWS.
+[![Study Coach dashboard showing a 20-minute plan, the RAG and hybrid search quiz, reading progress and the five exam domains](docs/dashboard.png)](docs/dashboard.png)
+
+*The Today dashboard with the optional reference vault connected. Select the screenshot to view it at full resolution.*
+
+## Quick start
+
+On macOS or Linux, install Python 3.11 or later with `venv` and SQLite FTS5, Node.js 20.9 or later, and npm. The first run needs an internet connection to install dependencies.
 
 ```bash
 git clone https://github.com/EricJoyBoy/aws-genai-study-coach.git
 cd aws-genai-study-coach
-./avvia.sh
+./start.sh
 ```
 
-Apri [Study Coach in locale](http://127.0.0.1:8765). Per fermare il server premi **Ctrl+C** nel terminale. Le volte successive basta `./avvia.sh`. A parità di sorgenti e dipendenze funziona anche offline. Per selezionare un interprete al primo avvio usa ad esempio `PYTHON=python3.13 ./avvia.sh`.
+Open [Study Coach](http://127.0.0.1:8765) in your browser. Press **Ctrl+C** in the terminal to stop the server. Run `./start.sh` again to start it. The launcher reuses the installed dependencies and the compiled interface when they are up to date.
 
-### Collegare gli appunti
+To choose a Python interpreter for the initial setup, run `PYTHON=python3.13 ./start.sh`.
 
-Quiz e flashcard funzionano anche senza Obsidian. Per la libreria, l’app cerca la cartella seguente.
+## Your first 20 minutes
+
+Open **Today** and choose a session length. For a first session, try this sequence.
+
+| Time | Activity | What to do |
+| --- | --- | --- |
+| 5 min | Read | Open **Hybrid Search** if you have the reference vault. Otherwise, search [Guides](http://127.0.0.1:8765/#guides) for `1.5.1` and read **Chunking technical manuals**. |
+| 10 min | Practice | Start **RAG and hybrid search**. Answer five scenarios and read the feedback for each choice. Follow a source link to investigate a mistake. |
+| 5 min | Review | Open **New flashcards**, recall each answer before revealing it, then rate how easily you remembered it. The FSRS scheduler uses your ratings to plan future reviews. |
+
+Use **History** to resume a session or retry missed questions. The original attempt stays in your history. **Statistics** shows first-answer accuracy, reading progress and card reviews separately.
+
+## Exam coverage
+
+The [practice bank](content/questions.json) contains **115 questions and 115 flashcards** across all **98 skills, 20 objectives and five domains** in the [study plan](content/tasks.json). There are 92 single-answer questions and 23 that require two answers. Each option has its own explanation.
+
+- **Study path → Practice by skill** lets you focus on one decision.
+- **[Quiz](http://127.0.0.1:8765/#quiz)** lets you choose a domain, objective and question count.
+- **Statistics → Exam skills** distinguishes skills in the catalog, skills currently available for practice and skills you have attempted.
+
+Coverage means that each skill has at least one question. It does not predict an exam score. Compare the [coverage matrix](MATRICE-AIP-C01.md) with the [AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html).
+
+<a name="studiare-nella-libreria"></a>
+
+## Library
+
+| Section | What you can do |
+| --- | --- |
+| [Lessons](http://127.0.0.1:8765/#lessons) | Read eight offline lessons covering 15 priority skills. Search by topic or skill number, work through a scenario and launch its quiz or flashcards. |
+| [Guides](http://127.0.0.1:8765/#guides) | Explore 58 English readings across seven phases. Filter by domain, objective, skill or access. The summaries and worked examples are available offline. **Open original** opens the external source. |
+| [Notes](http://127.0.0.1:8765/#library) | Search the optional reference vault by keyword or function name. Open a result at the matching passage, mark it as read or save it as a favorite. |
+
+The reference vault adds 97 notes to the eight bundled lessons, bringing the Library total to **105**. Guides appear in a separate tab. One guide may cover several skills, and two readings can lead to the same question. Use **Practice case** to switch between cases on a shared guide.
+
+**Phase 4** offers two ways to practice the same 14 implementation skills. Start with [Set 1 · Core](http://127.0.0.1:8765/#guides/phase/4), then try [Set 2 · Applied](http://127.0.0.1:8765/#guides/phase/4/2) to see how a change in requirements affects your decision. Each set has 14 questions and 14 flashcards. Search for `CertUp Italian` in Guides to find optional Italian readings on agent memory, MCP tools and inference modes. The **Italian link** label identifies these three guides.
+
+In the reader, **Sources** connects a passage to its technical reference and practice question. **Referenced by** shows where other notes link to it. Return to your quiz with the reader’s back button. Press **Esc** to close an open panel, then press it again to leave the reader.
+
+### Connect an Obsidian vault
+
+Download the [reference notes](https://github.com/agentslx/AWS-Generative-AI-Resources/tree/6faa4822a16d4faaeeaf01642973af459afb98e0/obsidian-vault) outside the project. By default, Study Coach looks in this directory.
 
 ```text
 ~/Documents/Obsidian Vault/AWS-Generative-AI-Resources/obsidian-vault
 ```
 
-Se non hai le note, puoi scaricare [la versione usata per lo sviluppo](https://github.com/agentslx/AWS-Generative-AI-Resources/tree/6faa4822a16d4faaeeaf01642973af459afb98e0) in una cartella separata dal progetto. Per indicare un percorso diverso, copia [`.env.example`](.env.example) in `.env`, imposta `VAULT_PATH` sulla sottocartella `obsidian-vault` mantenendo le virgolette e riavvia il server.
+For a different location, copy [`.env.example`](.env.example) to `.env`, set `VAULT_PATH` to the directory containing the Markdown files and restart the server. Keep quotes around paths with spaces.
 
-Le note vengono indicizzate in sola lettura. Dopo una modifica scegli **Libreria → Aggiorna libreria**. In **Impostazioni** trovi riferimenti mancanti o ambigui e note da ricollegare. Se il percorso è errato, l’ultimo indice valido resta disponibile.
+Study Coach reads the vault without changing its files. Choose **Library → Notes → Refresh library** after editing a note. **Settings** lists missing or ambiguous links. If the vault becomes unavailable, the last successful index remains available.
 
-## Prima sessione in 20 minuti
+The [library manifest](content/library.json) applies corrections in the reader, search results and source tutor only when the file matches the reviewed revision. A [source check](content/sources.json) applies to the cited passage. If you change or remove a note after indexing, related questions may be suspended. Restore the reviewed note or review the change, increment the question version and refresh the library.
 
-1. **5 minuti** · In **Oggi** apri *Hybrid Search*. Leggi quando conviene combinare parole chiave e vettori, poi seleziona **Segna letta**.
-2. **10 minuti** · Avvia *RAG e ricerca ibrida*. Rispondi a cinque scenari in inglese. Dopo ogni invio trovi le motivazioni in italiano, la nota pertinente e la fonte AWS.
-3. **5 minuti** · Ripassa cinque flashcard e valuta quanto è stato facile ricordare la risposta. FSRS pianifica il prossimo ripasso.
+<a name="tutor-e-verifica-a-sette-giorni"></a>
 
-Per cambiare la durata usa il selettore nel piano del giorno. **Percorso** collega gli obiettivi ai cinque domini. **Cronologia** permette di riprendere una sessione o riprovare gli errori senza sovrascrivere il primo tentativo. **Statistiche** distingue accuratezza, letture e ripassi.
+## Guided practice and independent checks
 
-## Copertura e limiti
+1. Open **Quiz → Guided practice** and choose **Retrieval strategy** or **Retrieval granularity**. Explain your reasoning before selecting **Show choices**. You can ask for up to two hints. The scratchpad clears when you leave the page.
+2. Submit your answer and compare it with the criteria and sources. **Change one constraint** gives you a related scenario. **History** keeps your selection and the hints you used.
+3. Seven days after your first guided answer or eligible follow-up, **Today** offers a two-minute **Independent check**. Further practice leaves the due date unchanged. **Later** defers the check for 24 hours. Skipping an opened case uses it up.
+4. **Statistics → Independent checks** counts first attempts on fresh cases completed without help. Opening study materials during a check records assistance. Select **I used help** if you consulted another source.
 
-La versione locale include **25 quesiti originali** di cui quattro a risposta multipla, **25 flashcard** e una mappa di **20 obiettivi**. Le domande esercitano 22 competenze specifiche. La copertura in dashboard indica la quota di obiettivi esercitati. Per conoscere le competenze ancora da trattare consulta **Percorso** e la [guida AWS](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01.html).
+The [six extra cases](content/coach-cases.json) include two comparison scenarios and four independent checks. They are separate from the regular practice bank and flashcard schedule.
 
-Le risposte sono state confrontate con le fonti AWS indicate in [content/questions.json](content/questions.json). Le modifiche successive alla prima indicizzazione di una nota locale sospendono i quesiti associati. Per riabilitarli, ripristina la fonte o ricontrolla il contenuto, aggiorna la versione del quesito e ricarica la libreria. Le fonti esterne si aprono su richiesta e non vengono monitorate automaticamente.
+## Source tutor
 
-Simulazione con domande riservate, tutor Bedrock e laboratori AWS sono previsti nelle [fasi M5–M7](ROADMAP.md). Questa versione non crea risorse cloud.
+Open **Library → Source tutor** or select **Ask about these sources** after reviewing an answer. Try asking *How does hierarchical chunking replace child chunks with a parent chunk?*
 
-## Dati e backup
+Select up to 12 sources. If you select one note, you can narrow the search to one section. **Preview sources** searches locally and returns up to three passages. Open a citation to inspect the relevant line or guide. Bundled lessons and guide summaries are searchable without a vault.
 
-- L’app serve interfaccia e API da un singolo processo FastAPI su `127.0.0.1`. È pensata per uso personale sul proprio computer.
-- `data/study.db` contiene una copia indicizzata delle note e i progressi. Non pubblicare questa cartella. Il piano giornaliero e i rinvii sono salvati nel browser.
-- Da **Impostazioni → Esporta backup** ottieni un file JSON con cronologia dei quiz, valutazioni, letture e preferiti. Conserva separatamente il vault originale.
-- Per ripristinare collega lo stesso vault, esporta i progressi correnti e usa **Ripristina backup**. La conferma sostituisce i progressi locali. La procedura non modifica i Markdown.
+### Optional Amazon Bedrock answers
 
-## Sviluppo e test
+Bedrock is off whenever the server starts. To enable it, first run Study Coach once, then install the optional SDK from the project root.
 
-Il frontend Next.js, TypeScript e Tailwind viene compilato in `frontend/out`. Per forzare la compilazione usa `./avvia.sh --rebuild`. Dopo il primo avvio, dalla radice del progetto puoi eseguire i controlli seguenti.
+```bash
+.venv/bin/python -m pip install -r backend/requirements-bedrock.txt
+```
+
+1. Configure an AWS profile for the Python process. Keep credentials out of the web interface.
+2. In **Settings → Source tutor**, enter the Region, a [Converse-compatible model](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-runtime/client/converse.html) ID, input and output rates in USD per million tokens, a per-request limit and a session budget. Enable Bedrock and save.
+3. Preview the passages and check what they contain. **Send to Bedrock** sends your question, the numbered excerpts and the tutor instructions. Confirm each request separately. Verify that the cited passages support the answer.
+
+Previews expire after five minutes. Missing sources, conflicting references and references marked for review block sending. The server estimates input cost from the byte count and reserves the cost of up to 600 output tokens. It keeps the reservation after a timeout and does not retry automatically. Tabs share the budget until the server restarts. The estimate cannot guarantee the amount AWS will bill.
+
+<a name="dati-e-backup"></a>
+
+## Data and backups
+
+FastAPI serves the interface and API on `127.0.0.1`. The app stores the search index and study progress in `data/study.db`. Keep that directory private. The browser stores your daily plan, reading position and display preferences.
+
+- **Settings → Export backup** saves quiz history, flashcard ratings, reading progress and favorites as JSON. Version 2 also preserves guided attempts, independent checks, deferrals and previously seen cases.
+- **Settings → Restore backup** replaces current progress after confirmation. Connect the same vault and export your current progress first. The app accepts versions 1 and 2. Restoring version 1 clears tutor progress. If a required revision for an open exercise is missing, the restore stops.
+- Keep a separate copy of the original Markdown files. Backups exclude note contents, conversations, AWS credentials and Bedrock settings.
+
+<a name="sviluppo-e-test"></a>
+
+## Development and tests
+
+The Next.js frontend uses TypeScript and Tailwind CSS. The launcher builds a static export in `frontend/out`. Run `./start.sh --rebuild` to force a rebuild. Restart the server and reload the page after code changes.
+
+### Update study material
+
+- Edit [interface labels](frontend/app/messages.ts), [exam objectives](content/tasks.json) and [lesson files](content/lessons/) in English.
+- Update [guides](content/guides.json), [questions](content/questions.json) and [source records](content/sources.json) together. In a guide binding, `phase` and `practiceSet` both default to 1. A binding can override the title, summary, decision, example or limitation for a particular case.
+- The [guide validator](backend/guides.py) checks URLs, pinned GitHub revisions, skill mappings and question versions. `GET /api/guides` reports the loaded guides and question availability. If an update fails validation, the server retains the last valid guide catalog in memory. Fix the files and select **Refresh library**.
+
+### Run the checks
+
+After the first launch, run these commands from the project root.
 
 ```bash
 .venv/bin/python -m pytest -q backend
 npm --prefix frontend run typecheck
+NEXT_TELEMETRY_DISABLED=1 npm --prefix frontend run build
 npm --prefix frontend run test:browser
+npm --prefix frontend run test:browser -- --synthetic
 ```
 
-Il test browser richiede Google Chrome, avvia un server temporaneo con dati isolati e blocca le richieste esterne. Per verificare anche tutte le sezioni delle note in una posizione personalizzata, esegui i test Python con `AIP_TEST_VAULT` impostato sul vault di riferimento.
+Browser tests require Google Chrome. They use an isolated database and block external requests. The synthetic vault exercises duplicate names and relative links. The Bedrock tests use a simulated service and skip the SDK contract test when the optional dependency is absent.
 
-## Fonti e attribuzione
+The following checks require the reference vault. Set `AIP_TEST_VAULT` for Python and `VAULT_PATH` for the browser tests if the vault is outside the default location.
 
-La libreria di riferimento contiene 97 note di [agentslx/AWS-Generative-AI-Resources](https://github.com/agentslx/AWS-Generative-AI-Resources/tree/6faa4822a16d4faaeeaf01642973af459afb98e0), pubblicate con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le note restano nel repository originale.
+```bash
+.venv/bin/python -m backend.evaluate_tutor
+ALL_NOTES=1 npm --prefix frontend run test:browser
+```
 
-Il progetto è indipendente da Amazon Web Services. Le esercitazioni sono originali e non riproducono domande ufficiali d’esame.
+The tutor evaluation reports where the expected passages ranked. The full reader test checks 360 code blocks and 1,184 internal links across all 105 notes and lessons.
+
+## Sources and acknowledgments
+
+The 97 reference notes come from [agentslx/AWS-Generative-AI-Resources](https://github.com/agentslx/AWS-Generative-AI-Resources/tree/6faa4822a16d4faaeeaf01642973af459afb98e0) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They remain in the original repository. Study Coach identifies corrected copies in the reader.
+
+The [guide catalog](content/guides.json) contains original summaries and examples. It links to AWS documentation, two AWS Builder Center articles by Mohamed Noordeen Alaudeen, two AWS Samples projects and a chapter by jrajath94. GitHub links point to the reviewed revisions. The AWS Samples cards link to their licenses. Running the examples in AWS may incur charges. No reuse license was verified for the jrajath94 chapter.
+
+Study Coach is an independent project with no affiliation to Amazon Web Services. The practice questions are original and do not reproduce official exam questions.
+
+[Coverage matrix](MATRICE-AIP-C01.md) · [Roadmap](ROADMAP.md) · [Implementation plan](PIANO-IMPLEMENTAZIONE.md) · [Tutor design](docs/PIANO-IMPLEMENTAZIONE-TUTOR.md)

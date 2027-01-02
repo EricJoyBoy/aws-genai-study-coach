@@ -1,25 +1,15 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect } from "react";
+import type { Destination } from "./navigation";
 import tasks from "../../content/tasks.json";
 export { tasks };
-export const domains = [
-  "Modelli e dati",
-  "Implementazione",
-  "Sicurezza e governance",
-  "Ottimizzazione",
-  "Test e diagnosi",
-];
 export const weights = [31, 26, 20, 12, 11];
-export const categories: Record<string, string> = {
-  index: "Guide e indice",
-  services: "Servizi AWS",
-  "ai-practices": "Pratiche AI",
-  "data-practices": "Gestione dati",
-  "monitoring-practices": "Monitoraggio",
-  "security-practices": "Sicurezza",
-};
 export type Note = {
+  lesson?: { number: number; minutes: number; summary: string };
+  corrected?: boolean;
   id: string;
   title: string;
+  path: string;
+  sources: Reference["status"][];
   category: string;
   domains: number[];
   read: boolean;
@@ -31,6 +21,9 @@ export type Question = {
   skill: string;
   note: string;
   section: string;
+  source: string;
+  version: number;
+  verifiedAt: string;
   card: { front: string; back: string };
   due: boolean;
   dueAt: string | null;
@@ -38,7 +31,7 @@ export type Question = {
 };
 export type Item = Pick<
   Question,
-  "id" | "task" | "skill" | "note" | "section"
+  "id" | "task" | "skill" | "note" | "section" | "version"
 > & {
   answeredAt?: string;
   question: string;
@@ -55,11 +48,80 @@ export type Session = {
   createdAt: string;
   items: Item[];
 };
+export type GuideBinding = Pick<
+  Question,
+  "task" | "skill" | "version" | "note" | "section"
+> & {
+  questionId: string;
+  phase: number;
+  practiceSet?: number;
+  title?: string;
+  summary?: string;
+  limitation?: string;
+  decision?: string;
+  example?: string;
+  noteId: string | null;
+  available: boolean;
+};
+export type Guide = {
+  id: string;
+  title: string;
+  provider: string;
+  kind: "lesson" | "example" | "chapter" | "practice";
+  language: "it" | "en";
+  access: "free" | "freemium" | "paid";
+  account: boolean;
+  cloudCost: boolean;
+  url: string;
+  italianReading?: string;
+  revision?: string;
+  licenseUrl?: string;
+  status: "reviewed" | "stale" | "unavailable";
+  checkedAt: string;
+  summary: string;
+  example?: string;
+  decision: string;
+  limitation: string;
+  bindings: GuideBinding[];
+};
+export type CoachAttempt = {
+  id: string;
+  lesson: string | null;
+  kind: "guided" | "contrast" | "check" | "skill" | "objective" | "repeat";
+  title: string;
+  createdAt: string;
+  ended: string | null;
+  correct: boolean | null;
+  skipped: boolean;
+  assisted: boolean;
+  hints: number;
+  revision: number;
+};
+export type CoachCheck = {
+  id: string;
+  origin: string;
+  dueAt: string;
+  deferred: boolean;
+  due: boolean;
+  available: boolean;
+  attempt: string | null;
+};
 export type State = {
+  coach?: {
+    lessons: { id: string; title: string; skill: string }[];
+    attempts: CoachAttempt[];
+    checks: CoachCheck[];
+    warnings: string[];
+  };
+  guides: Guide[];
+  guideError: string | null;
+  catalogSkills: string[];
+  catalogSize: number;
   notes: Note[];
   lastNote: string | null;
   aliases: Record<string, string>;
   missing: Record<string, number>;
+  brokenSections: Record<string, number>;
   ambiguous: Record<string, number>;
   renamed: { id: string; title: string; candidates: string[] }[];
   suspended: Record<string, string>;
@@ -71,6 +133,7 @@ type Controls = {
   state: State;
   busy: boolean;
   go: (page: string) => void;
+  read: (destination: Destination) => void;
   openNote: (note: string, section?: string) => void;
   start: (ids: string[], label: string) => void;
   post: (url: string, data?: unknown, message?: string) => Promise<boolean>;
@@ -102,18 +165,17 @@ export async function api<T>(
     throw new Error(
       typeof detail === "string"
         ? detail
-        : "Operazione non riuscita. Controlla i dati e riprova.",
+        : "The operation failed. Check your data and try again.",
     );
   }
   return response.json();
 }
-export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleString("it-IT", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+export function useExposure(id?: string) {
+  useEffect(() => {
+    if (id) void api("coach/exposed", { ids: [id] }).catch(() => {});
+  }, [id]);
+}
+
 export const isCorrect = (q: Item) =>
   !!q.correct &&
   q.selected?.length === q.correct.length &&
@@ -161,3 +223,60 @@ export function nextStep(session: Session) {
 }
 export const rag = (qs: Question[]) =>
   qs.filter((q) => q.id.startsWith("rag-")).map((q) => q.id);
+
+export type Heading = {
+  id: string;
+  title: string;
+  line: number;
+  end: number;
+  level: number;
+  trail: string[];
+};
+export type LinkRef = {
+  raw: string;
+  label: string;
+  line: number;
+  wiki: boolean;
+  status: "ok" | "section" | "ambiguous" | "missing" | "blocked";
+  target?: string;
+  anchor?: string;
+  section: string;
+  excerpt: string;
+  choices?: { id: string; anchor: string; name: string; line?: number }[];
+};
+export type Reference = {
+  anchor: string;
+  section: string;
+  question: string | null;
+  skill: string | null;
+  verifiedAt: string | null;
+  reviewedAt: string | null;
+  line: number | null;
+  status: "candidate" | "matched" | "conflict" | "stale";
+  claim: string | null;
+  suspended: boolean;
+  sources: { url: string; title: string }[];
+};
+export type DocumentData = {
+  version: string;
+  guideIds: string[];
+  body: string;
+  tableFixes: Record<number, string>;
+  headings: Heading[];
+  links: LinkRef[];
+  references: Reference[];
+  incoming: {
+    source: string;
+    section: string;
+    line: number;
+    excerpt: string;
+    anchor: string;
+  }[];
+  previews: Record<string, string>;
+};
+export type Hit = {
+  title: string;
+  section: string;
+  excerpt: string;
+  line: number;
+};

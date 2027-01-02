@@ -13,6 +13,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 Text = Annotated[str, Field(min_length=1)]
 Key = Annotated[str, Field(min_length=1, max_length=128)]
+MAX_PRACTICE_ITEMS = 200
 Answers = Annotated[list[Key], Field(min_length=1)]
 Grade = Literal[1, 2, 3, 4]
 scheduler = Scheduler(enable_fuzzing=False)
@@ -55,15 +56,26 @@ class Question(Model):
     def check_options(self):
         choices = {option.id for option in self.options}
         if len(choices) != len(self.options) or not set(self.correct) < choices:
-            raise ValueError("Alternative o soluzione non valide.")
+            raise ValueError("Invalid options or answer key.")
         for answers in (self.correct, self.selected or []):
             if len(set(answers)) != len(answers) or not set(answers) <= choices:
-                raise ValueError("Selezione non valida.")
+                raise ValueError("Invalid selection.")
         if not self.skill.startswith(self.task + "."):
-            raise ValueError("Competenza e obiettivo incoerenti.")
+            raise ValueError("The skill and objective do not match.")
         return self
 
-    def public(self):
+    def public(self, bank=None):
+        # Older snapshots store Italian feedback. Use the English explanations
+        # only for the same revision and choices, without rewriting the snapshot.
+        feedback = None
+        if self.selected:
+            current = bank.get(self.id) if bank else None
+            options = self.options
+            if (current and current.version == self.version and current.question == self.question
+                    and set(current.correct) == set(self.correct)
+                    and {(o.id, o.text) for o in current.options} == {(o.id, o.text) for o in self.options}):
+                options = current.options
+            feedback = {o.id: o.explanation for o in options}
         return {
             **self.model_dump(include={"id", "task", "skill", "question", "version", "note",
                                        "section", "source", "selected", "answeredAt"}),
@@ -71,7 +83,7 @@ class Question(Model):
             "options": [{"id": o.id, "text": o.text} for o in self.options],
             "isCorrect": set(self.selected) == set(self.correct) if self.selected else None,
             "correct": self.correct if self.selected else None,
-            "explanations": {o.id: o.explanation for o in self.options} if self.selected else None,
+            "explanations": feedback,
         }
 
 
@@ -84,12 +96,12 @@ class Session(Model):
     @model_validator(mode="after")
     def check_ids(self):
         if len(set(q.id for q in self.items)) != len(self.items):
-            raise ValueError("Domande duplicate nella stessa sessione.")
+            raise ValueError("Duplicate questions in the same session.")
         return self
 
-    def public(self):
+    def public(self, bank=None):
         return {"id": self.id, "label": self.label, "createdAt": self.createdAt,
-                "items": [q.public() for q in self.items]}
+                "items": [q.public(bank) for q in self.items]}
 
 
 def sessions(db):
@@ -98,7 +110,7 @@ def sessions(db):
 
 
 class NewSession(Model):
-    ids: list[Key] = Field(min_length=1, max_length=100)
+    ids: list[Key] = Field(min_length=1, max_length=MAX_PRACTICE_ITEMS)
     label: Text = Field(max_length=180)
 
 
@@ -109,11 +121,11 @@ class Answer(Model):
 
 def start(db, bank, request, now):
     if len(set(request.ids)) != len(request.ids):
-        raise HTTPException(422, "Domande duplicate.")
+        raise HTTPException(422, "Duplicate questions.")
     items = []
     for key in request.ids:
         if key not in bank:
-            raise HTTPException(404, "Domanda non disponibile. Aggiorna la sessione.")
+            raise HTTPException(404, "Question unavailable. Refresh the session.")
         q = bank[key].model_copy(deep=True)
         random.shuffle(q.options)
         items.append(q)
@@ -122,27 +134,27 @@ def start(db, bank, request, now):
     return session.public()
 
 
-def submit(db, session_id, answer, now):
+def submit(db, session_id, answer, now, bank=None):
     result = db.execute("SELECT snapshot FROM sessions WHERE id=?", (session_id,)).fetchone()
     if not result:
-        raise HTTPException(404, "Sessione non trovata.")
+        raise HTTPException(404, "Session not found.")
     session = Session.model_validate_json(result["snapshot"])
     item = next((q for q in session.items if q.id == answer.id), None)
     if not item:
-        raise HTTPException(404, "Domanda non trovata.")
+        raise HTTPException(404, "Question not found.")
     selected = set(answer.selected)
     if (len(selected) != len(answer.selected) or len(selected) > len(item.correct)
             or not selected <= {o.id for o in item.options}):
-        raise HTTPException(422, "Selezione non valida.")
+        raise HTTPException(422, "Invalid selection.")
     if item.selected:
         if set(item.selected) != selected:
-            raise HTTPException(409, "Hai già risposto a questa domanda.")
+            raise HTTPException(409, "You’ve already answered this question.")
     else:
         item.selected = answer.selected
         item.answeredAt = now
         db.execute("UPDATE sessions SET snapshot=? WHERE id=?",
                    (session.model_dump_json(), session_id))
-    return session.public()
+    return session.public(bank)
 
 
 def register_sources(db, questions):
@@ -166,9 +178,9 @@ def available(db, questions):
         known = revisions.get((key, q.version))
         actual = sources[q.note]
         if len(actual) > 1:
-            suspended[key] = "Titolo della nota ambiguo"
+            suspended[key] = "Ambiguous note title"
         elif known and actual != [known]:
-            suspended[key] = "Nota modificata o rimossa"
+            suspended[key] = "Note changed or removed"
         else:
             bank[key] = q
     return bank, suspended
@@ -189,7 +201,7 @@ def review(db, entry: Review):
     before = Card.from_dict(json.loads(previous["card"])) if previous else Card(due=entry.at)
     when = entry.at
     if before.last_review and when < before.last_review:
-        raise HTTPException(422, "Controlla l’orologio. L’ultimo ripasso risulta nel futuro.")
+        raise HTTPException(422, "Check your clock. The last review is dated in the future.")
     after, _ = scheduler.review_card(before, Rating(entry.rating), review_datetime=when)
     db.execute("INSERT INTO reviews VALUES(?,?,?,?)",
                (entry.id, entry.rating, when.isoformat(), json.dumps(after.to_dict())))

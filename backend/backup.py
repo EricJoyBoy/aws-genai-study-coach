@@ -9,7 +9,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from pydantic import AwareDatetime, Field, model_validator
 
-from . import study
+from . import coaching, study
 
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 
@@ -41,17 +41,25 @@ class Backup(study.Model):
         for keys in ([n.path for n in self.notes], [s.id for s in self.history],
                      [(r.question_id, r.version) for r in self.revisions]):
             if len(keys) != len(set(keys)):
-                raise ValueError("Dati duplicati nel backup.")
+                raise ValueError("The backup contains duplicate entries.")
         for note in self.notes:
             path = PurePosixPath(note.path)
             if path.is_absolute() or ".." in path.parts or path.suffix.casefold() != ".md":
-                raise ValueError("Riferimento alla nota non valido.")
+                raise ValueError("Invalid note reference.")
         return self
 
 
+class BackupV2(Backup):
+    version: Literal[2]
+    coach: coaching.Progress
+
+
 def export(db, now):
-    return Backup(
-        version=1,
+    data = coaching.progress(db)
+    with_coach = data.attempts or data.checks or data.exposed
+    schema = BackupV2 if with_coach else Backup
+    return schema(
+        **({"version": 2, "coach": data} if with_coach else {"version": 1}),
         createdAt=now,
         notes=[dict(row) for row in db.execute("""
             SELECT path,digest,read,favorite,opened FROM notes
@@ -86,7 +94,7 @@ def restore(db: sqlite3.Connection, payload: Backup, bank):
         elif len(rows) == 1 and rows[0]["id"] not in restored:
             key = rows[0]["id"]
         else:
-            raise HTTPException(409, "Il backup contiene collegamenti ambigui alle note.")
+            raise HTTPException(409, "The backup contains ambiguous links to notes.")
         restored.add(key)
         opened = note.opened.astimezone(UTC).isoformat() if note.opened else None
         db.execute("UPDATE notes SET read=?,favorite=?,opened=? WHERE id=?",
@@ -106,4 +114,4 @@ def restore(db: sqlite3.Connection, payload: Backup, bank):
             entry.at = entry.at.astimezone(UTC)
             study.review(db, entry)
     except (ValueError, OverflowError) as exc:
-        raise HTTPException(422, "Date dei ripassi non valide.") from exc
+        raise HTTPException(422, "Invalid review dates.") from exc

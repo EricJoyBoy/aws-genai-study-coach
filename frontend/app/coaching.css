@@ -1,0 +1,149 @@
+.lesson-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 12px;
+}
+.lesson-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  border: 1px solid #dcd5fa;
+  color: #4426af;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #f6f4ff, #faf9ff);
+}
+.lesson-link small,
+.lesson-link strong {
+  display: block;
+}
+.lesson-link small {
+  color: #6249bb;
+  margin-bottom: 5px;
+  font-weight: 550;
+}
+.lesson-link strong {
+  font-family: var(--head);
+  font-size: 16px;
+}
+.lesson-link:hover {
+  border-color: var(--brand);
+  background: var(--lav);
+}
+.training-history {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 22px;
+}
+.training-history .row-action {
+  text-align: left;
+  width: 100%;
+  padding-block: 6px;
+  min-width: 0;
+}
+.training-history small {
+  display: block;
+}
+.training,
+.training-history {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.training fieldset,
+.training label {
+  min-width: 0;
+}
+.training textarea,
+.training select,
+.training input:not([type="checkbox"]) {
+  display: block;
+  padding: 11px 12px;
+  margin-top: 6px;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #d4d7e3;
+  color: var(--ink);
+  font-size: 15px;
+}
+.training textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.training .criterion {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.training .criterion svg {
+  align-self: start;
+  margin-top: 3px;
+}
+.training .link {
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.training details form {
+  margin-top: 18px;
+}
+.think,
+.source-excerpt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 17px 19px;
+  border-radius: 13px;
+  background: #f6f4ff;
+  color: #392d6c;
+}
+.source-excerpt {
+  background: var(--page);
+  color: var(--ink);
+  align-items: flex-start;
+}
+.source-excerpt blockquote {
+  white-space: pre-wrap;
+  max-width: 100%;
+  line-height: 1.7;
+  border-left: 3px solid #b9aaf9;
+  padding-left: 13px;
+}
+.source-excerpt .link,
+.training .secondary {
+  max-width: 100%;
+  white-space: normal;
+}
+.library-tabs {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .library-tabs {
+    gap: 6px;
+  }
+  .library-tabs a {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 3px;
+  }
+  .training .filters,
+  .training .section-title {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .training textarea,
+  .training select,
+  .training input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+  .training-history .row-action {
+    flex-wrap: wrap;
+  }
+  .think,
+  .source-excerpt {
+    padding: 14px;
+  }
+}

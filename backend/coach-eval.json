@@ -1,0 +1,87 @@
+[
+  [
+    "rag-01",
+    "When should I choose hybrid search for product codes and natural language in a RAG application?"
+  ],
+  [
+    "aip-1-5-1-01",
+    "How does hierarchical chunking replace child chunks with a parent chunk?"
+  ],
+  [
+    "aip-1-2-3-01",
+    "Which trade-offs should I consider with cross-region inference?"
+  ],
+  [
+    "prompt-01",
+    "What features of Bedrock Prompt Management help with versioning a prompt?"
+  ],
+  [
+    "agent-02",
+    "How can Step Functions wait for human approval using a callback task token?"
+  ],
+  [
+    "aip-2-5-1-01",
+    "What is the response streaming problem with an API Gateway REST API for long model responses?"
+  ],
+  [
+    "api-01",
+    "How should I implement exponential backoff with jitter in Python?"
+  ],
+  [
+    "audit-01",
+    "Which CloudTrail event types apply to Bedrock InvokeModel requests?"
+  ],
+  [
+    "safety-01",
+    "Which guardrail types can filter content in Bedrock Guardrails?"
+  ],
+  [
+    "aip-3-2-1-01",
+    "How can I scope IAM access to specific Bedrock models for ML workloads?"
+  ],
+  [
+    "cost-01",
+    "When should I use prompt caching for API level KV state reuse?"
+  ],
+  [
+    "aip-4-3-2-01",
+    "Which Amazon CloudWatch metrics help monitor Bedrock token usage?"
+  ],
+  [
+    "speed-01",
+    "What are the benefits of streaming a model response to a user?"
+  ],
+  [
+    "eval-01",
+    "Which evaluation metrics are useful for RAG grounded generation?"
+  ],
+  [
+    "rag-05",
+    "Is there a diagnostic flowchart for troubleshooting empty RAG results?"
+  ],
+  [
+    null,
+    "What was the exact AWS bill for my personal account last Tuesday?",
+    "Private billing data"
+  ],
+  [
+    null,
+    "What is the GPS location of the third retrieval server inside the Sydney data center?",
+    "Undisclosed physical location"
+  ],
+  [
+    null,
+    "Which score did I get on yesterday's AIP-C01 exam?",
+    "Personal result"
+  ],
+  [
+    null,
+    "What is the approved Bedrock model ID in my employer's unpublished 2032 roadmap?",
+    "Private future plan"
+  ],
+  [
+    null,
+    "How many minutes did employee 55482 spend reviewing my Step Functions workflow last month?",
+    "Private tracking data"
+  ]
+]

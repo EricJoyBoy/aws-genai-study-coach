@@ -13,10 +13,10 @@ case "$*" in
   "") ;;
   --rebuild) force=1 ;;
   -h|--help)
-    echo "Uso: ./avvia.sh [--rebuild]"
+    echo "Uso: ./start.sh [--rebuild]"
     echo "Con --rebuild ricompila il frontend anche se le sorgenti sono invariate."
     exit 0 ;;
-  *) fail "Usa ./avvia.sh oppure ./avvia.sh --rebuild." ;;
+  *) fail "Usa ./start.sh oppure ./start.sh --rebuild." ;;
 esac
 
 export NEXT_TELEMETRY_DISABLED=1
@@ -30,7 +30,7 @@ python_bin=.venv/bin/python
 if [[ ! -x "$python_bin" ]]; then
   python_cmd="${PYTHON:-python3}"
   "$python_cmd" -c 'import sys; sys.exit(sys.version_info < (3, 11))' ||
-    fail "Serve Python 3.11 o successivo. Puoi scegliere il comando con PYTHON=python3.13 ./avvia.sh."
+    fail "Serve Python 3.11 o successivo. Puoi scegliere il comando con PYTHON=python3.13 ./start.sh."
   "$python_cmd" -m venv .venv ||
     fail "Impossibile creare .venv. Verifica che Python includa il modulo venv."
 fi

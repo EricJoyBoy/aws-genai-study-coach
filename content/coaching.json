@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rag-01",
+    "version": 1,
+    "title": "Retrieval strategy",
+    "prompt": "Which two kinds of query must still work?",
+    "hints": [
+      "At what stage does the manual disappear?",
+      "Which signals preserve both exact identifiers and similarity in meaning?"
+    ],
+    "recover": {
+      "a": "Would discarding candidates bring back a missing manual?",
+      "c": "Would this match a paraphrase with no shared words?",
+      "d": "Can a generation setting change the documents selected before generation?"
+    },
+    "criteria": [
+      "Locate the missing result before generation.",
+      "Keep both literal and semantic matches. Compare hit rates separately for each query type."
+    ]
+  },
+  {
+    "id": "aip-1-5-1-01",
+    "version": 1,
+    "title": "Retrieval granularity",
+    "prompt": "What should match the query, and what should reach the model?",
+    "hints": [
+      "How many distinct sections contain the matching passages?",
+      "Separate the unit counted at search time from the unit returned for context."
+    ],
+    "recover": {
+      "a": "What would tell the retriever which passages share a parent?",
+      "b": "Would returning one parent for each match repeat context?",
+      "d": "Does grouping by topic at ingestion create a parent for each passage?"
+    },
+    "criteria": [
+      "Match the smaller child passages and return their parent sections.",
+      "Count distinct parents after replacement. Five child matches can share two parents."
+    ]
+  }
+]

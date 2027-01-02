@@ -1,7 +1,8 @@
-"""Loopback-only API and static frontend. No AWS credentials or remote calls."""
+"""Loopback-only API and static frontend. Bedrock is opt-in per process."""
 
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import backup, study, vault
+from . import backup, coaching, guides, library, passages, sources, study, tutor, vault
 from .storage import database, migrate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,10 +46,10 @@ def read_content(content):
         try:
             q = study.Question.model_validate(item)
         except ValidationError:
-            excluded[item.get("id", "?")] = "In revisione o non verificata"
+            excluded[item.get("id", "?")] = "Under review or unverified"
             continue
         if q.id in questions or q.selected is not None:
-            raise ValueError(f"Domanda non valida o duplicata: {q.id}")
+            raise ValueError(f"Invalid or duplicate question {q.id}")
         questions[q.id] = q
     return tasks, questions, excluded
 
@@ -64,29 +65,45 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
     def refresh():
         with lock:
             tasks, questions, excluded = read_content(content)
+            skills = {(task["id"], skill) for task in tasks for skill in task["skills"]}
+            catalog, guide_error = guides.load(
+                content, skills, questions, getattr(app.state, "catalog", None))
+            scanned = None
             try:
                 scanned = vault.files(source.resolve())
             except (OSError, UnicodeError):
-                error = "Impossibile leggere il vault. Controlla i permessi e la codifica UTF-8."
+                error = "Couldn’t read the vault. Check file permissions and UTF-8 encoding."
             except ValueError as exc:
                 error = str(exc)
             else:
                 error = None
             with database(path, write=True) as db:
-                if not error:
-                    vault.reindex(db, scanned, tasks)
+                index = library.build(db, content, scanned, tasks, questions)
+                refs = sources.references(index, questions, content)
+                cards = guides.resolve(catalog, questions, skills, index)
                 study.register_sources(db, questions)
-                report = vault.link_report(db)
+            previous = getattr(app.state, "passages", None)
+            app.state.passages = passages.Passages(index, cards, refs)
+            if previous:
+                previous.db.close()
+            app.state.index = index
+            app.state.refs = refs
+            app.state.catalog = catalog
+            app.state.guides = cards
+            app.state.guide_error = guide_error
             app.state.bank = questions
+            app.state.coaching = coaching.load(content, questions)
             app.state.excluded = excluded
-            app.state.report = report
             app.state.error = error
 
     @asynccontextmanager
     async def lifespan(app):
         migrate(path)
         refresh()
-        yield
+        try:
+            yield
+        finally:
+            app.state.passages.db.close()
 
     app = FastAPI(title="AWS GenAI Study Coach", lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
@@ -97,9 +114,9 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
         origin = request.headers.get("origin")
         if request.url.path.startswith("/api/"):
             if origin and origin != "http://" + request.headers.get("host", ""):
-                return JSONResponse({"detail": "Origine non consentita."}, status_code=403)
+                return JSONResponse({"detail": "Origin not allowed."}, status_code=403)
             if request.headers.get("sec-fetch-site") == "cross-site":
-                return JSONResponse({"detail": "Accesso solo locale."}, status_code=403)
+                return JSONResponse({"detail": "Local access only."}, status_code=403)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -117,8 +134,8 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request, exc):
-        detail = ("Backup non valido o versione non supportata."
-                  if request.url.path == "/api/restore" else "Richiesta non valida.")
+        detail = ("Invalid backup or unsupported version."
+                  if request.url.path == "/api/restore" else "Invalid request.")
         return JSONResponse({"detail": detail}, status_code=422)
 
     @app.get("/api/health")
@@ -127,34 +144,63 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
             total = db.execute("SELECT count(*) FROM notes WHERE active").fetchone()[0]
         return {"ok": True, "notes": total, "error": app.state.error}
 
+    def guide_payload(bank):
+        return {"guides": guides.visible(app.state.guides, bank),
+                "guideError": app.state.guide_error}
+
+    @app.get("/api/guides")
+    def get_guides():
+        with lock, database(path) as db:
+            bank, _ = study.available(db, app.state.bank)
+            return guide_payload(bank)
+
     @app.get("/api/state")
     def state():
         with lock, database(path) as db:
             bank, suspended = study.available(db, app.state.bank)
-            return {**vault.overview(db), **app.state.report, "error": app.state.error,
+            info = vault.overview(db)
+            for note in info["notes"]:
+                if note["path"] in app.state.index.lessons:
+                    note["lesson"] = app.state.index.lessons[note["path"]]
+                if note["path"] in app.state.index.corrected:
+                    note["corrected"] = True
+                refs = sources.visible(app.state.refs.get(note["id"], []), suspended)
+                note["sources"] = sorted({r["status"] for r in refs})
+            return {**info, **app.state.index.report, **guide_payload(bank), "error": app.state.error,
+                    "coach": coaching.summary(db, app.state.coaching, bank, clock()),
+                    "catalogSize": len(app.state.bank),
+                    "catalogSkills": sorted({q.skill for q in app.state.bank.values()}),
                     "suspended": {**app.state.excluded, **suspended},
                     "questions": study.summaries(db, bank, clock()),
-                    "history": [s.public() for s in study.sessions(db)]}
+                    "history": [s.public(app.state.bank) for s in study.sessions(db)]}
 
     @app.post("/api/refresh")
     def reload_notes():
         refresh()
         if app.state.error:
             raise HTTPException(409, app.state.error)
-        return {"ok": True}
+        return {"ok": True, "guideError": app.state.guide_error}
 
     @app.get("/api/search")
     def search(q: str = Query(max_length=250)):
-        with database(path) as db:
-            return {"ids": vault.search(db, q)}
+        with lock, database(path) as db:
+            ids = vault.search(db, q)
+            index = app.state.index
+        return {"ids": ids, "hits": {key: index.hit(key, q) for key in ids}}
 
     @app.get("/api/notes/{key}")
     def get_note(key: str):
-        with database(path) as db:
-            row = db.execute("SELECT body FROM notes WHERE active AND id=?", (key,)).fetchone()
-        if not row:
-            raise HTTPException(404, "Nota non trovata.")
-        return {"body": row["body"]}
+        with lock, database(path) as db:
+            index = app.state.index
+            if key not in index.rows:
+                raise HTTPException(404, "Note not found.")
+            _, suspended = study.available(db, app.state.bank)
+            refs = sources.visible(app.state.refs.get(key, []), suspended)
+            ids = [card["id"] for card in app.state.guides
+                   if any(b["noteId"] == key for b in card["bindings"])]
+            body = index.rows[key]["body"]
+            return {"body": body, "version": sha256(body.encode()).hexdigest(), **index.context(key),
+                    "references": refs, "guideIds": ids}
 
     @app.post("/api/notes/{key}")
     def patch_note(key: str, patch: NotePatch):
@@ -165,7 +211,7 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
             """, (patch.read, patch.favorite,
                   clock().isoformat() if patch.opened else None, key))
             if not changed.rowcount:
-                raise HTTPException(404, "Nota non trovata.")
+                raise HTTPException(404, "Note not found.")
         return {"ok": True}
 
     @app.post("/api/reconcile")
@@ -174,7 +220,7 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
             archived = db.execute("SELECT * FROM notes WHERE NOT active AND id=?",
                                   (selection.id,)).fetchone()
             if not archived:
-                raise HTTPException(404, "Nota archiviata non trovata.")
+                raise HTTPException(404, "Archived note not found.")
             updated = db.execute("""
                 UPDATE notes SET read=read OR ?,favorite=favorite OR ?,
                   opened=CASE WHEN opened IS NULL OR opened<? THEN ? ELSE opened END
@@ -182,7 +228,7 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
             """, (archived["read"], archived["favorite"], archived["opened"],
                   archived["opened"], selection.target))
             if not updated.rowcount:
-                raise HTTPException(404, "Nota di destinazione non trovata.")
+                raise HTTPException(404, "Destination note not found.")
             db.execute("DELETE FROM notes WHERE id=?", (selection.id,))
         return {"ok": True}
 
@@ -195,14 +241,14 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
     @app.post("/api/sessions/{key}/answer")
     def submit(key: str, request: study.Answer):
         with database(path, write=True) as db:
-            return study.submit(db, key, request, clock())
+            return study.submit(db, key, request, clock(), app.state.bank)
 
     @app.post("/api/cards/{key}")
     def rate(key: str, request: study.RatingInput):
         with lock, database(path, write=True) as db:
             bank, _ = study.available(db, app.state.bank)
             if key not in bank:
-                raise HTTPException(404, "Carta non disponibile.")
+                raise HTTPException(404, "Card unavailable.")
             return study.review(db, study.Review(id=key, rating=request.rating, at=clock()))
 
     @app.get("/api/backup")
@@ -212,11 +258,15 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
             return backup.export(db, clock())
 
     @app.post("/api/restore")
-    def restore_backup(payload: backup.Backup):
+    def restore_backup(payload: backup.Backup | backup.BackupV2):
         with lock, database(path, write=True) as db:
             backup.restore(db, payload, app.state.bank)
+            bank, _ = study.available(db, app.state.bank)
+            coaching.restore(db, getattr(payload, "coach", None), app.state.coaching, bank)
         return {"ok": True}
 
+    coaching.mount(app, database, path, lock, clock)
+    tutor.mount(app, database, path, lock)
     static = ROOT / "frontend/out"
     if static.is_dir():
         app.mount("/", StaticFiles(directory=static, html=True))

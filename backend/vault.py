@@ -8,37 +8,12 @@ import os
 import re
 from uuid import uuid4
 
-ALIASES = {
-    "CloudWatch": "Amazon CloudWatch",
-    "IAM": "IAM for ML Workloads",
-    "API Gateway": "AWS API Gateway",
-    "Amazon Bedrock Guardrails": "Bedrock Guardrails",
-    "Serverless Inference": "SageMaker Serverless Inference",
-}
-
-
-def wikilinks(text):
-    fence = None
-    for line in text.splitlines():
-        if match := re.match(r"^\s*(`{3,}|~{3,})", line):
-            marker = match[1]
-            if fence is None:
-                fence = marker
-            elif marker.startswith(fence):
-                fence = None
-            continue
-        if fence:
-            continue
-        line = re.sub(r"(`+)\S?.*?\1", "", line)
-        for link in re.findall(r"\[\[([^\]]+)\]\]", line):
-            target = link.split("|", 1)[0].rstrip("\\").split("#", 1)[0].strip()
-            if target:
-                yield target.removesuffix(".md")
+from .links import ALIASES
 
 
 def files(vault):
     if not vault.is_dir():
-        raise ValueError("Percorso non valido. Controlla VAULT_PATH nel file .env e riavvia.")
+        raise ValueError("Invalid path. Check VAULT_PATH in the .env file and restart the app.")
 
     def fail(error):
         raise error
@@ -59,27 +34,27 @@ def files(vault):
                 sha256(text.encode()).hexdigest(), text
             )
     if not scanned:
-        raise ValueError("Nessuna nota Markdown leggibile in VAULT_PATH.")
+        raise ValueError("No readable Markdown notes found in VAULT_PATH.")
     return scanned
 
 
-def domain_mapping(scanned, tasks):
+def domain_mapping(documents, tasks):
     mapping = defaultdict(set)
     for task in tasks:
         for title in task["notes"]:
             mapping[title].add(int(task["id"][0]))
-    for path, (_, body) in scanned.items():
+    for path, (_, links, _) in documents.items():
         name = Path(path).stem
         if match := re.match(r"^0([1-5]) - Domain ", name):
             domain = int(match[1])
             mapping[name].add(domain)
-            for title in wikilinks(body):
+            for ref in links:
+                title = ref["raw"].split("#", 1)[0].strip().removesuffix(".md")
                 mapping[ALIASES.get(title, title)].add(domain)
     return mapping
 
 
-def reindex(db, scanned, tasks):
-    mapping = domain_mapping(scanned, tasks)
+def reindex(db, scanned, mapping, rendered):
     previous = {row["path"]: row for row in db.execute("SELECT id,path,digest FROM notes")}
     absent = defaultdict(list)
     for path, note in previous.items():
@@ -94,6 +69,7 @@ def reindex(db, scanned, tasks):
         elif new[digest] == 1 and len(absent[digest]) == 1:
             # One missing file and one new file with identical content.
             key = absent[digest][0]
+            db.execute("INSERT OR IGNORE INTO previous_paths SELECT id,path FROM notes WHERE id=?", (key,))
         else:
             key = uuid4().hex
         title = Path(path).stem
@@ -107,34 +83,16 @@ def reindex(db, scanned, tasks):
               title=excluded.title, category=excluded.category,
               domains=excluded.domains, active=1
         """, (key, path, digest, body, title, category, domains))
-        db.execute("INSERT INTO search VALUES(?,?,?)", (key, title, body))
-
-
-def link_report(db):
-    notes = db.execute("SELECT title,body,path FROM notes WHERE active").fetchall()
-    counts = Counter(n["title"] for n in notes)
-    paths = {n["path"].removesuffix(".md"): n["title"] for n in notes}
-    aliases = {k: v for k, v in ALIASES.items() if not counts[k] and counts[v] == 1}
-    missing = Counter()
-    ambiguous = Counter()
-    for note in notes:
-        for target in wikilinks(note["body"]):
-            if "/" in target and target in paths:
-                aliases[target] = paths[target]
-            name = aliases.get(target, target)
-            if not counts[name]:
-                missing[target] += 1
-            if counts[name] > 1:
-                ambiguous[target] += 1
-    return {"aliases": aliases, "missing": missing, "ambiguous": ambiguous}
+        db.execute("INSERT INTO search VALUES(?,?,?)", (key, title, rendered[path]))
 
 
 def overview(db):
     notes = []
     last = last_time = None
-    for n in db.execute("""SELECT id,title,category,domains,read,favorite,opened
+    for n in db.execute("""SELECT id,title,path,category,domains,read,favorite,opened
                             FROM notes WHERE active ORDER BY title COLLATE NOCASE"""):
-        notes.append({"id": n["id"], "title": n["title"], "category": n["category"],
+        notes.append({"id": n["id"], "title": n["title"], "path": n["path"],
+                      "category": n["category"],
                       "domains": json.loads(n["domains"]), "read": bool(n["read"]),
                       "favorite": bool(n["favorite"])})
         if n["opened"] and (not last_time or n["opened"] > last_time):

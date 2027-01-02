@@ -1,0 +1,10 @@
+# Prompt migliorato · Study Coach, fase 2
+
+Implementa e collauda il secondo lotto del [piano Guide e quiz](PIANO-GUIDE-QUIZ-AIP-C01.md) a partire dal catalogo L1 effettivo. Segui le 15 righe di [L2](REGISTRO-76-QUIZ-AIP-C01.md#l2--una-nuova-competenza-per-obiettivo) per competenze, identificativi, tipologia, note, sezioni e letture.
+
+1. Verifica online le 14 letture aggiuntive e le fonti tecniche primarie AWS. Integra schede locali in inglese con sintesi ed esempi originali, provenienza, accesso, data e limiti. Collega una sola volta la seconda parte di Alaudeen a entrambi i casi pertinenti. Mantieni i link esterni su richiesta e separa gli approfondimenti dalle prove tecniche.
+2. Scrivi 15 scenari originali in inglese, 11 a scelta singola e 4 a scelta doppia. Motiva ogni alternativa, crea una flashcard per caso, controlla la risposta sulla documentazione AWS e aggiorna i riscontri con data, versione e impronta. Usa il lettore per verificare le ancore. Per API Gateway mostra la correzione della nota prima di avviare l’esercizio da quella sezione. Integra i concetti mancanti negli appunti mediante i contenuti locali.
+3. Rendi i nuovi casi raggiungibili dalla Libreria e dal percorso. Nella guida condivisa conserva il caso scelto nella ricerca, nella lettura e al ritorno da quiz o carta. Consenti di esercitarsi sul solo lotto L2 e mantieni accessibile il pilota L1. Evita duplicati, anticipazioni delle risposte e avvii di casi sospesi.
+4. Verifica su dati isolati 20 guide, 21 associazioni, 45 quiz e 45 carte, 36 scelte singole e 9 doppie. I 20 obiettivi devono avere ciascuno un nuovo caso tra L1 e L2. Conferma 42 competenze distinte sulle 98 previste e la corrispondenza delle 56 residue con L3–L7. Prova backup v1, modalità senza vault, desktop, mobile, navigazione e ripresa, tipi e compilazione. Aggiorna i documenti e comunica esiti ed eventuali limiti.
+
+Mantieni le modifiche locali in corso, gli ID e i progressi preesistenti. Lascia il vault in sola lettura. Escludi i lotti successivi, la banca riservata alla simulazione e operazioni cloud.

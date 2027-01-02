@@ -1,0 +1,359 @@
+{
+  "lessons": [
+    {
+      "title": "Serving Large Models",
+      "summary": "Diagnose a failed model launch, then size a healthy endpoint for a realistic mix of requests.",
+      "minutes": 9
+    },
+    {
+      "title": "Safe GenAI Releases",
+      "summary": "Test a release for each tenant, limit the first rollout and verify which version serves traffic after a rollback.",
+      "minutes": 11
+    },
+    {
+      "title": "Token Quotas and API Errors",
+      "summary": "Explain throttling at a steady request rate and choose a response based on the actual API error.",
+      "minutes": 7
+    },
+    {
+      "title": "Agent Reliability",
+      "summary": "Check the outcome and the sequence of tool calls separately. Trace a slow call to its target.",
+      "minutes": 8
+    },
+    {
+      "title": "Vector Search Operations",
+      "summary": "Separate stale data, poor recall and a slow vector store with a small set of checks.",
+      "minutes": 9
+    },
+    {
+      "title": "RAG Regression and Prompt Contracts",
+      "summary": "Find where an answer went wrong and test a prompt change against an explicit output schema.",
+      "minutes": 10
+    },
+    {
+      "title": "Evidence and Policy Checks",
+      "summary": "Trace a statement to the version of a source and turn a business rule into a repeatable policy test.",
+      "minutes": 8
+    },
+    {
+      "title": "Evaluation Reports and Business Outcomes",
+      "summary": "Convert retrieval scores, latency and cost into a release recommendation that a product team can use.",
+      "minutes": 8
+    }
+  ],
+  "corrections": {
+    "02 - Domain 2 - Implementation & Integration Patterns.md": {
+      "digest": "10be296d5865dcd56d26ae94a46eb36ab1ac9e904d79a44771fafc586079f5e3",
+      "lines": {
+        "41": "- [[Bedrock Custom Model Import]] — bring supported external weights to Bedrock for on-demand inference."
+      }
+    },
+    "04 - Domain 4 - Operational Efficiency & Optimization.md": {
+      "digest": "8bb5400f1532e60aca2583610b3806c5dfe0a66d5d2c7caacd64486b8c8e7af1",
+      "lines": {
+        "12": "- [[Cross-Region Inference]] can use capacity in eligible Regions. Check profile scope and model quotas.",
+        "21": "- [[OpenSearch Serverless]] manages shards. Track separate indexing and search OCUs.",
+        "30": "- [[OpenSearch Serverless]] — investigate latency, errors, query scope and capacity limits."
+      }
+    },
+    "05 - Domain 5 - Testing Validation & Troubleshooting.md": {
+      "digest": "14d47a94ada4957603d03f654e5f66f3365660aff81b34a26067653bc9dddbd6",
+      "lines": {
+        "40": "| OpenSearch memory pressure | Check node memory on provisioned domains or search and indexing capacity on Serverless. |"
+      }
+    },
+    "topics/ai-practices/Continued Pre-Training (CPT).md": {
+      "digest": "21b2d53a8cf517b6595e825debc0dda3094fce188707f9f669baf3394cc6c60d",
+      "lines": {
+        "75": "| After training | Check supported deployment modes | Check supported deployment modes | Check supported deployment modes |",
+        "117": "5. **Deploy** using a supported inference mode. Check [[On-Demand vs Provisioned Throughput]] for model and Region requirements.",
+        "119": "> [!important] Verify support for continued pre-training separately from fine-tuning. Support for on-demand deployment of one custom model does not establish support for another.",
+        "172": "- For continued pre-training, confirm deployment support for that customization and model in the target Region.",
+        "186": "| Deployment requirement | Check model and customization compatibility before reserving capacity. |",
+        "198": "- [[On-Demand vs Provisioned Throughput]] — check eligibility before choosing a serving mode."
+      }
+    },
+    "topics/ai-practices/Cross-Region Inference.md": {
+      "digest": "07f80411c70802ca6b45e0f0f238687d10b5913fc243fdb5e14bd785aa4176ec",
+      "lines": {
+        "6": "- Can increase available throughput by routing across eligible Regions",
+        "7": "- Offers additional routing options during demand spikes",
+        "8": "- Reduces dependence on available capacity in one Region",
+        "9": "- Requires support for the selected model and source Region",
+        "12": "- A geographic profile keeps inference within its listed geography. A global profile can route across geographies. Check all permitted destinations and the model quotas for the source Region.",
+        "23": "- For single-Region processing, choose a supported in-Region model. [[VPC Endpoints]] provide private connectivity. Check [[Service Control Policies (SCPs)]] for every destination before adopting a profile."
+      }
+    },
+    "topics/ai-practices/Exponential Backoff.md": {
+      "digest": "0d4d81975b4bc6c967350f4e8114bb74f2703a19aadd17c38acf75a1be931adb",
+      "lines": {
+        "18": "- Check whether [[Cross-Region Inference]] supports the model, traffic level and allowed destinations."
+      }
+    },
+    "topics/ai-practices/Fine-Tuning.md": {
+      "digest": "12e9f602cdec4f1419fca0d33e574bc897f6797dc0a747e231e9375301186657",
+      "lines": {
+        "19": "- For externally tuned weights, check Custom Model Import eligibility. For native tuning, compare the supported [[On-Demand vs Provisioned Throughput|deployment options]].",
+        "27": "- For an eligible custom Nova model, evaluate on-demand deployment in a supported Region."
+      }
+    },
+    "topics/ai-practices/LoRA.md": {
+      "digest": "ef62bc972cbd556b8aac39947eecad147aa39fc13a5453d8db52d1545ca9f612",
+      "lines": {
+        "152": "> [!important] LoRA describes the training method. Choose [[On-Demand vs Provisioned Throughput|inference capacity]] based on the deployment service, base model, Region and customization path.",
+        "182": "| Deployment | Check supported serving modes | Check supported serving modes | Check supported serving modes |",
+        "215": "- **Pattern**. Identify where the weights were trained and which inference modes the target platform supports.",
+        "230": "| Deployment requirement | Depends on the base model, customization method and target platform |",
+        "241": "- [[On-Demand vs Provisioned Throughput]] — compare supported options and demand patterns."
+      }
+    },
+    "topics/ai-practices/Model Context Protocol (MCP).md": {
+      "digest": "b0e0b1ba6128d84e650d7841d09a71c6a544a834a6903ba33a2f00e633a0d8d9",
+      "lines": {
+        "182": "2. Register a target. For Lambda, describe the operations with tool schemas. For an MCP server, configure the endpoint and authentication.",
+        "184": "4. Configure the MCP client with the Gateway endpoint and supported credentials.",
+        "185": "5. Use `tools/list` for discovery, then `tools/call` to invoke an authorized tool.",
+        "187": "**Management SDK** — `boto3.client(\"bedrock-agentcore-control\")`"
+      }
+    },
+    "topics/ai-practices/On-Demand vs Provisioned Throughput.md": {
+      "digest": "a2a96a568f1f819dce37c6d2f005c1ce0551f2da7c35f63fa1cd3701ddff1581",
+      "lines": {
+        "14": "  - Dedicated capacity measured in model units. Benchmark end-to-end latency against your workload target.",
+        "15": "  - Required for some custom models. Check the model, customization method and Region before purchasing capacity.",
+        "27": "| Predictable custom model traffic | Benchmark supported deployment options against the latency target. |",
+        "35": "- Eligible custom Nova models can use on-demand deployments in supported Regions. Verify the base model and customization method before selecting Provisioned Throughput.",
+        "38": "- For custom Llama weights, distinguish imported models from models customized in Bedrock and check supported inference modes."
+      }
+    },
+    "topics/ai-practices/RAG.md": {
+      "digest": "46f3735bd3adf9ae681c1de91ea0afec64ec99f7a9d4d2c324651c620775daaf",
+      "lines": {
+        "318": "> [!important] From September 30, 2026, customer-managed knowledge bases no longer accept new Confluence, SharePoint, Salesforce or web crawler connectors. Existing connections can continue. Check managed knowledge base support for new integrations.",
+        "342": "- **Index configuration** depends on the collection generation and Bedrock integration. Verify compatibility before reusing a Classic mapping.",
+        "343": "- **Engine**. Classic vector mappings can use Faiss and HNSW. NextGen can select the engine and mode automatically. Check Bedrock requirements for the chosen features.",
+        "346": "- **OCU sizing** depends on the collection and redundancy settings. Compare search and indexing demand against capacity limits."
+      }
+    },
+    "topics/monitoring-practices/AWS CloudTrail.md": {
+      "digest": "530eba0527f175401ca1eca0e7e987b9a434e8b9e683eb7182a37454e4436c90",
+      "lines": {
+        "32": "| **Data events** | `s3:GetObject`, `bedrock:StartAsyncInvoke`, `lambda:Invoke` | Enable explicitly. Additional charges apply. |",
+        "35": "> [!important] Bedrock Runtime records `InvokeModel`, `InvokeModelWithResponseStream`, `Converse` and `ConverseStream` as **management events**. Select data events for `StartAsyncInvoke` and `GetAsyncInvoke`. Configure Bedrock model invocation logging separately if you need supported request and response bodies.",
+        "59": "# Include management events and selected S3 and Lambda data events",
+        "76": "# Alternative for a dedicated trail. Replacing selectors changes which events the trail captures.",
+        "81": "            \"Name\": \"All management events including Bedrock Runtime\",",
+        "83": "                {\"Field\": \"eventCategory\", \"Equals\": [\"Management\"]},",
+        "84": "                # Filter by eventSource and eventName at query time.",
+        "165": "            \"Name\": \"All management events\",",
+        "244": "- **Data events cost extra**. Enable them for [[S3]] object access, Lambda invocations or Bedrock `StartAsyncInvoke` when needed.",
+        "251": "- “Which role called Bedrock Runtime InvokeModel and when?” → [[AWS CloudTrail]] management events.",
+        "256": "- In [[AWS CloudTrail]], check the Region and management event selection for `InvokeModel`. Use separate model invocation logging for payloads."
+      }
+    },
+    "topics/monitoring-practices/X-Ray.md": {
+      "digest": "93395f107816212bf4249f356f32e332121b46369af1dbf543271abfabc457ed",
+      "lines": {
+        "3": "AWS X-Ray traces requests across distributed components. The X-Ray SDKs and daemon entered maintenance on February 25, 2026. AWS recommends OpenTelemetry for new instrumentation."
+      }
+    },
+    "topics/services/AWS API Gateway.md": {
+      "digest": "dc139d73da561e3b67e79b9a774c97f163b82f8524460f3a7829b5c07c2e616e",
+      "lines": {
+        "23": "| Streaming response | REST proxy integration with response transfer mode `STREAM` |",
+        "79": "| Lambda response streaming | Yes, with `STREAM` | No | N/A |",
+        "86": "Choose how the REST API forwards the integration response to the client.",
+        "88": "**Default behavior**. With `BUFFERED`, API Gateway waits for the entire integration response. A synchronous buffered Lambda response is limited to 6 MB.",
+        "92": "- With `STREAM`, a REST API can relay bytes as they arrive from `HTTP_PROXY` or `AWS_PROXY`. API Gateway imposes no bandwidth cap on the first 10 MB, then limits the stream to 2 MB/s.",
+        "93": "- For Lambda, configure the integration to call `InvokeWithResponseStream`. Send response metadata followed by eight null bytes before the payload.",
+        "94": "- Managed Node.js runtimes provide streaming helpers. Other languages can use a custom runtime or Lambda Web Adapter.",
+        "95": "- Lambda has its own streamed response limit of 200 MB and applies a 2 MB/s cap after the first 6 MB.",
+        "97": "**Alternative**. A streaming Lambda Function URL can expose the function directly. Evaluate access control and API management requirements first.",
+        "114": "- The Lambda REST proxy returns a status code, headers and a string body with the serialized JSON payload.",
+        "125": "**Option A — REST API + Lambda response streaming with `STREAM`**",
+        "132": "  ← incremental HTTP response through the proxy integration",
+        "136": "// The managed Node.js runtime provides the global awslambda object.",
+        "138": "const bedrock = new BedrockRuntimeClient();",
+        "139": "export const handler = awslambda.streamifyResponse(async (event, rawStream) => {",
+        "140": "  const responseStream = awslambda.HttpResponseStream.from(rawStream, { statusCode: 200, headers: { \"Content-Type\": \"text/plain\" } });",
+        "142": "    modelId: process.env.MODEL_ID, // Select a compatible Claude model or profile.",
+        "146": "      messages: [{ role: \"user\", content: JSON.parse(event.body).prompt }]",
+        "163": "**Option B — Lambda Function URL with response streaming**",
+        "173": "- A Function URL skips the API Gateway integration layer.",
+        "174": "- Choose AWS_IAM or NONE and configure the required resource permissions.",
+        "182": "| Bandwidth | API Gateway caps at 2 MB/s after 10 MB. Lambda caps at 2 MB/s after 6 MB. | Lambda caps at 2 MB/s after 6 MB. |",
+        "183": "| Auth options | API Gateway authorizers and IAM | AWS_IAM or NONE |",
+        "186": "| Runtime | Managed Node.js, custom runtime or adapter | Managed Node.js, custom runtime or adapter |",
+        "301": "  │    → Lambda Function URL with RESPONSE_STREAM",
+        "303": "       → REST API + Lambda response streaming with STREAM",
+        "327": "| Buffered REST API payload | 10 MB. Lambda synchronous limits also apply. |",
+        "328": "| Lambda streamed response | 200 MB |"
+      }
+    },
+    "topics/services/Amazon Q Developer.md": {
+      "digest": "a42d94cf4d27419d232327eb26ee20e8ba2e4a1b79d9ba6db401f6413e232fec",
+      "lines": {
+        "48": "- Use [[#Customizations (Pro Only)|Customizations]] for internal libraries and patterns. Support for Amazon Q Developer IDE plugins ends April 30, 2027. Consider Kiro for new IDE exercises."
+      }
+    },
+    "topics/services/Bedrock Custom Model Import.md": {
+      "digest": "0a1170179b3072c77323fb98e15a07a0c74bfaad7ba583e402f4877bc98ea9e2",
+      "lines": {
+        "5": "> [!tip] Imported models use on-demand capacity. For models customized within Bedrock, available inference modes depend on the base model, method and Region.",
+        "183": "| **On-demand inference** | Supported for imported models | Available for eligible custom models in supported Regions |",
+        "184": "| **Provisioned Throughput** | No upfront purchase required for import | Check availability for the chosen customization |",
+        "190": "Estimate imported model costs using active model copies, custom model units per copy and five-minute billing windows.",
+        "271": "| Throughput | On-demand | Depends on the model, Region and customization |",
+        "281": "- “Estimate imported model cost” → check model units, copies, active billing windows and storage.",
+        "282": "- “Run a native Bedrock custom model” → check on-demand eligibility and provisioned options for its Region."
+      }
+    },
+    "topics/services/Bedrock Guardrails.md": {
+      "digest": "e1fa8474dd96d030b2a199026c0c17f78f2c0c0832c8eca53fd95b1aa610ed17",
+      "lines": {
+        "44": "> [!important] Set filter strength to **HIGH** for the strictest filtering. HIGH blocks LOW, MEDIUM and HIGH confidence classifications in that category. LOW only blocks HIGH-confidence content. Test false positives on allowed requests.",
+        "47": "- For `InvokeModel` and `InvokeModelWithResponseStream`, use guardrail input tags around user text for prompt attack detection. Test legitimate requests as well as attempted overrides, indirect instructions and encoded variants."
+      }
+    },
+    "topics/services/OpenSearch Serverless.md": {
+      "digest": "5b6ab62651def9b166114b1e076c205ab1a4bde32b28a1c183fcd9d99f948bbf",
+      "lines": {
+        "7": "- Capacity is measured in OpenSearch Compute Units (OCUs). Baseline capacity depends on collection type, redundancy and sharing.",
+        "8": "- Storage and memory requirements depend on the collection type and index configuration. Classic collections also support disk-based vector search.",
+        "12": "- OpenSearch Serverless manages shards and nodes. Monitor indexing and search capacity independently.",
+        "13": "- Check `SearchOCU` and `IndexingOCU` alongside request latency and errors.",
+        "14": "- For slow queries, review query breadth, filters and capacity ceilings before changing limits.",
+        "15": "- Vector dimensions, corpus size and index settings affect memory demand.",
+        "16": "- Select the appropriate redundancy for your availability requirements.",
+        "25": "- Distinguish ordinary [[S3]] object storage from Amazon S3 Vectors, which offers vector indexes and similarity search.",
+        "33": "- Slow searches → check search capacity, latency and query shape. Missing recent documents → check ingestion first."
+      }
+    },
+    "topics/services/SageMaker Clarify.md": {
+      "digest": "6360bd06aa5286e4a9fcde95d3e797fcc9406d15a201557e011d2c3ff139cf6e",
+      "lines": {
+        "3": "SageMaker Clarify detects **bias** and helps explain predictions. It is closed to new customers. Existing customers can continue using it. You can practice the metrics below on paper."
+      }
+    },
+    "topics/services/SageMaker Serverless Inference.md": {
+      "digest": "fe49fa184fc57c26be5193de605a8378de7fcb6dba9f2f9c81d677d47d439131",
+      "lines": {
+        "53": "| Custom models | Yes | Check deployment support for the model and Region. |"
+      }
+    }
+  },
+  "relatedSections": {
+    "SageMaker Model Registry": [
+      "SageMaker Pipelines",
+      "model-registry"
+    ],
+    "Model Registry": [
+      "SageMaker Pipelines",
+      "model-registry"
+    ],
+    "VPC Endpoints": [
+      "Amazon Bedrock",
+      "security"
+    ],
+    "Amazon EventBridge": [
+      "Data Pipeline Orchestration",
+      "event-driven-trigger-pattern"
+    ],
+    "Service Control Policies (SCPs)": [
+      "Organization-Wide Access Control",
+      "service-control-policies-scps"
+    ],
+    "KMS": [
+      "Data Security & Governance",
+      "kms-key-strategy-for-data-pipelines"
+    ],
+    "AWS KMS": [
+      "Data Security & Governance",
+      "kms-key-strategy-for-data-pipelines"
+    ],
+    "Amazon Cognito": [
+      "Secure Authentication Flow",
+      "the-flow"
+    ],
+    "Amazon Athena": [
+      "Data Access & Exposure",
+      "athena-quicksight-pattern-ad-hoc-dashboards"
+    ],
+    "Vector Database Options": [
+      "RAG",
+      "supported-vector-stores-in-bedrock-knowledge-bases"
+    ],
+    "AWS Outposts": [
+      "Edge & On-Premises Deployment",
+      "aws-outposts"
+    ],
+    "Amazon Redshift": [
+      "Data Storage Selection",
+      "storage-tier-map"
+    ],
+    "AWS Lambda": [
+      "AWS API Gateway",
+      "pattern-1-standard-request-response-bedrock-inference"
+    ],
+    "AWS Snow Family": [
+      "Edge & On-Premises Deployment",
+      "aws-snow-family"
+    ],
+    "Anthropic Claude": [
+      "Amazon Bedrock",
+      "foundation-model-comparison"
+    ],
+    "Meta Llama": [
+      "Amazon Bedrock",
+      "foundation-model-comparison"
+    ],
+    "Cohere Command": [
+      "Amazon Bedrock",
+      "foundation-model-comparison"
+    ],
+    "Mistral": [
+      "Amazon Bedrock",
+      "foundation-model-comparison"
+    ],
+    "Amazon SNS": [
+      "Amazon CloudWatch",
+      "alarms"
+    ],
+    "Amazon EMR": [
+      "Data Processing & Transformation",
+      "service-comparison"
+    ],
+    "Amazon CodeWhisperer": [
+      "Amazon Q Developer",
+      "codewhisperer-amazon-q-developer"
+    ],
+    "JumpStart": [
+      "Amazon SageMaker",
+      "key-components-for-genai"
+    ],
+    "Data Wrangler": [
+      "Data Processing & Transformation",
+      "aws-glue-vs-sagemaker-data-wrangler"
+    ],
+    "SageMaker Debugger": [
+      "Amazon SageMaker",
+      "cost-optimization"
+    ],
+    "SageMaker Savings Plans": [
+      "Amazon SageMaker",
+      "cost-optimization"
+    ],
+    "VPC": [
+      "Amazon Bedrock",
+      "security"
+    ],
+    "SageMaker Experiments": [
+      "SageMaker Pipelines",
+      "sagemaker-experiments"
+    ],
+    "PII Detection": [
+      "Amazon Comprehend",
+      "pii-detection-in-detail"
+    ]
+  }
+}

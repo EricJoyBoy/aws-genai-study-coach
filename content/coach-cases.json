@@ -1,0 +1,236 @@
+[
+  {
+    "id": "n17",
+    "version": 1,
+    "root": "rag-01",
+    "rootVersion": 1,
+    "role": "contrast",
+    "reference": "rag-02",
+    "referenceVersion": 1,
+    "skill": "1.5.4",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html",
+    "question": "A maintenance portal now finds the right bulletin in every batch of 15 candidates. It usually ranks ninth. Only four passages fit in the generation request. Which change directly addresses the remaining issue?",
+    "correct": [
+      "c"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Retrieve four candidates instead of fifteen.",
+        "explanation": "The bulletin would usually be excluded before comparison."
+      },
+      {
+        "id": "b",
+        "text": "Ask the generator to cite the bulletin number.",
+        "explanation": "The generator receives only the four passages selected upstream."
+      },
+      {
+        "id": "c",
+        "text": "Rerank all fifteen by relevance, then take the first four.",
+        "explanation": "The evidence is present. A second ranking can move it into the final context."
+      },
+      {
+        "id": "d",
+        "text": "Index the bulletin again with the same text.",
+        "explanation": "The bulletin is already retrieved. Its position is the measured problem."
+      }
+    ]
+  },
+  {
+    "id": "j23",
+    "version": 1,
+    "root": "aip-1-5-1-01",
+    "rootVersion": 1,
+    "role": "contrast",
+    "reference": "aip-1-5-1-01",
+    "referenceVersion": 1,
+    "skill": "1.5.1",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A hierarchical knowledge base retrieves five child passages. The first two share one parent. Each of the remaining three belongs to a different parent, distinct from the first. With no further processing, how many parent chunks reach the application?",
+    "correct": [
+      "b"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Five, one per child.",
+        "explanation": "The first pair is replaced by the same parent."
+      },
+      {
+        "id": "b",
+        "text": "Four, one per distinct parent.",
+        "explanation": "One shared parent plus three other parents gives four results."
+      },
+      {
+        "id": "c",
+        "text": "Three, one per unpaired child.",
+        "explanation": "The shared parent is also returned."
+      },
+      {
+        "id": "d",
+        "text": "Two, because there are two levels.",
+        "explanation": "The depth of the hierarchy does not set the result count."
+      }
+    ]
+  },
+  {
+    "id": "d48",
+    "version": 1,
+    "root": "rag-01",
+    "rootVersion": 1,
+    "role": "check",
+    "reference": "rag-01",
+    "referenceVersion": 1,
+    "skill": "1.5.4",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "An archive of field reports uses a Bedrock knowledge base on OpenSearch Serverless with a filterable text field. Conceptual queries work well. For some incident IDs the exact report never enters the semantic candidate pool, even though its text contains the ID. Which experiment preserves conceptual matching and adds the missing signal?",
+    "correct": [
+      "a"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Test HYBRID retrieval on the same queries.",
+        "explanation": "It searches raw text and embeddings, so both types of evidence can contribute."
+      },
+      {
+        "id": "b",
+        "text": "Rerank just the existing results.",
+        "explanation": "A reranker cannot add the missing reports to this pool."
+      },
+      {
+        "id": "c",
+        "text": "Switch exclusively to literal matches.",
+        "explanation": "This drops the conceptual signal."
+      },
+      {
+        "id": "d",
+        "text": "Shorten the answer prompt.",
+        "explanation": "The candidate pool is determined before generation."
+      }
+    ]
+  },
+  {
+    "id": "k64",
+    "version": 1,
+    "root": "aip-1-5-1-01",
+    "rootVersion": 1,
+    "role": "check",
+    "reference": "aip-1-5-1-01",
+    "referenceVersion": 1,
+    "skill": "1.5.1",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A benefits handbook has one parent chunk per policy. Hierarchical retrieval finds eight children across policies P, Q and R. Their labels are P, P, Q, R, R, R, P, Q. No other step changes the results. Which output should the developer expect?",
+    "correct": [
+      "d"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Eight child passages.",
+        "explanation": "Child passages are replaced with broader parents."
+      },
+      {
+        "id": "b",
+        "text": "Eight policy chunks including duplicates.",
+        "explanation": "Multiple children of one parent collapse to a single result."
+      },
+      {
+        "id": "c",
+        "text": "One chunk for the whole handbook.",
+        "explanation": "Each policy has its own parent even within one file."
+      },
+      {
+        "id": "d",
+        "text": "Three policy chunks.",
+        "explanation": "There are three distinct parents among the eight matches."
+      }
+    ]
+  },
+  {
+    "id": "b51",
+    "version": 1,
+    "root": "rag-01",
+    "rootVersion": 1,
+    "role": "check",
+    "reference": "rag-01",
+    "referenceVersion": 1,
+    "skill": "1.5.4",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A multilingual catalog must retrieve by model designations such as MX7 and by paraphrased use cases. The Bedrock knowledge base uses a compatible store with a filterable text field. A vector-only search overlooks catalog entries containing the designation. Which setting should the team benchmark first?",
+    "correct": [
+      "d"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Reduce the candidate count.",
+        "explanation": "A smaller candidate pool does not introduce lexical evidence."
+      },
+      {
+        "id": "b",
+        "text": "Use only a keyword search.",
+        "explanation": "A literal search alone loses the semantic matching requirement."
+      },
+      {
+        "id": "c",
+        "text": "Reorder only the documents already found.",
+        "explanation": "Documents absent from that set cannot be recovered by reordering."
+      },
+      {
+        "id": "d",
+        "text": "Set overrideSearchType to HYBRID.",
+        "explanation": "This combines text and vector matching. Check performance for designations and paraphrases."
+      }
+    ]
+  },
+  {
+    "id": "s32",
+    "version": 1,
+    "root": "aip-1-5-1-01",
+    "rootVersion": 1,
+    "role": "check",
+    "reference": "aip-1-5-1-01",
+    "referenceVersion": 1,
+    "skill": "1.5.1",
+    "status": "verified",
+    "verifiedAt": "2027-01-01",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html",
+    "question": "A knowledge base for building regulations should match individual paragraphs and supply the enclosing article to the model. All six best paragraph matches happen to belong to one article, stored as one parent. Which design and result fit these requirements?",
+    "correct": [
+      "c"
+    ],
+    "options": [
+      {
+        "id": "a",
+        "text": "Fixed-size paragraph chunks, one full article.",
+        "explanation": "Fixed-size paragraphs do not automatically expand to the article."
+      },
+      {
+        "id": "b",
+        "text": "Hierarchical chunks, six copies of the article.",
+        "explanation": "Results sharing the same parent are consolidated."
+      },
+      {
+        "id": "c",
+        "text": "Hierarchical chunks, one full article.",
+        "explanation": "Retrieval matches the six children and returns the one distinct parent."
+      },
+      {
+        "id": "d",
+        "text": "Semantic splitting, six full articles.",
+        "explanation": "Semantic boundaries do not provide hierarchical parent replacement."
+      }
+    ]
+  }
+]
