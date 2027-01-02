@@ -7,7 +7,7 @@ COPY frontend/ ./
 COPY content/tasks.json /study/content/tasks.json
 RUN npm run build
 
-FROM python:3.13-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     DATA_DIR=/data VAULT_PATH=/vault AWS_EC2_METADATA_DISABLED=true
 WORKDIR /study
