@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS ui
+FROM node:26-bookworm-slim AS ui
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /study/frontend
 COPY frontend/package.json frontend/package-lock.json ./
