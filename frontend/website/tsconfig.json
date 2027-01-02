@@ -7,6 +7,7 @@
     "types": ["node"],
     "skipLibCheck": true,
     "strict": true,
+    "rootDir": "..",
     "outDir": ".build"
   },
   "include": ["*.ts", "*.tsx"]

@@ -77,6 +77,7 @@ export async function checkLanguage({ page, url, snap, hasVault, questions }) {
     .click();
   await text(q.question).waitFor();
   await text("Choose 2 answers").waitFor();
+  assert.equal(await page.locator(".exam-reasoning").count(), 0);
   for (const o of q.options.filter((o) => q.correct.includes(o.id))) {
     await text(o.text).click();
   }
@@ -92,8 +93,21 @@ export async function checkLanguage({ page, url, snap, hasVault, questions }) {
     );
   }
   await snap("feedback");
+  assert.equal(
+    await page.locator(".exam-reasoning mark").innerText(),
+    q.reasoning.cue,
+  );
+  const other = questions.find((entry) => entry.id === q.reasoning.related);
+  await button("Try the other scenario").click();
+  await text(other.question).waitFor();
+  assert.equal(await page.locator(".exam-reasoning").count(), 0);
+  for (const o of other.options.filter((o) => other.correct.includes(o.id))) {
+    await text(o.text).click();
+  }
+  await button("Submit answer").click();
+  await text("Correct answer").waitFor();
   await button("View results").click();
-  await text("1 / 1 correct").waitFor();
+  await text("2 / 2 correct").waitFor();
   await nav("flashcards");
   await text(questions[0].card.front).click();
   await button("Show answer").click();

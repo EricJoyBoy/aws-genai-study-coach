@@ -305,17 +305,45 @@ try {
   await button("Read").waitFor();
   await button("Back to lessons").first().click();
   assert.equal(await search.inputValue(), "2.2.2");
-  await lessons.getByRole("link", { name: "Review 2 cards" }).click();
-  await text("Card 1 of 2").waitFor();
+  await lessons.getByRole("link", { name: "Review 3 cards" }).click();
+  await text("Card 1 of 3").waitFor();
   await page.goBack();
   const created = page.waitForResponse(url + "/api/sessions");
-  await lessons.getByRole("button", { name: "Practice 2 questions" }).click();
+  await lessons.getByRole("button", { name: "Practice 3 questions" }).click();
   const session = await (await created).json();
   assert.deepEqual(session.items.map((q) => q.skill).sort(), [
     "2.2.2",
     "4.2.5",
+    "4.2.5",
   ]);
   await text(session.items[0].question).waitFor();
+  await page.setViewportSize({ width: 1440, height: 940 });
+  await page.goto(url + "/#comparisons");
+  await page.locator(".compare-card").first().waitFor();
+  assert.equal(await page.locator(".compare-card").count(), 8);
+  await snap("comparison-hub");
+  await page
+    .getByRole("searchbox", { name: "Search comparisons" })
+    .fill("hybrid");
+  await page.locator(".compare-card").click();
+  await page.locator(".comparison-matrix input").last().check();
+  await page.locator(".compare-cases input").last().check();
+  await page.locator(".compare-scenario:visible summary").click();
+  assert.equal(
+    await page.locator(".compare-scenario:visible h3").innerText(),
+    "Hybrid search",
+  );
+  await snap("comparison-detail");
+  await page.setViewportSize({ width: 320, height: 840 });
+  await snap("comparison-phone");
+  await button("Find a product code").click();
+  await text(questions[0].question).waitFor();
+  await text(questions[0].options[0].text).click();
+  await button("Submit answer").click();
+  await page.locator(".exam-reasoning").waitFor();
+  await snap("reasoning-phone");
+  await button("Try the other scenario").click();
+  await text(questions[1].question).waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "OK · desktop, mobile, sessione 4/5, ripasso 1/1, flashcard e statistiche. Vault di riferimento:",

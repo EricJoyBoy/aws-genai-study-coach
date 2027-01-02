@@ -1,4 +1,5 @@
 import Markdown from "react-markdown";
+import { comparisons, comparisonTitle } from "../app/comparisons.js";
 import remarkGfm from "remark-gfm";
 import {
   ArrowRight,
@@ -79,7 +80,11 @@ function DomainTiles() {
 function Progress() {
   const rows = [
     { key: "lesson", label: "Lessons read", items: lessons.map((l) => l.path) },
-    { key: "quiz", label: "Questions tried", items: questions.map((q) => q.id) },
+    {
+      key: "quiz",
+      label: "Questions tried",
+      items: questions.map((q) => q.id),
+    },
     { key: "card", label: "Cards reviewed", items: questions.map((q) => q.id) },
   ];
   return (
@@ -161,6 +166,12 @@ export function Home() {
         <Progress />
       </div>
       <DomainTiles />
+      <a className="panel pad section-title" href={href("comparisons/")}>
+        <h2>Comparison Hub</h2>
+        <span className="link">
+          Explore {comparisons.length} AWS decisions <ArrowRight size={16} />
+        </span>
+      </a>
       <section className="panel pad stack compact prose">
         <h2>Preparing for the AIP-C01 exam</h2>
         <p>
@@ -283,6 +294,15 @@ export function Lesson({ lesson }: { lesson: StudyLesson }) {
       >
         {lesson.body}
       </Markdown>
+      <div className="filters">
+        {comparisons
+          .filter((c) => c.lessons.includes(lesson.title))
+          .map((c) => (
+            <a className="link" key={c.slug} href={href("comparisons/" + c.slug + "/")}>
+              {comparisonTitle(c)} <ArrowRight size={15} />
+            </a>
+          ))}
+      </div>
       <div className="section-title pager">
         <button className="secondary" data-read={lesson.path} aria-pressed="false" hidden>
           <Check size={17} />

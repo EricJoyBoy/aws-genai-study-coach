@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { t } from "./messages";
 import { GuideLinks } from "./GuideCard";
+import { ExamReasoning } from "./Reasoning";
 import { CoachHistory, GuidedPractice, FollowUp } from "./Coaching";
 import { useEntryState } from "./navigation";
 import {
@@ -80,6 +81,10 @@ export function Quiz() {
       <section className="panel pad task">
         <h2>{t.configureQuiz}</h2>
         <p>{t.availableQuestions(list.length)}</p>
+        <p>
+          Every skill has at least two scenarios in the catalog. Check your
+          answer to see Exam Reasoning and try a different case.
+        </p>
         <div className="filters">
           <DomainFilter
             value={d}
@@ -293,7 +298,7 @@ export function Run({
   session: Session;
   index: number;
 }) {
-  const { post, busy, go } = useCoach();
+  const { post, busy, go, state, start } = useCoach();
   const [chosen, setChosen] = useEntryState<string[]>("chosen", []);
   const q = s.items[i];
   const path = "quiz/" + s.id + "/";
@@ -306,6 +311,10 @@ export function Run({
       </a>
     );
   const checked = q.selected ?? chosen;
+  const related = state.questions.find(
+    (item) => item.id === q.reasoning?.related && item.skill === q.skill,
+  );
+  const inSession = s.items.findIndex((item) => item.id === related?.id);
   function pick(id: string) {
     if (q.selected) return;
     if (q.count === 1) setChosen([id]);
@@ -394,9 +403,35 @@ export function Run({
                 <ArrowRight size={16} />
               </button>
             </div>
+            {q.reasoning && (
+              <ExamReasoning detail={q.reasoning}>
+                {related && (
+                  <button
+                    className="link"
+                    disabled={busy}
+                    onClick={() =>
+                      inSession >= 0 && inSession <= nextStep(s)
+                        ? go(path + inSession)
+                        : start(
+                            [related.id],
+                            "What changed? · Skill " + q.skill,
+                          )
+                    }
+                  >
+                    {s.items[inSession]?.selected
+                      ? "Review the other scenario"
+                      : "Try the other scenario"}{" "}
+                    <ArrowRight size={15} />
+                  </button>
+                )}
+              </ExamReasoning>
+            )}
+            <h3>Why each option fits or fails</h3>
             {q.options.map((o, j) => (
               <p key={o.id}>
-                <b>{String.fromCharCode(65 + j)} · </b>
+                <b className={q.correct?.includes(o.id) ? "ok" : ""}>
+                  {String.fromCharCode(65 + j)} ·{" "}
+                </b>
                 {q.explanations?.[o.id]}
               </p>
             ))}

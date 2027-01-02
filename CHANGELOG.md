@@ -2,6 +2,12 @@
 
 This log tracks changes to [AWS GenAI Study Coach](README.md) by date, newest first.
 
+## Unreleased
+
+- Added 82 practice questions and matching flashcards. All 98 skills now have at least two scenarios, with 197 questions in total.
+- Added Exam Reasoning after grading. Each review highlights the decisive wording, identifies a distractor and links to a different case on the same skill.
+- Added the [Comparison Hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) to the local app and GitHub Pages with eight comparisons, 16 worked examples and links to practice questions and AWS references.
+
 ## v0.1.0 · 2027-01-02
 
 ### First public release

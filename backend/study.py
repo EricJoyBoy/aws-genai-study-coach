@@ -35,6 +35,14 @@ class Flashcard(Model):
     back: Text
 
 
+class Reasoning(Model):
+    cue: Text
+    requirement: Text
+    distractor: Text
+    related: Key
+    change: Text
+
+
 class Question(Model):
     id: Key
     task: str = Field(pattern=r"^[1-5]\.\d+$")
@@ -49,6 +57,8 @@ class Question(Model):
     options: list[Option]
     correct: Answers
     card: Flashcard
+    # Optional for pre-expansion snapshots and imported v1/v2 backups.
+    reasoning: Reasoning | None = None
     selected: Answers | None = None
     answeredAt: AwareDatetime | None = None
 
@@ -67,14 +77,16 @@ class Question(Model):
     def public(self, bank=None):
         # Older snapshots store Italian feedback. Use the English explanations
         # only for the same revision and choices, without rewriting the snapshot.
-        feedback = None
+        feedback = reasoning = None
         if self.selected:
             current = bank.get(self.id) if bank else None
             options = self.options
+            reasoning = self.reasoning
             if (current and current.version == self.version and current.question == self.question
                     and set(current.correct) == set(self.correct)
                     and {(o.id, o.text) for o in current.options} == {(o.id, o.text) for o in self.options}):
                 options = current.options
+                reasoning = current.reasoning or reasoning
             feedback = {o.id: o.explanation for o in options}
         return {
             **self.model_dump(include={"id", "task", "skill", "question", "version", "note",
@@ -84,6 +96,7 @@ class Question(Model):
             "isCorrect": set(self.selected) == set(self.correct) if self.selected else None,
             "correct": self.correct if self.selected else None,
             "explanations": feedback,
+            "reasoning": reasoning,
         }
 
 

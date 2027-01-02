@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import {
+  ArrowRight,
   BookOpen,
   BrainCircuit,
   Cloud,
+  Columns2,
   CodeXml,
   Download,
   ExternalLink,
@@ -16,9 +18,20 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { href, lessons, questions, repository, root, skillCount, tasks } from "./content.js";
+import {
+  href,
+  lessons,
+  questions,
+  repository,
+  root,
+  skillCount,
+  taskPath,
+  tasks,
+} from "./content.js";
 import { Home, StudyPath, Library, Lesson, Install, RagGuide, BedrockGuide } from "./study.js";
 import { Objective, Practice } from "./practice.js";
+import { ComparisonHub, ComparisonPage } from "../app/ComparisonHub.js";
+import { comparisons, comparisonTitle } from "../app/comparisons.js";
 
 export type Page = {
   path: string;
@@ -77,6 +90,44 @@ export const pages: Page[] = [
       .split("\n")
       .filter((l) => l.startsWith("## "))
       .join(" "),
+  })),
+  {
+    path: "comparisons/",
+    title: "AWS GenAI Comparison Hub for AIP-C01",
+    heading: "Comparison Hub",
+    subtitle: "AIP-C01 · Architecture, retrieval, safety and cost",
+    description:
+      "Compare eight AWS generative AI design decisions with side-by-side tables, scenario diagrams, AWS documentation and linked AIP-C01 practice questions.",
+    content: (
+      <ComparisonHub items={comparisons} path={(slug) => href("comparisons/" + slug + "/")} />
+    ),
+    type: "CollectionPage",
+    keywords: "compare services decisions",
+  },
+  ...comparisons.map((item): Page => ({
+    path: "comparisons/" + item.slug + "/",
+    parent: "comparisons/",
+    title: comparisonTitle(item) + " | AWS AIP-C01",
+    heading: comparisonTitle(item),
+    subtitle: "Comparison Hub · " + item.topic,
+    description: item.summary,
+    type: "LearningResource",
+    keywords: item.summary + " " + item.rows.flat().join(" "),
+    content: (
+      <ComparisonPage
+        item={item}
+        hub={href("comparisons/")}
+        practice={(id, label) => {
+          const question = questions.find((q) => q.id === id);
+          if (!question) throw Error("Missing practice question " + id);
+          return (
+            <a key={id} href={href(taskPath(question.task) + "#" + id)} className="secondary">
+              {label} <ArrowRight size={16} />
+            </a>
+          );
+        }}
+      />
+    ),
   })),
   {
     path: "bedrock/",
@@ -179,7 +230,13 @@ function Meta({ page: p }: { page: Page }) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": root.href + "#website", url: root.href, name, inLanguage: "en" },
+      {
+        "@type": "WebSite",
+        "@id": root.href + "#website",
+        url: root.href,
+        name,
+        inLanguage: "en",
+      },
       {
         "@type":
           p.type === "LearningResource" ? ["WebPage", "LearningResource"] : p.type || "WebPage",
@@ -241,7 +298,9 @@ function Meta({ page: p }: { page: Page }) {
           <meta name="twitter:image" content={image} />
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll("<", "\\u003c") }}
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(schema).replaceAll("<", "\\u003c"),
+            }}
           />
         </>
       )}
@@ -287,6 +346,7 @@ function Sidebar({ page }: { page: Page }) {
           {link("aip-c01/", "Study path", Map)}
           {link("lessons/", "Lessons", BookOpen, lessons.length)}
           <p className="eyebrow">Guides</p>
+          {link("comparisons/", "Comparison Hub", Columns2)}
           {link("bedrock/", "Amazon Bedrock", BrainCircuit)}
           {link("rag/", "RAG and search", SearchCheck)}
           <p className="eyebrow">Practice</p>
@@ -380,7 +440,10 @@ export function Site({ page }: { page: Page }) {
           <div className="stack">{page.content}</div>
           <footer>
             <span>Independent study project. Unaffiliated with Amazon Web Services.</span>
-            <a className="link" href="https://github.com/EricJoyBoy/aws-genai-study-coach/blob/main/content/LICENSE.md">
+            <a
+              className="link"
+              href="https://github.com/EricJoyBoy/aws-genai-study-coach/blob/main/content/LICENSE.md"
+            >
               Original study material © EricJoyBoy · CC BY 4.0
             </a>
             <a className="link" href={href("installation/")}>

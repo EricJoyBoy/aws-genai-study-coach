@@ -1,10 +1,12 @@
 import { ArrowRight, BookOpen, ChevronRight, Layers, ListChecks, RotateCcw } from "lucide-react";
+import { ExamReasoning } from "../app/Reasoning.js";
 import {
   domains,
   featured,
   href,
   lessons,
   tasks,
+  taskPath,
   type Question,
   type StudyTask,
 } from "./content.js";
@@ -48,6 +50,18 @@ function Scenario({ q, index, total }: { q: Question; index: number; total: numb
         <summary>
           Correct {count > 1 ? "answers" : "answer"} · {q.correct.join(" and ").toUpperCase()}
         </summary>
+        <ExamReasoning detail={q.reasoning}>
+          <a
+            className="link"
+            href={href(taskPath(q.task) + "#" + q.reasoning.related)}
+            target="_blank"
+            rel="noopener"
+            aria-label="Try the other scenario in a new tab"
+          >
+            Try the other scenario <ArrowRight size={15} />
+          </a>
+        </ExamReasoning>
+        <h3>Why each option fits or fails</h3>
         {q.options.map((o) => (
           <p key={o.id}>
             <strong className={q.correct.includes(o.id) ? "ok" : ""}>{o.id.toUpperCase()}.</strong>{" "}
@@ -63,7 +77,8 @@ function Scenario({ q, index, total }: { q: Question; index: number; total: numb
       <div className="section-title" hidden data-graded>
         <strong role="status" tabIndex={-1} />
         <button className="primary" data-next>
-          {index + 1 === total ? "See score" : "Next question"} <ArrowRight size={16} />
+          <span>{index + 1 === total ? "See score" : "Next question"}</span>{" "}
+          <ArrowRight size={16} />
         </button>
       </div>
     </article>
@@ -110,7 +125,7 @@ function Session({ items, mode, other }: { items: Question[]; mode: Mode; other:
         <div className="filters">
           <button className="secondary" data-restart>
             <RotateCcw size={16} />
-            {isQuiz ? "Retry quiz" : "Review deck"}
+            <span>{isQuiz ? "Retry quiz" : "Review deck"}</span>
           </button>
           <button className="primary" data-repeat hidden>
             Review missed cards
@@ -176,6 +191,11 @@ export function Practice({ mode }: { mode: Mode }) {
         other={href(quiz ? "flashcards/" : "practice-questions/")}
       />
       <div className="filters">
+        {quiz && (
+          <a className="link" href={href("comparisons/")}>
+            Comparison Hub <ArrowRight size={16} />
+          </a>
+        )}
         <a className="link" href={href("rag/")}>
           <BookOpen size={16} /> Study the RAG guide
         </a>

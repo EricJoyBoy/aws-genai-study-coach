@@ -135,7 +135,7 @@ def test_rag_round_trip_and_retry(env):
     questions = env.questions
     with env.launch() as client:
         session = start(client, questions)
-        assert all(q["correct"] is q["explanations"] is None for q in session["items"])
+        assert all(q["correct"] is q["explanations"] is q["reasoning"] is None for q in session["items"])
         assert "explanation" not in session["items"][0]["options"][0]
         url = f"/api/sessions/{session['id']}/answer"
         for index, q in enumerate(questions):
@@ -144,6 +144,7 @@ def test_rag_round_trip_and_retry(env):
             response = client.post(url, json=payload).raise_for_status().json()
             assert response["items"][index]["correct"] == q["correct"]
             assert response["items"][index]["explanations"]
+            assert response["items"][index]["reasoning"] == q["reasoning"]
     original = questions[0]["question"]
     questions[0]["version"] += 1
     questions[0]["question"] = "New question"
@@ -303,7 +304,7 @@ def test_packaged_content_covers_all_tasks(tmp_path):
         info = state(client)
         bank = info["questions"]
         assert {q["task"] for q in bank} == {task["id"] for task in tasks}
-        assert len({q["card"]["front"] for q in bank}) == info["catalogSize"] == 115
+        assert len({q["card"]["front"] for q in bank}) == info["catalogSize"] == 197
         assert len(info["catalogSkills"]) == 98
         assert set(info["catalogSkills"]) == {q["skill"] for q in bank}
         assert info["error"] and not info["guideError"]
@@ -327,13 +328,15 @@ def test_packaged_content_covers_all_tasks(tmp_path):
         ]
         assert len({b["skill"] for b in bindings if b["phase"] == 2}) == 15
         assert {b["task"] for b in bindings} == {task["id"] for task in tasks}
-        assert {b["questionId"] for b in bindings} == {q["id"] for q in bank if q["id"].startswith("aip-")}
+        assert {b["questionId"] for b in bindings} == {
+            q["id"] for q in bank if q["id"].startswith("aip-") and
+            (q["id"].endswith("-01") or q["skill"] in {b["skill"] for b in series})}
         shared, = [g for g in info["guides"] if g["id"] == "alaudeen-part-2"]
         assert {b["skill"] for b in shared["bindings"]} == {"2.5.1", "3.3.3"}
         assert len({b["example"] for b in shared["bindings"]}) == 2
         assert len({b["decision"] for b in shared["bindings"]}) == 2
         assert info["history"] == [] and info["lastNote"] is None
-        assert len(start(client, bank)["items"]) == 115
+        assert len(start(client, bank)["items"]) == 197
 
 
 def test_guide_practice_round_trip_and_original_backup(env, tmp_path):
@@ -422,7 +425,7 @@ def test_previous_backup_restores_into_current_catalog(env, tmp_path, phase, siz
         client.post("/api/restore", json=payload).raise_for_status()
         client.post("/api/refresh").raise_for_status()
         restored = state(client)
-        assert restored["catalogSize"] == 115 and len(restored["guides"]) == 58
+        assert restored["catalogSize"] == 197 and len(restored["guides"]) == 58
         assert not restored["suspended"] and not restored["guideError"]
         assert restored["history"] == before["history"]
         saved = note(client, first["note"])
@@ -435,7 +438,7 @@ def test_previous_backup_restores_into_current_catalog(env, tmp_path, phase, siz
         result = client.post(url, json={"id": second["id"], "selected": second["correct"]})
         assert result.raise_for_status().json()["items"][1]["isCorrect"]
         added = [q for q in bank if q["id"] not in old]
-        assert len(start(client, added)["items"]) == 115 - size
+        assert len(start(client, added)["items"]) == 197 - size
 
 
 def test_shared_skill_has_independent_cards_and_availability(env, tmp_path):

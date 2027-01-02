@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   LayoutGrid,
+  Columns2,
   Map,
   LibraryBig,
   ChartNoAxesColumn,
@@ -27,6 +28,8 @@ import { ReaderPage } from "./ReaderPage";
 import { Quiz, HistoryPage, Cards, Run } from "./practice";
 import { Exercise, useStudyActivity } from "./Coaching";
 import { Tutor } from "./Tutor";
+import { ComparisonHub, ComparisonPage } from "./ComparisonHub";
+import { comparisons } from "./comparisons";
 import "./coaching.css";
 
 const nav = [
@@ -34,6 +37,7 @@ const nav = [
     { key: "today", Icon: LayoutGrid },
     { key: "path", Icon: Map },
     { key: "library", Icon: LibraryBig },
+    { key: "comparisons", Icon: Columns2 },
   ],
   [
     { key: "quiz", Icon: CircleHelp },
@@ -82,6 +86,10 @@ export default function App() {
   useStudyActivity(state, visit ? "library" : page, id);
   const inGuides = page === "guides";
   const inLessons = page === "lessons";
+  const comparing = page === "comparisons";
+  const comparison = comparing
+    ? comparisons.find((item) => item.slug === id)
+    : undefined;
   const tutorRoute =
     page === "tutor"
       ? route
@@ -89,18 +97,22 @@ export default function App() {
         ? origin.from
         : undefined;
   const guidePhase = inGuides && id === "phase" ? Number(step) : 0;
-  const searchPage = guidePhase
-    ? route
+  const searchPage = comparing
+    ? "comparisons"
+    : guidePhase
+      ? route
+      : inGuides
+        ? "guides"
+        : inLessons
+          ? "lessons"
+          : "library";
+  const searchLabel = comparing
+    ? "Search comparisons"
     : inGuides
-      ? "guides"
+      ? t.searchGuides
       : inLessons
-        ? "lessons"
-        : "library";
-  const searchLabel = inGuides
-    ? t.searchGuides
-    : inLessons
-      ? "Search lessons or skills"
-      : t.search;
+        ? "Search lessons or skills"
+        : t.search;
   const search = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   function notify(msg: string) {
@@ -449,6 +461,38 @@ export default function App() {
             <Cards key={id} preset={id} />
           ) : page === "path" ? (
             <Path key={id} initial={id} />
+          ) : comparing ? (
+            <div className="stack">
+              <LibraryTabs page={page} />
+              {comparison ? (
+                <ComparisonPage
+                  key={comparison.slug}
+                  item={comparison}
+                  hub="#comparisons"
+                  showTitle
+                  practice={(key, label) => (
+                    <button
+                      className="secondary"
+                      key={key}
+                      disabled={
+                        busy || !state.questions.some((q) => q.id === key)
+                      }
+                      onClick={() =>
+                        start([key], comparison.choices.join(" vs "))
+                      }
+                    >
+                      {label} <ArrowRight size={16} />
+                    </button>
+                  )}
+                />
+              ) : (
+                <ComparisonHub
+                  items={comparisons}
+                  query={query}
+                  path={(slug) => "#comparisons/" + slug}
+                />
+              )}
+            </div>
           ) : page === "library" || inGuides || inLessons ? (
             <div className="stack">
               <LibraryTabs page={page} />

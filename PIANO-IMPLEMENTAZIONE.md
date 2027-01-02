@@ -2,7 +2,7 @@
 
 **Obiettivo** · Preparare la certificazione AWS Certified Generative AI Developer – Professional (AIP-C01) con sessioni di studio che partono dalle note Obsidian e terminano con un esercizio, una spiegazione e un ripasso programmato.
 
-**Stato** · M0–M4 e [sette lotti di guide e quiz](docs/PIANO-GUIDE-QUIZ-AIP-C01.md) implementati nella versione locale. Le 58 guide e i 115 quiz con altrettante carte coprono tutte le 98 competenze. Il dominio 2 comprende 39 quiz per 25 competenze, inclusi i 14 della [seconda serie L4](http://127.0.0.1:8765/#guides/phase/4/2). [Avvio e test](README.md) · [Bacheca](ROADMAP.md)
+**Current edition** · Study Coach covers 98 skills with 197 questions, 197 flashcards, 58 guides and eight comparisons. Domain 2 includes 50 questions across 25 skills. [Setup and tests](README.md) · [Roadmap](ROADMAP.md)
 
 **Prima consegna** · Aprire una nota su RAG, rispondere a cinque domande, ritrovare un errore dopo il riavvio e tornare al paragrafo che lo spiega. Questo percorso permette di provare l’app mentre si completa la libreria.
 

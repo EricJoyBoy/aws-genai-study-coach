@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { Boxes, Network, ShieldCheck, Gauge, SearchCheck } from "lucide-react";
+import type { Reasoning } from "../app/Reasoning.js";
 
 export const repository = "https://github.com/EricJoyBoy/aws-genai-study-coach";
 export const root = new URL("https://ericjoyboy.github.io/aws-genai-study-coach/");
@@ -18,6 +19,7 @@ export type Question = {
   skill: string;
   source: string;
   question: string;
+  reasoning: Reasoning;
   options: { id: string; text: string; explanation: string }[];
   correct: string[];
   card: { front: string; back: string };
@@ -86,7 +88,15 @@ assert.equal(questions.length, new Set(questions.map((q) => q.id)).size);
 assert.equal(questions.length, tasks.flatMap((t) => t.questions).length);
 for (const task of tasks) {
   assert.ok(task.questions.length);
+  for (const skill of task.skills)
+    assert.ok(task.questions.filter((q) => q.skill === skill).length >= 2, skill);
   for (const q of task.questions) {
+    const related = task.questions.find((other) => other.id === q.reasoning.related);
+    assert.ok(related && related !== q && related.skill === q.skill, q.id);
+    assert.ok(
+      q.question.includes(q.reasoning.cue) && q.reasoning.change === related.reasoning.requirement,
+      q.id,
+    );
     assert.ok(task.skills.includes(q.skill) && q.card.front && q.card.back);
     assert.ok(q.correct.length && q.correct.every((id) => q.options.some((o) => o.id === id)));
     assert.ok(q.options.every((o) => o.text && o.explanation));

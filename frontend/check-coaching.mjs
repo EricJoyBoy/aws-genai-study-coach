@@ -17,7 +17,7 @@ export async function checkCoaching({ page, url, snap, hasVault, questions }) {
     await page.locator("button.option").filter({ hasText: text }).click();
     await page.locator("button.option[aria-pressed=true]").first().waitFor();
     await submit.click();
-    await page.locator(".feedback h3").waitFor();
+    await page.locator(".feedback [role=status]").waitFor();
   };
   await page.setViewportSize({ width: 390, height: 844 });
   await visit("quiz");
@@ -46,7 +46,10 @@ export async function checkCoaching({ page, url, snap, hasVault, questions }) {
   }
   await button("Change one constraint").click();
   await pick("Rerank all fifteen");
-  assert.match(await page.locator(".feedback h3").innerText(), /Correct/);
+  assert.match(
+    await page.locator(".feedback [role=status]").innerText(),
+    /Correct/,
+  );
   await visit("history");
   await page.getByText(/Hints used 1/).waitFor();
   await snap("guided-history");
@@ -108,7 +111,7 @@ export async function checkCoaching({ page, url, snap, hasVault, questions }) {
   for (const i of [0, 1]) {
     await guides.nth(i).click();
     await button("Back to guided practice").click();
-    await page.locator(".feedback h3").waitFor();
+    await page.locator(".feedback [role=status]").waitFor();
   }
 
   await visit("tutor");

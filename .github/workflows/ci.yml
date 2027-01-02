@@ -81,7 +81,7 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:8765/ > /dev/null
           curl --fail --silent --show-error http://127.0.0.1:8765/api/health | jq -e '.ok and .notes >= 8'
           curl --fail --silent --show-error http://127.0.0.1:8765/api/tutor/settings | jq -e '.enabled == false'
-          curl --fail --silent --show-error http://127.0.0.1:8765/api/state | jq -e '(.questions | length) >= 115'
+          curl --fail --silent --show-error http://127.0.0.1:8765/api/state | jq -e '(.questions | length) >= 197'
       - if: failure()
         run: docker compose logs --tail 50
       - if: always()

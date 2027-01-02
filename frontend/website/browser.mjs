@@ -47,6 +47,7 @@ try {
   let session = page.locator("#quiz");
   async function answer() {
     const question = session.locator("[data-item]:visible");
+    assert.ok(await question.locator(".exam-reasoning").isHidden());
     const check = question.locator("[data-check]");
     const options = question.locator('input[data-answer="yes"]');
     for (let i = 0; i < (await options.count()); i++) {
@@ -54,6 +55,12 @@ try {
       await options.nth(i).check();
     }
     await check.click();
+    assert.ok(await question.locator(".exam-reasoning").isVisible());
+    assert.ok(
+      (await question.locator("h2").innerText()).includes(
+        await question.locator(".exam-reasoning mark").innerText(),
+      ),
+    );
     assert.equal(await question.locator("[role=status]").innerText(), "Correct");
     assert.ok(await question.locator(".feedback p").first().isVisible());
     await question.locator("[data-next]").click();
@@ -91,6 +98,26 @@ try {
     String(length + 5),
     String(length),
   ]);
+  await click('nav a[href$="/comparisons/"]');
+  assert.equal(await page.locator(".compare-card").count(), 8);
+  await capture("hub");
+  await click('.compare-card[href$="/grounding-vs-relevance/"]');
+  await page.locator(".comparison-matrix input").last().check();
+  await click(".compare-scenario:visible summary");
+  assert.equal(await page.locator(".compare-scenario:visible h3").innerText(), "Relevance");
+  await page.locator(".compare-cases input").last().check();
+  await click(".compare-scenario:visible summary");
+  assert.equal(await page.locator(".compare-scenario:visible h3").innerText(), "Grounding");
+  await capture("comparison");
+  await click('.comparison a[href$="#aip-3-1-3-02"]');
+  await page.locator("#aip-3-1-3-02:visible").waitFor();
+  await answer();
+  assert.match(await session.locator("[data-results] p").innerText(), /1 of 1/);
+  await click("#quiz [data-restart]");
+  await page.locator("#quiz [data-item]:visible").waitFor();
+  await answer();
+  assert.equal(await session.locator("[data-item]:visible").count(), 1);
+  await go("");
   await page.setViewportSize({ width: 390, height: 844 });
   await capture("mobile");
   await click(".hamburger");
@@ -108,6 +135,13 @@ try {
     if (url.endsWith("/vector-search-operations/")) await capture("lesson");
   }
   const staticPage = await tab(false);
+  await staticPage.goto(root + "comparisons/semantic-vs-hybrid-search/");
+  await staticPage.locator(".compare-cases input").last().check();
+  await staticPage.locator(".compare-scenario:visible summary").click();
+  assert.equal(
+    await staticPage.locator(".compare-scenario:visible h3").innerText(),
+    "Hybrid search",
+  );
   await staticPage.goto(root + "practice-questions/");
   assert.equal(await staticPage.locator(".question:visible").count(), 5);
   await staticPage.locator("details summary").first().click();

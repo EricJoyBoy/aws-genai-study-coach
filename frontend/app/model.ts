@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect } from "react";
 import type { Destination } from "./navigation";
+import type { Reasoning } from "./Reasoning";
 import tasks from "../../content/tasks.json";
 export { tasks };
 export const weights = [31, 26, 20, 12, 11];
@@ -41,6 +42,7 @@ export type Item = Pick<
   selected: string[] | null;
   correct: string[] | null;
   explanations: Record<string, string> | null;
+  reasoning?: Reasoning | null;
 };
 export type Session = {
   id: string;

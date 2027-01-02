@@ -10,16 +10,16 @@ Questa matrice serve a scegliere cosa costruire e quali domande scrivere. Per og
 
 ## Current coverage after Phase 7
 
-| AIP-C01 domain | Questions | Skills with practice | Questions added since Phase 3 |
+| AIP-C01 domain | Questions | Skills with practice | New scenarios |
 |---|---:|---:|---:|
-| 1 · Models and data | 30 | 28/28 | — |
-| 2 · Implementation and integration | 39 | 25/25 | [14 Core](http://127.0.0.1:8765/#guides/phase/4) + [14 Applied](http://127.0.0.1:8765/#guides/phase/4/2) |
-| 3 · Safety and governance | 15 | 15/15 | [6](http://127.0.0.1:8765/#guides/phase/5) |
-| 4 · Efficiency and optimization | 16 | 16/16 | [10](http://127.0.0.1:8765/#guides/phase/6) |
-| 5 · Testing and troubleshooting | 15 | 14/14 | [10](http://127.0.0.1:8765/#guides/phase/7) |
-| **Total** | **115** | **98/98** | **54** |
+| 1 · Models and data | 57 | 28/28 | 27 |
+| 2 · Implementation and integration | 50 | 25/25 | 11 |
+| 3 · Safety and governance | 30 | 15/15 | 15 |
+| 4 · Efficiency and optimization | 32 | 16/16 | 16 |
+| 5 · Testing and troubleshooting | 28 | 14/14 | 13 |
+| **Total** | **197** | **98/98** | **82** |
 
-Each [question](content/questions.json) has a flashcard, per-option feedback and a technical reference. The [eight lessons](http://127.0.0.1:8765/#lessons) cover 15 priority skills. The other 39 cases added since Phase 3 link to existing sections. Coverage measures the presence of practice material. It cannot predict an exam score.
+Each [question](content/questions.json) has a flashcard, Exam Reasoning, per-option feedback and a technical reference. Every skill has two scenarios except 1.5.4, which has three. The [eight lessons](http://127.0.0.1:8765/#lessons) cover 15 priority skills. The [Comparison Hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) links eight design comparisons to practice cases. Coverage cannot predict an exam score.
 
 ## Domain 2 · Phase 4 practice sets
 

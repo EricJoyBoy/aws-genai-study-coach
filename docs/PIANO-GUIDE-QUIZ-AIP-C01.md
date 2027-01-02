@@ -4,7 +4,7 @@
 
 **Stato del 2 gennaio 2027** · [Prompt L1](PROMPT-IMPLEMENTAZIONE-L1-AIP-C01.md) · [Prompt L2](PROMPT-IMPLEMENTAZIONE-L2-AIP-C01.md) · [Prompt L3](PROMPT-IMPLEMENTAZIONE-L3-AIP-C01.md) · [Prompt L4](PROMPT-IMPLEMENTAZIONE-L4-AIP-C01.md) · [Guida all’uso](../README.md#library) · [Matrice attuale](../MATRICE-AIP-C01.md#current-coverage-after-phase-7)
 
-I sette lotti hanno portato il catalogo da 25 a 101 quiz e coperto le 98 competenze. La seconda serie di L4 aggiunge 14 casi originali e 14 carte. Il catalogo ora comprende **58 guide, 115 quiz e 115 flashcard**. Le tabelle e le stime sotto riportano il piano iniziale.
+The seven guide phases covered all 98 skills with 101 questions. The second Phase 4 set added 14 cases. Scenario Expansion added another 82 for a total of **197 questions and 197 flashcards**, alongside 58 guides. The tables below preserve the original plan.
 
 **Dominio 2** · Le 11 domande disponibili a fine L3 e i 14 quiz di [Set 1 · Core](http://127.0.0.1:8765/#guides/phase/4) coprono le 25 competenze. [Set 2 · Applied](http://127.0.0.1:8765/#guides/phase/4/2) esercita le stesse 14 competenze con decisioni diverse. Le tre nuove guide collegano la documentazione AWS e una lettura facoltativa CertUp in italiano. Le altre dieci guide condivise presentano undici casi, ciascuno con un proprio esempio. Il totale del dominio è di 39 quiz.
 
