@@ -36,4 +36,4 @@ Timing uses Python 3.13 on macOS, the in-process FastAPI test client and nearest
 
 ## Practice depth
 
-The current practice bank has one scenario for 82 skills, two for 15 skills and three for one skill. Separate independent checks stay outside that count. Breadth of coverage is not a measure of mastery.
+The current practice bank has two scenarios for 97 skills and three for one skill. Separate independent checks stay outside that count. Breadth of coverage is not a measure of mastery.

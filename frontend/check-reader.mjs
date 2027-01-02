@@ -41,7 +41,13 @@ export async function checkReader({ page, url, snap }) {
     .getByRole("article", { name: "Hybrid Search", exact: true })
     .waitFor();
   await open("AWS CloudTrail", "event-types");
-  await page.locator(".source-card .matched").waitFor();
+  for (const id of ["audit-01", "aip-3-3-4-02"]) {
+    await page
+      .locator(".source-card")
+      .filter({ hasText: id })
+      .locator(".matched")
+      .waitFor();
+  }
   await page.locator(".edition-note").waitFor();
   assert.match(
     await page.locator(".markdown").innerText(),

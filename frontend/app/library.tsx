@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Filters } from "./navigation";
 import {
   BookOpen,
+  Columns2,
   Check,
   Star,
   RefreshCw,
@@ -16,6 +17,7 @@ import {
 import { api, Hit, Note, useCoach } from "./model";
 import { t } from "./messages";
 import { TutorSettings } from "./Tutor";
+import { comparisons } from "./comparisons";
 
 export function LibraryTabs({ page }: { page: string }) {
   const { state } = useCoach();
@@ -35,6 +37,12 @@ export function LibraryTabs({ page }: { page: string }) {
       )}
       <a href="#guides" aria-current={page === "guides" ? "page" : undefined}>
         <BookMarked size={17} /> Guides <span>{state.guides.length}</span>
+      </a>
+      <a
+        href="#comparisons"
+        aria-current={page === "comparisons" ? "page" : undefined}
+      >
+        <Columns2 size={17} /> Comparisons <span>{comparisons.length}</span>
       </a>
       {state.coach && <a href="#tutor">Source tutor</a>}
     </div>
@@ -121,10 +129,13 @@ export function Lessons({ query }: { query: string }) {
                   Lesson {note.lesson.number} · {note.lesson.minutes} min
                 </strong>
                 <small>
-                  {state.questions
-                    .filter((q) => q.note === note.title)
-                    .map((q) => q.skill)
-                    .join(" · ")}
+                  {[
+                    ...new Set(
+                      state.questions
+                        .filter((q) => q.note === note.title)
+                        .map((q) => q.skill),
+                    ),
+                  ].join(" · ")}
                 </small>
               </div>
               <Favorite note={note} />

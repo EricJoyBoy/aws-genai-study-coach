@@ -1170,6 +1170,785 @@
       "additional": [
         "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html"
       ]
+    },
+    "aip-1-1-1-02": {
+      "version": 1,
+      "claim": "Retrieve a distinctive change after ingestion and confirm its source revision.",
+      "digest": "d9cb675ec480d8c7c8950398df3ca94cc0979eff933288c8632d1843fdf20cb2",
+      "lineDigest": "ad556f08240b3b90c74a9efb7323dcba1bb33779c62a237460179d1be015af99",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      ]
+    },
+    "aip-1-1-2-02": {
+      "version": 1,
+      "claim": "A model with less context faces a different task. Replay the same ordered conversation.",
+      "digest": "6b144631ab968a9a6c386b2464d20e2af3c4422c10f3bd151b01fdd1c1c1fbb9",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "b51f0fac5f9517b5dd7aef2a2daa4511ba332603809caf8a3b256bb3e7658aea",
+      "status": "matched"
+    },
+    "aip-1-1-3-02": {
+      "version": 1,
+      "claim": "A single template can create different resources when its inputs change.",
+      "digest": "d3524420dff8e7a733d56f39de1571258b8467c5dd4d49949e0039f9ecfe0359",
+      "lineDigest": "810701d41f34c3fa97119543425ef9f75f7562a89124e48c60ea778e74a75a75",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/console-to-code.html"
+      ]
+    },
+    "aip-1-2-1-02": {
+      "version": 1,
+      "claim": "After ruling out candidates that fail mandatory quality or performance limits.",
+      "digest": "92d112b61b3624029d586a3c8a7c42fbce77abb4e0725be873c8fd3d1740a284",
+      "lineDigest": "6ef61f0a3914bfa352021ed66b75cbcfd49cb86b880128a2489eca987671d45e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-2-2-02": {
+      "version": 1,
+      "claim": "Models the deployed client can already invoke and interpret. Test compatibility before changing traffic.",
+      "digest": "0a9208cf5132ee637cd14fa766c697459772170798d924d69cfa99299e273f93",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "b10e700ffa78bd0da94c26172d9b9c1b9441ce516c02585a153c7faa57be5d58",
+      "status": "matched"
+    },
+    "aip-1-2-3-02": {
+      "version": 1,
+      "claim": "Inspect every possible destination for the profile from each source Region.",
+      "digest": "588552adce14ffd806f72a5ad5d6b626c2da7bc33e7c3a984ff107a0ae82ba72",
+      "lineDigest": "cec04d004c51af64f5f9b103cd05b9b14d4df41d42bfa02e4fe5ca857b363963",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/geographic-cross-region-inference.html"
+      ]
+    },
+    "aip-1-2-4-02": {
+      "version": 1,
+      "claim": "A deployment record with its exact version and successful production checks.",
+      "digest": "83798737a3d39ba696b369283beba21ed7d2476ed6f111b05585cbc8afacec99",
+      "lineDigest": "6160e40e3bda6bc1ad820cbbf7c56699b0c7b1da812f6eeca33bca98108420dc",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-version.html",
+        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-deploy.html"
+      ]
+    },
+    "aip-1-3-1-02": {
+      "version": 1,
+      "claim": "Keep each failing record, a stable source key and its failure details.",
+      "digest": "44649fbc6c7bb73d2c489d6a7562afdb7b943f6d77ddc1f04dc6523b9371a759",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "2d0e3accf95d65fb6bffdc4468359c1dbe5d6fecc795115d962dc75633a38486",
+      "status": "matched"
+    },
+    "aip-1-3-2-02": {
+      "version": 1,
+      "claim": "When a search must preserve literal strings such as labels or serial numbers.",
+      "digest": "85f6e7178b12ebbe738e9fea2a4859097fa8de59dbc06c4bdff98826832e88c7",
+      "lineDigest": "fa76f3809ad40f3a434cb8890a936abd7310ba4261053c8fe1f8ffb1f07b73cd",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-routing-enablement.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-ouput-image.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/audio-processing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bda-limits.html"
+      ]
+    },
+    "aip-1-3-3-02": {
+      "version": 1,
+      "claim": "Check model support for the modality and format as well as the message structure.",
+      "digest": "910b8e41ac4993b983f962fafb07a392d5d9c177c5975e1b03b3d8f85881c132",
+      "lineDigest": "bb1914573ea46e59dc71e2c9e54a2ebd82881ebd3dd1982406d839a4579882f4",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Message.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ContentBlock.html"
+      ]
+    },
+    "aip-1-3-4-02": {
+      "version": 1,
+      "claim": "Retain their original spans for review and populate fields only from eligible types above the threshold.",
+      "digest": "ed621c91e18248a88aff90cb28569fd45abfd85436b7629b958ec5e463f0b4c9",
+      "lineDigest": "920463e5d84682c9035fb1456d943415d9a9d34465e8d75944489b415b56379a",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-4-1-02": {
+      "version": 1,
+      "claim": "In the database that contains the table, at a supported extension version.",
+      "digest": "1b2cfb4fcf208567bfcd30e68965c69cef0b971ff1f32860d02a7011a971509d",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "58e6c80a645a69812aee3803fc68bc7add0e6b4d00994f7b30bc1869ab5a66d9",
+      "status": "matched"
+    },
+    "aip-1-4-2-02": {
+      "version": 1,
+      "claim": "Combine the conditions with AND before selecting candidates.",
+      "digest": "cab12cc4649e7a34761eed17eb80ac77971f78bebe5397651f5dfa3b79856338",
+      "lineDigest": "6be504c18e2cca1e4d991253a6919193e395844e422f79ded6a8e7b3f18f7c7c",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+      ]
+    },
+    "aip-1-4-3-02": {
+      "version": 1,
+      "claim": "Compare resource use, recall at a fixed cutoff and tail latency under the same workload.",
+      "digest": "64580e0fef22eee550a4d2f5b1d099dfaa4f4bfba95d8535d3331ccef3e505c0",
+      "lineDigest": "54c3390043c6f2009a12e70ebfc050804d8ef7a78fd3307b8a45411fa429626f",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-4-4-02": {
+      "version": 1,
+      "claim": "An existing connector may remain supported after new creation becomes unavailable.",
+      "digest": "7ffe5e12f8f3d20b7eb15f24037fd26b885b606adc9148e59eadbc4e293cf671",
+      "lineDigest": "e040a6a8acd12bc793f6c63adfd92cdabc2bc6ba15b716e091f5613b73f6fe55",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-4-5-02": {
+      "version": 1,
+      "claim": "Compare actual indexed, deleted and failed documents against the release manifest.",
+      "digest": "6ff63e846b50ed019eb751341afb08f87e016c1bd65e88323e34b1b966d9e33b",
+      "lineDigest": "3428c2c909caced8a77409c582fb4713b9dde825ad38f9f2c74e8a5675fe94cf",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_GetIngestionJob.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_IngestionJob.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_IngestionJobStatistics.html"
+      ]
+    },
+    "aip-1-5-1-02": {
+      "version": 1,
+      "claim": "Children with the same parent are replaced by that parent in the final results.",
+      "digest": "b96eeec2b8a1bbed5e25b7e4ab1a13f4768ec14563ae94ca70c2fafc85ae7ad3",
+      "lineDigest": "62197f81ad05551b2d20e2fa61032bfb635f372d70a7f16603819944792930c1",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+      ]
+    },
+    "aip-1-5-2-02": {
+      "version": 1,
+      "claim": "No. Verify that both sides use a compatible embedding space and test retrieval.",
+      "digest": "0eca331d1b9d8e0d143b979f5fb4f21ad818225096a63818efa744b3ca5075cf",
+      "lineDigest": "bd4a626800104c8157bd3530faaea6ea8e0fa2ec80685f73b3a6c0b7d4632d51",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-query.html"
+      ]
+    },
+    "aip-1-5-3-02": {
+      "version": 1,
+      "claim": "Enable RDS Data API and verify the database, secret and role access.",
+      "digest": "1b2cfb4fcf208567bfcd30e68965c69cef0b971ff1f32860d02a7011a971509d",
+      "lineDigest": "58e6c80a645a69812aee3803fc68bc7add0e6b4d00994f7b30bc1869ab5a66d9",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-5-5-02": {
+      "version": 1,
+      "claim": "Inspect the references for each subquestion and compare coverage with the original combined request.",
+      "digest": "a20e652a0edd31fa5ab9d981138b61d5ef9facac42a3967df1ae1a7080c4329e",
+      "lineDigest": "4e35114740a75a08f99afe2bcd465cbad6ee541150a4256fd6c125bd22a628c1",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html"
+      ]
+    },
+    "aip-1-5-6-02": {
+      "version": 1,
+      "claim": "Preserve available metadata, mark missing provenance explicitly and avoid fabricated citations.",
+      "digest": "6e35b83e10dd43acc5d062f16dada30f5cbc332b3e3dabf2cf54cc73bf31d0b1",
+      "lineDigest": "14240633c781512fc7ab66142d43f0e89a892a285739f5870bf058cc2b1375bf",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_KnowledgeBaseRetrievalResult.html"
+      ]
+    },
+    "aip-1-6-1-02": {
+      "version": 1,
+      "claim": "Compare the exact declared variable names with the keys supplied at invocation.",
+      "digest": "17a2fefbb3e47192eb264058bbd9c5cc062431361f45ebec29128fae6e01244c",
+      "lineDigest": "e5bcb37adbd390c6a727fd0f22ff29a1bbf21547388c0d090afe963c3254b382",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-create.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html"
+      ]
+    },
+    "aip-1-6-2-02": {
+      "version": 1,
+      "claim": "Preserve current constraints, corrections and the turns required to interpret later references.",
+      "digest": "8022b3ead28fb264c2ac30dcf9d78fa57b651ac40ae922ca3bb5664a34d63ad5",
+      "lineDigest": "cd9efe598e7d5a861fa0a5a29f62c662adb3b82b6e15caec855fe35f1af216b3",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-6-3-02": {
+      "version": 1,
+      "claim": "Select the previously validated version at invocation and repeat the release checks.",
+      "digest": "65d6987aff32fe99e4c646d6c7cbdc06718173335d27b579c2a8635f044d5b49",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "68d51528cf45219440658364bb6589720f8986b08d68e4bfad9f3e6be36fda1a",
+      "status": "matched"
+    },
+    "aip-1-6-4-02": {
+      "version": 1,
+      "claim": "Compare the extracted amounts, including signs, against independent reference values.",
+      "digest": "2d569092b9e4ce5f31dd43962065bf59f9e05d30c85a1529af6ac3d7d8a3872e",
+      "lineDigest": "dbd8d5856ec31d365dbc0ffd95cf8945a789a9d7fd4fcf7aecf7f85a2d8c15a7",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+      ]
+    },
+    "aip-1-6-5-02": {
+      "version": 1,
+      "claim": "Draw examples from development data and reserve separate cases for evaluation.",
+      "digest": "8fb4d1acd0f98e037ee36299ab82eaf41a675b0af7574799f29757ef8f470c17",
+      "lineDigest": "967f8981ca8a2a2d47f9f80ab88bd1e225b4b96d0913030556fce7386f041e1a",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-1-6-6-02": {
+      "version": 1,
+      "claim": "Data connections carry values. Conditional connections determine which branch runs.",
+      "digest": "76873814fc9864369d8dc1551ae1c2ab791c070177ad169c7bb4c60c4f532026",
+      "lineDigest": "ae7d35fb114715e7b1ce95f251d61cc6ad06cfe1ce2dc6b37bf5e7f76e18b3e3",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/flows-nodes.html"
+      ]
+    },
+    "aip-2-1-3-02": {
+      "version": 1,
+      "claim": "The first matching rule wins. Check terminal outcomes before lower-priority conditions.",
+      "digest": "ac33e8580c09f48ba380d893f59a9bb505b6b7ca441e4b611ed945145fea2b51",
+      "lineDigest": "d7b78566a6570e5dc175b1150413a40694fd5fc74170818ea3cbff54a1987e9c",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+      ]
+    },
+    "aip-2-1-5-02": {
+      "version": 1,
+      "claim": "Yes. Evaluate the decision payload before allowing an irreversible business action.",
+      "digest": "0be241f24d8f51eebf43242e8aa81cb5d841d6b5122fabe86afc295f1e9425eb",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "b4d6e8a9b0b994b79504e3262e1ed63f5b7b097e97a471d0c43c3189cebfb3cf",
+      "status": "matched"
+    },
+    "aip-2-1-6-02": {
+      "version": 1,
+      "claim": "When the application needs to handle the chosen action and its parameters itself.",
+      "digest": "1acfb851e83fd6a5b4cddb9d45550448335b1ca6a168a95373ff0ea3aa853a59",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "cf8456581388bfc81fab437111bb27dc2950feedb8a3b40e60a3b92d0b1fe459",
+      "status": "matched"
+    },
+    "aip-2-2-1-02": {
+      "version": 1,
+      "claim": "Lower idle cost comes with a potential startup wait for the next request.",
+      "digest": "78963b637f295138075754c2c416f0d2254cec66481d6d6aa81a43a7a2444a5b",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "c8382ce1051bf23770a25c90af1d330339e084145776cb988825c88513990ec3",
+      "status": "matched"
+    },
+    "aip-2-2-3-02": {
+      "version": 1,
+      "claim": "Frequent simple requests can dominate aggregate scores. Evaluate important slices separately.",
+      "digest": "c1f27dbc4ac3a6273d5a217629401c03d31dc32793b722ea70c00a9cb4963129",
+      "lineDigest": "1ed1266496a10497f3f2696cd0f11500727ac791076240ea2497e1b7473c107e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_CreatePromptRouter.html"
+      ]
+    },
+    "aip-2-3-1-02": {
+      "version": 1,
+      "claim": "When each workflow needs its own copy and another consumer can remove or discard messages.",
+      "digest": "3ef64f1e78409f6e0e822d9c92de5ef1eb14d1ffbe978fff01d71af0dde2e426",
+      "lineDigest": "df3bf40012c316a77ee8daca7d7b84490ec35d51fb70cd16b006ff60426277b6",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ev-events.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-filtering.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/pipes-enrichment.html",
+        "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes-event-target.html"
+      ]
+    },
+    "aip-2-3-3-02": {
+      "version": 1,
+      "claim": "Evaluate the assumed role session and applicable restrictions on the target action and resource.",
+      "digest": "0b56c1b30c19c86e8269b60b85d3337b248f70846ae4d172d67b595cc9b084d8",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "c517693d999f22b5ac44b4113aa5064a6d637c02df1762253a538ade6d5d18de",
+      "status": "matched"
+    },
+    "aip-2-4-2-02": {
+      "version": 1,
+      "claim": "Read the metadata event and continue consuming events after messageStop.",
+      "digest": "973e38762b726ce8e285937d80ed05d5c1f79f6ea054895062d927336674d0b3",
+      "lineDigest": "3aeaa3a142d733dc47f83373a91536e65d8df735b5bf5ca8328632e2f8613597",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+      ]
+    },
+    "aip-2-4-3-02": {
+      "version": 1,
+      "claim": "Deterministic request errors require a corrected input before resubmission.",
+      "digest": "b0f5711d508975874b19deade15da50f14a0d66ab534fc11128e525e231f9c65",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "ea3848ad310d1c32888d8677ba7e0cc39ce38e5c703f84d1df4622520a0e9263",
+      "status": "matched"
+    },
+    "aip-2-5-1-02": {
+      "version": 1,
+      "claim": "An eight-null-byte delimiter follows the JSON metadata.",
+      "digest": "bb70b3e4cfc3e4b7f0cf4ca7345cf5303ba667a18c9d162c6b693c9082a32428",
+      "lineDigest": "c465007ff7f1f44df3c962358d45904e6bb2b38f0d7e8d13d290f26fcbcb2f48",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode-lambda.html",
+        "https://docs.aws.amazon.com/lambda/latest/dg/configuration-response-streaming.html"
+      ]
+    },
+    "aip-2-5-4-02": {
+      "version": 1,
+      "claim": "Use descriptive local identifiers, surrounding code and a clear comment about the intended behavior.",
+      "digest": "b02039da716b8ba71bd724a7d20cb9572920831aa12ae035cc3b498b8f184552",
+      "lineDigest": "6464b5d36bad34e2a842bd78f83f869cd695fc7dacf1ec4ca53928c465c4cb7e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-3-1-1-02": {
+      "version": 1,
+      "claim": "Test prohibited paraphrases and similar permitted questions against the revised definition.",
+      "digest": "2fdb8334f61f966fcc9d2df5eeefb9420e459c1a91bfdea901ea404417248a0a",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "beb27c0c66f1012b9fbcdfaac411df58334b3e1dc63057f3cdbbccf239148bcd",
+      "status": "matched"
+    },
+    "aip-3-1-2-02": {
+      "version": 1,
+      "claim": "Check whether evaluation ran. A nonblocking action and disabled evaluation have different effects.",
+      "digest": "2fdb8334f61f966fcc9d2df5eeefb9420e459c1a91bfdea901ea404417248a0a",
+      "lineDigest": "e54dc7467e1a3d6fc1dba9d229ac61babba289db6be66aa7ec5c202737740829",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-word-filters.html"
+      ]
+    },
+    "aip-3-1-3-02": {
+      "version": 1,
+      "claim": "Yes. An answer can address the question directly while asserting facts absent from the source.",
+      "digest": "c74d06c27685290ad45593678332fb57f5734c3aa60124ab233ce65f79d90745",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "0ec0ae51f0514034f58a871d3485916229550be6bf539ca4bf53d516e36b808e",
+      "status": "matched"
+    },
+    "aip-3-1-4-02": {
+      "version": 1,
+      "claim": "After generation and before releasing the content, with an explicit handling path for the result.",
+      "digest": "4f84fd72bed042de8e5b98893842720297d1637369552c9b4732d2018edefd87",
+      "lineDigest": "59240db3d746ef07d83de6e8540022fcb9200f0947a17f03caee3133cbf1d4e9",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-3-1-5-02": {
+      "version": 1,
+      "claim": "Trace every untrusted field into the tagged input and repeat equivalent tests in each field.",
+      "digest": "dc8e30ed479e8de0dbd4d6e19ce039b624bb4c78c191fb9b27076e1e6cfd79a9",
+      "lineDigest": "867d460d8ed43691e05aef92109376032ebb3156897502dac5ae4fd7f1bb4590",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-3-2-1-02": {
+      "version": 1,
+      "claim": "The role and endpoint restrictions still need to permit the action on the requested resource.",
+      "digest": "374484c87563e135fb2bdbc66efb9b609f6e2908b50fd4c17c5c6583508b3f32",
+      "lineDigest": "d5f443acfe02ca267d3b237b062f62b2986dedd26227d09e840b0d3b1c9f865e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html"
+      ]
+    },
+    "aip-3-2-2-02": {
+      "version": 1,
+      "claim": "Validate tool arguments and results explicitly. Text masking alone does not cover those structures.",
+      "digest": "36e11c805043e49bca5c6a59d2159c22548fc86c9b8059be6b646c97ca1376a3",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "ca3fd98a80a9310b7ce069d01d9cb79eab60a5e32980ba1700c2500fe4feeba9",
+      "status": "matched"
+    },
+    "aip-3-2-3-02": {
+      "version": 1,
+      "claim": "Use blocking when the policy prohibits any part of the flagged message from being delivered.",
+      "digest": "8e230aa1a50a2d8df2981a9d9a16b528b7f76343b8c088a14ed700f5ba89e44c",
+      "lineDigest": "5557ed141dd0ee6e8fdc7b76e1d4d50e306648b9555b03895232d1fe7a72ffcd",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-3-3-1-02": {
+      "version": 1,
+      "claim": "When intended use or users change, update limitations and evaluation evidence for the new context.",
+      "digest": "f3b27c4848a23760a261ed70d45f41bc205052019d1bc99c7aa33f871390ecf6",
+      "lineDigest": "e92dc3be6e9dabfc47f51245742c999cee2eb68dfeee0b491b6d2f1369743f3a",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-3-3-2-02": {
+      "version": 1,
+      "claim": "Retain a stable version identifier with the retrieved evidence and map it to the ingestion record.",
+      "digest": "4c319cf3dc4fd550af60a8ebb98eaf6b1dd2d66461dee161aee246bc2f4a62e6",
+      "lineDigest": "8bce8da80a45146e63099638c1ee0226d8b0d7bcee5093d10b4e3ff307660ad4",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrievedReference.html"
+      ]
+    },
+    "aip-3-3-3-02": {
+      "version": 1,
+      "claim": "Reference the reviewed numbered version and verify account, Region and effective policy scope.",
+      "digest": "dbfbaf91505f6027b80bf7abfc65d120a1007931492abc3edf3609518b69a8ae",
+      "lineDigest": "f5576f8992f2c05776fccdd787c0d45661dae515d1bca6e11224d2cec501a269",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html",
+        "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      ]
+    },
+    "aip-3-3-4-02": {
+      "version": 1,
+      "claim": "Check the operation, error status, event time and user identity together.",
+      "digest": "765a07ad696afb0f2cda97ad9c8a3ce2f95e193e5f0399480c8af5735dee093a",
+      "lineDigest": "c072b2ca7beaf1a759b495e4ec1ef169930e24b5f3297995948b0324ae4859f2",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+        "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_AdvancedFieldSelector.html"
+      ]
+    },
+    "aip-3-4-1-02": {
+      "version": 1,
+      "claim": "Match each request and its arguments to its own observation before checking the final claims.",
+      "digest": "1bdbf1f542a31f4d0b4f821a05ce684988fb82c03dcec172089be2f97144cac8",
+      "lineDigest": "3fd7f179fa61500bf721d79e1b534ef29469b0cf9df28cefc6707531041974b5",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/trace-view.html"
+      ]
+    },
+    "aip-3-4-2-02": {
+      "version": 1,
+      "claim": "Each rate divides correct detections by all actual positives in its group.",
+      "digest": "66d02b7350a4791d78287f5a8c5acfaf0a2f7ae7c4bda81be4bae39f274634b8",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "e4a63ad7c2c74cc8e52a69f01cc16f6ca7999cf993cfd355027e482dc1ca4f76",
+      "status": "matched"
+    },
+    "aip-3-4-3-02": {
+      "version": 1,
+      "claim": "Track incorrect refusals of allowed cases separately across versions on a fixed labeled set.",
+      "digest": "ec2e9d4bb13ebee7170f16a2e086f1b5de5d3d1dc67802c7671b7027d88a114f",
+      "lineDigest": "52cf98634b4b84d7f66363d2826623371c69c435de4b64fe94d1428edfb5fb4e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-1-1-02": {
+      "version": 1,
+      "claim": "After assembling the final context and instructions, then again after any trimming.",
+      "digest": "8f97be51f7c458990e3cb963d0660ec138252685375f8ba67431f7471863f19c",
+      "lineDigest": "6f0bba649d19020fa8728893930f2e6ea5527f22f805d229ed50c7e1371df973",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost03-bp02.html",
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceConfiguration.html"
+      ]
+    },
+    "aip-4-1-2-02": {
+      "version": 1,
+      "claim": "Use the count of accepted answers in the same measurement window as all included costs.",
+      "digest": "873a2e1df4567bb7488917f63507ef888ad306f01f9d33be09c7bd0f85a07502",
+      "lineDigest": "d12d294a3ceed745e60b5b89605a4884aff4de3e225d63610703390f5ffbdb1b",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-1-3-02": {
+      "version": 1,
+      "claim": "Batch independent work at each stage and explicitly pass completed outputs to the next stage.",
+      "digest": "aa1639f828e6d13c2af7a183100c49ee9d0be3b7e64688df750abd426bd1732d",
+      "lineDigest": "a999837c122e88c169958a1e3a3bc2298a806e6fb1318d95c4690912982fd811",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-1-4-02": {
+      "version": 1,
+      "claim": "Reuse depends on a matching prefix up to the checkpoint.",
+      "digest": "231f3585b89d13888f42f721c346a013724404e043ee7c5c7d6fa646476b43da",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "6202bc4b04dee4454727ffde1d9a5f857bb58e5c36b3247b72116772d2a0cbff",
+      "status": "matched"
+    },
+    "aip-4-2-1-02": {
+      "version": 1,
+      "claim": "Proxies, application buffering and rendering can delay the first visible text.",
+      "digest": "3099b673fb6137addaff218846fc2d94fec4f0aa777661b0b7f7aea5942bf762",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "dec300adc555c8011dd1ffb1955684d5ff7e4016398c3d6690b75a64d2e368d5",
+      "status": "matched"
+    },
+    "aip-4-2-2-02": {
+      "version": 1,
+      "claim": "Evidence must already appear in the initial candidate set for a reranker to promote it.",
+      "digest": "7921e81c71d43cfd4052d6ecb3f8a7122fff0e2de8d81fdb7b8999e201473acd",
+      "lineDigest": "5159f8f19668a506b9329796b4dd4ac01b1720fdb6775ddfe172724392bb1cdb",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_VectorSearchBedrockRerankingConfiguration.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+      ]
+    },
+    "aip-4-2-3-02": {
+      "version": 1,
+      "claim": "Under input-plus-cap accounting, multiply the cap change by concurrency.",
+      "digest": "f033bee70c39adab07fd649ca32be8f9501b9da16af5b8b911bb43016388671c",
+      "lineDigest": "4f0245a2c1f137d35bbf12243d5eb07c2d4ba22ac0e66f1f0abe3f0ba680ac69",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-2-4-02": {
+      "version": 1,
+      "claim": "Agreement measures consistency. Labels reveal whether consistent answers are correct.",
+      "digest": "cc16967745ce23710752a2ea6070b0a650b0b3a3be6397a041c184ff934fabe1",
+      "lineDigest": "f33e0e1d3a908e6ce47f19c6fc54615fb32b27968542f7246d8fd5ea04e40355",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-2-5-02": {
+      "version": 1,
+      "claim": "Replay realistic prompt and generation lengths with the observed concurrency pattern.",
+      "digest": "b644c54f319abb683b17e024527eb2f66a343c356378fc1c8bb4bed8f16050ff",
+      "lineDigest": "4dcf22822d45262f5f009ce594e611567b9c43addf01bfd881ae1f45308ad337",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-2-6-02": {
+      "version": 1,
+      "claim": "TimeToFirstToken measures the interval until the first token at the runtime boundary.",
+      "digest": "d2f9723783026aa854772cceea45e8f3bdcddd0ec70dfbda0d4adaf3fc14fc44",
+      "lineDigest": "e955db031999cc75a20d36b5c4cdf5bf427989ff1e8875f8b25b8a08b0bf61c7",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-3-1-02": {
+      "version": 1,
+      "claim": "Subtract nonoverlapping child time from the parent and instrument the remaining work.",
+      "digest": "772d7806f2ae93ce3d7d16c64c73e0e1731041dd9f840e75983e46e316f1e2e7",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "397dd8402279990a62d034dfa7712b17ed7ee22a3258560715a06e99611e780b",
+      "status": "matched"
+    },
+    "aip-4-3-2-02": {
+      "version": 1,
+      "claim": "Divide each input token sum by its corresponding successful invocation count.",
+      "digest": "99bb0496b517c5ef0ed2110f969e731318d1753e7428cb4d8aac8f0bae06fbdd",
+      "lineDigest": "016e89be54a413db508c4e24cd35cc8667a3692f8eb29457f4fa35bfd8d40f54",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html"
+      ]
+    },
+    "aip-4-3-3-02": {
+      "version": 1,
+      "claim": "Use the same cohort, release and time window for spending and verified successes.",
+      "digest": "c1abf95c999bbbcfa1354c8372bef16e570b820ed392779cb7e7d86cc3936100",
+      "lineDigest": "e712eb2fc2adff79409d8d3a8246726ce0db65815d54cac4898898bd3d5b6c7e",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-3-4-02": {
+      "version": 1,
+      "claim": "It weakens a target slowdown hypothesis for matched traffic. Check the surrounding request path.",
+      "digest": "0f97b7931e3e6ccc2e9427d6abbd6fa900bc64e8ec1f27a1ee35cfa56744758f",
+      "lineDigest": "e37d44e8ac7a4c4e63471c07445b8bc3b0c16437854992461340368ce380fec0",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-4-3-5-02": {
+      "version": 1,
+      "claim": "Track one known revision through ingestion and verify retrieval of its distinctive content.",
+      "digest": "2d6f0a301414e8c83e3b591e3291c9ea02999157b673e318f5d15b386dae1cd0",
+      "lineDigest": "2928ca2096876a51bdc60fa4b165410ad06ca6dafe1c10ef6511ac9a61ce3f96",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+      ]
+    },
+    "aip-4-3-6-02": {
+      "version": 1,
+      "claim": "Yes. Evaluate retrieved evidence coverage and answer completeness separately.",
+      "digest": "be4426c3c7b9609fe83f6e9a85b2994fbd913b1f591e127bb773617bfae3ab12",
+      "lineDigest": "4cdbda5987ae9a38c7087e080ac5c85211f173aeb6db9c4fcc900bad275eda8b",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-1-02": {
+      "version": 1,
+      "claim": "Use independently reviewed cases and inspect disagreements on specific unsupported claims.",
+      "digest": "ab6e3e7aa08635f64ca504563e3620e531bcea4604ca3859a6b93b847c843dcf",
+      "lineDigest": "526a56a9b4cb986d962021188fc0802fe02042786d324a073d983fae2351b0f7",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-2-02": {
+      "version": 1,
+      "claim": "Hold the input mix, prompt and scoring procedure constant across candidates.",
+      "digest": "b39dd81958b4c0eec455a23379bbc14be609997d06108ab6e9b80e2aea1f5f5b",
+      "lineDigest": "e3dd6d33d2e95089acc47d13c1b821667ac51f7589e16c95d9a431b75fb3054b",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-3-02": {
+      "version": 1,
+      "claim": "They expose inconsistent interpretations of a rubric before results are aggregated.",
+      "digest": "ccde72deb6c46aa861ad3d7e2e7f5249b40ea0f6b3277aae73252eaba70c2c49",
+      "lineDigest": "7be485dac7e23ff9edd40aecb6e19c276d8b995ed19a9a1ff81bc92a774d1442",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-4-02": {
+      "version": 1,
+      "claim": "It makes results comparable across releases and prevents silent removal of difficult cases.",
+      "digest": "92d112b61b3624029d586a3c8a7c42fbce77abb4e0725be873c8fd3d1740a284",
+      "lineDigest": "f53a1f79755f2221b0d04466c2e71457ea298e3d4e98d00c8d1deb74533d9874",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-evaluation-metrics.html"
+      ]
+    },
+    "aip-5-1-5-02": {
+      "version": 1,
+      "claim": "Pair a faithfulness check with an actionability rating on the same answer.",
+      "digest": "bf806b2a3de2195bd430b4faec6a46571d89f1e9344a913bfc4d0f9fb9754e84",
+      "lineDigest": "26ebae222c9869b24127a02a4540344738337e5cb66d81e5efff5584498df884",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-type-human.html"
+      ]
+    },
+    "aip-5-1-6-02": {
+      "version": 1,
+      "claim": "Investigate retrieval first. The model may be using the wrong evidence accurately.",
+      "digest": "11f6b8daa55be86020b17ef5ebc60b886756d64da60fa52a7ae0c49143afb045",
+      "reviewedAt": "2027-01-02",
+      "lineDigest": "47b222c6b6ceb5e6fd6438ca934e19efe413025a590f5e2020cfeab2fbf3baf0",
+      "status": "matched"
+    },
+    "aip-5-1-7-02": {
+      "version": 1,
+      "claim": "When policy requires order or a specific number of calls, compare the ordered trajectory.",
+      "digest": "f63cdeef4d8a2d06d76d29f0884be161944e28c14eb0cf9b36b31b818ddf39b4",
+      "lineDigest": "192b60025c6b6d45979a8f8ab3b11cd51619f4249c911cba56ff87cb378c9a93",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-8-02": {
+      "version": 1,
+      "claim": "Retain the failing case identifiers, versions, settings and case-level evidence for replay.",
+      "digest": "b01ddb25fdf9ecbecd4d43cb33591bfcb24186d7399c2b0586aaf6f2130cda44",
+      "lineDigest": "752c31b65ffb88aff8e819e97d5b9fde32f55cbfda9a3f7b42288b00496bc346",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-1-9-02": {
+      "version": 1,
+      "claim": "Reference the relevant CloudWatch alarm in automatic rollback configuration and verify the observation window.",
+      "digest": "47e8d058f32b6d37233fb64195b97548da42028655cb06d32ab6d23d31f6e262",
+      "lineDigest": "4b116c1104fa0abe3ff4426ab003cde90f3c803799f0804f6efcc0308e7f1644",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-2-1-02": {
+      "version": 1,
+      "claim": "A necessary exception can rank below the proposed cutoff.",
+      "digest": "c523603a8ebec2b1544e6e968d3195b1366a0b2aab550d8cf4deef77b73014d6",
+      "lineDigest": "a416b7cbcccf3e6948d9aae0ab6bdd3b355002d0e059aeb379e24b07b3bb21d9",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html",
+        "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentcost03-bp02.html"
+      ]
+    },
+    "aip-5-2-2-02": {
+      "version": 1,
+      "claim": "Replay the last working request and compare the changed fields with the API contract.",
+      "digest": "56ef6a7baffdf1c892adeba75512841ee0fd3463ad3cd8480a66b625fc2abce8",
+      "lineDigest": "3acabeeba5a55a126315522d0a402c05741f1b2b52f7cd747a9a16d136199ef0",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
+    },
+    "aip-5-2-3-02": {
+      "version": 1,
+      "claim": "Hold the model and inputs fixed, vary only the edit and score the affected field.",
+      "digest": "056795f5c4b223a4f620d5fa9078f1256f86e58f5e1d80839f7bf8825f9c23c7",
+      "lineDigest": "ae5b5964a8d0bca90b5e9adb180cea00ea73cd33e2ffceaa4f7ea63f89d45b49",
+      "reviewedAt": "2027-01-02",
+      "status": "matched",
+      "additional": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management-test.html"
+      ]
+    },
+    "aip-5-2-5-02": {
+      "version": 1,
+      "claim": "Check domain rules such as allowed ranges, currency support and transaction-specific constraints.",
+      "digest": "b7b77e08e138f04f46eeeb7e122259bea87e3456d0dba953cfde4719a1cf40fe",
+      "lineDigest": "5b810609d9c5eea9e8331dafd56348b02be66b6d8c2cea6a52322f673dd8afde",
+      "reviewedAt": "2027-01-02",
+      "status": "matched"
     }
   },
   "supplements": [

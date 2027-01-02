@@ -51,7 +51,10 @@ L4_APPLIED = {key[:-2] + "02": skill for key, skill in L4_TO_L7.items() if skill
 def material():
     tasks, bank, excluded = read_content(ROOT / "content")
     assert not excluded, f"Invalid or unverified entries: {excluded}"
-    assert bank.keys() == BASE_IDS | L1.keys() | L2.keys() | L3.keys() | L4_TO_L7.keys() | L4_APPLIED.keys()
+    original = BASE_IDS | L1.keys() | L2.keys() | L3.keys() | L4_TO_L7.keys() | L4_APPLIED.keys()
+    counts = Counter(bank[key].skill for key in original)
+    expansion = {"aip-" + k.replace(".", "-") + "-02" for k, n in counts.items() if n == 1}
+    assert len(expansion) == 82 and bank.keys() == original | expansion
     return tasks, list(bank.values())
 
 
@@ -75,13 +78,13 @@ def test_study_plan_matches_matrix(material):
     original = [q for q in questions if q.id in BASE_IDS]
     assert Counter(q.task for q in original) == {k: v[1] for k, v in rows.items()}
     assert Counter(q.task[0] for q in original) == {"1": 8, "2": 6, "3": 5, "4": 3, "5": 3}
-    through_l3 = [q for q in questions if q.id not in L4_TO_L7 and q.id not in L4_APPLIED]
+    through_l3 = [q for q in questions if q.id in BASE_IDS | L1.keys() | L2.keys() | L3.keys()]
     through_l2 = [q for q in through_l3 if q.id not in L3]
     through_l1 = [q for q in through_l2 if q.id not in L2]
     assert Counter(q.task[0] for q in through_l1) == {"1": 9, "2": 7, "3": 6, "4": 4, "5": 4}
     assert Counter(q.task[0] for q in through_l2) == {"1": 14, "2": 11, "3": 9, "4": 6, "5": 5}
     assert Counter(q.task[0] for q in through_l3) == {"1": 30, "2": 11, "3": 9, "4": 6, "5": 5}
-    assert Counter(q.task[0] for q in questions) == {"1": 30, "2": 39, "3": 15, "4": 16, "5": 15}
+    assert Counter(q.task[0] for q in questions) == {"1": 57, "2": 50, "3": 30, "4": 32, "5": 28}
     skills = {s for t in tasks for s in t["skills"]}
     assert len(skills) == 98
     assert len({q.skill for q in original}) == 22
@@ -95,10 +98,24 @@ def test_study_plan_matches_matrix(material):
     assert Counter(s[0] for s in covered) == {"1": 28, "2": 11, "3": 9, "4": 6, "5": 4}
     assert {s for s in skills if s.startswith("1.")} <= covered
     assert skills - covered == set(L4_TO_L7.values())
-    core = [q for q in questions if q.id not in L4_APPLIED]
+    core = through_l3 + [q for q in questions if q.id in L4_TO_L7]
     assert len(core) == 101 and {q.skill for q in core} == skills
     assert len({q.skill for q in questions if q.task.startswith("2.")}) == 25
-    assert len(questions) == 115 and {q.skill for q in questions} == skills
+    assert len(questions) == 197 and {q.skill for q in questions} == skills
+
+
+def test_scenario_pairs_and_reasoning(material):
+    _, questions = material
+    bank = {q.id: q for q in questions}
+    assert Counter(Counter(q.skill for q in questions).values()) == {2: 97, 3: 1}
+    assert len({q.reasoning.requirement for q in questions}) == len(bank)
+    for q in questions:
+        detail = q.reasoning
+        assert detail.cue in q.question and detail.distractor.strip(), q.id
+        other = bank[detail.related]
+        assert other.id != q.id and other.skill == q.skill
+        assert detail.change == other.reasoning.requirement
+        assert other.card != q.card
 
 
 def test_remaining_skills_match_register(material):
@@ -141,7 +158,7 @@ def test_questions_cards_and_sources(material):
     assert Counter(len(q.correct) for q in questions if q.id in BASE_IDS) == {1: 21, 2: 4}
     assert Counter(len(q.correct) for q in questions if q.id in L1) == {1: 4, 2: 1}
     assert Counter(len(q.correct) for q in questions if q.id in BASE_IDS | L1.keys() | L2.keys()) == {1: 36, 2: 9}
-    assert Counter(len(q.correct) for q in questions) == {1: 92, 2: 23}
+    assert Counter(len(q.correct) for q in questions) == {1: 169, 2: 28}
     applied = [q for q in questions if q.id in L4_APPLIED]
     assert {q.id: q.skill for q in applied} == L4_APPLIED
     assert Counter(len(q.correct) for q in applied) == {1: 11, 2: 3}
@@ -244,7 +261,8 @@ def test_reader_references(material, tmp_path):
                 assert ref["status"] == "matched", q.id
         gateway = [r for r in docs["AWS API Gateway"]["references"]
                    if r["section"] == "The Streaming Problem"]
-        assert [r["question"] for r in gateway if r["status"] == "matched" and r["question"]] == ["aip-2-5-1-01"]
+        assert {r["question"] for r in gateway if r["status"] == "matched" and r["question"]} == {
+            "aip-2-5-1-01", "aip-2-5-1-02"}
         if len(notes) == 105 and refs["rag-01"]["status"] == "matched":
             incoming = docs["Hybrid Search"]["incoming"]
             assert len(incoming) == 20

@@ -155,8 +155,8 @@ function setupSession(section) {
       details.open = false;
       details.hidden = !cards;
       find("[data-controls]", item).hidden = false;
+      const position = queue.indexOf(item);
       if (cards) {
-        const position = queue.indexOf(item);
         if (position >= 0)
           find(".tag", item).textContent =
             "Card " +
@@ -166,6 +166,17 @@ function setupSession(section) {
             " · " +
             find(".tag", item).textContent.split(" · ").pop();
       } else {
+        if (position >= 0) {
+          const progress = find("progress", item);
+          progress.max = queue.length;
+          progress.value = position + 1;
+          find(".eyebrow", item).textContent =
+            queue.length === 1
+              ? "Single scenario"
+              : "Question " + (position + 1) + " of " + queue.length;
+          find("[data-next] span", item).textContent =
+            position + 1 === queue.length ? "See score" : "Next question";
+        }
         find("[data-graded]", item).hidden = true;
         find("[data-check]", item).disabled = true;
         for (const input of all("input", item)) {
@@ -208,7 +219,12 @@ function setupSession(section) {
     repeat.hidden = !missed.length;
     focusOn(heading);
   }
-  find("[data-restart]", result).onclick = () => {
+  const restart = find("[data-restart]", result);
+  restart.onclick = () => {
+    if (!cards && queue.length === 1) {
+      location.hash = "quiz";
+      return;
+    }
     start(items);
     focusOn(find("h2", queue[0]));
   };
@@ -270,7 +286,18 @@ function setupSession(section) {
     };
     find("[data-next]", item).onclick = advance;
   }
-  start(items);
+  // Keep the full objective and single-case links navigable with Back and Forward.
+  if (cards) return start(items);
+  let current = null;
+  function selectCase() {
+    const target = items.find((item) => item.dataset.item === location.hash.slice(1));
+    if (current === target) return;
+    current = target;
+    find("span", restart).textContent = target ? "Start full quiz" : "Retry quiz";
+    start(target ? [target] : items);
+  }
+  selectCase();
+  addEventListener("hashchange", selectCase);
 }
 for (const section of all("[data-session]")) setupSession(section);
 

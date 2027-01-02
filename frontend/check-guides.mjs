@@ -511,21 +511,21 @@ export async function checkGuides({ page, url, snap, hasVault, questions }) {
   await snap("guide-quiz-phone");
   await page.goto(url + "/#quiz");
   await filter("Domain").selectOption("1");
-  await filter("Number of questions").selectOption("30");
+  await filter("Number of questions").selectOption("57");
   const domainSession = page.waitForResponse(url + "/api/sessions");
   await button("Start quiz").click();
   const { items } = await (await domainSession).json();
-  assert.equal(items.length, 30);
+  assert.equal(items.length, 57);
   assert.equal(new Set(items.map((item) => item.skill)).size, 28);
   assert.ok(items.every((item) => item.skill.startsWith("1.")));
   await text(items[0].question).waitFor();
   await page.goto(url + "/#quiz");
   await filter("Domain").selectOption("2");
-  await filter("Number of questions").selectOption("39");
+  await filter("Number of questions").selectOption("50");
   const domain2 = page.waitForResponse(url + "/api/sessions");
   await button("Start quiz").click();
   const { items: integration } = await (await domain2).json();
-  assert.equal(integration.length, 39);
+  assert.equal(integration.length, 50);
   assert.equal(new Set(integration.map((item) => item.skill)).size, 25);
   assert.deepEqual(
     new Set(integration.map((item) => item.id)),
@@ -535,7 +535,7 @@ export async function checkGuides({ page, url, snap, hasVault, questions }) {
   await page.goto(url + "/#statistics");
   await text("98 / 98").first().waitFor();
   await text(
-    "115 questions in the catalog · 115 available · 0 skills without a question",
+    "197 questions in the catalog · 197 available · 0 skills without a question",
   ).waitFor();
   console.log(
     "OK · 58 guides, seven phases, 90 cases, shared reading, flashcards and review.",

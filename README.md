@@ -7,13 +7,13 @@
 [![Python versions](https://img.shields.io/badge/Python-3.11%2B-3776ab)](#quick-start)
 [![CI minimum coverage](https://img.shields.io/badge/Python%20coverage%20gate-80%25-276749)](.github/workflows/ci.yml)
 [![Skills with practice](https://img.shields.io/badge/skills-98%2F98-6746c3)](MATRICE-AIP-C01.md)
-[![Questions and cards](https://img.shields.io/badge/questions%20%2F%20cards-115%20%2F%20115-6746c3)](content/questions.json)
+[![Questions and cards](https://img.shields.io/badge/questions%20%2F%20cards-197%20%2F%20197-6746c3)](content/questions.json)
 
-[**Study online**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
+[**Study online**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Comparison Hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
 
-Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **115 scenario questions and 115 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
+Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **197 scenario questions and 197 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
 
-The English website includes all eight lessons, all 20 practice sets and two short guides on [Amazon Bedrock](https://ericjoyboy.github.io/aws-genai-study-coach/bedrock/) and [RAG](https://ericjoyboy.github.io/aws-genai-study-coach/rag/). It keeps completion counts in your browser. The local app has its own study history, spaced repetition and optional integrations.
+The English website includes eight lessons, eight interactive comparisons, 20 practice sets and two short guides on [Amazon Bedrock](https://ericjoyboy.github.io/aws-genai-study-coach/bedrock/) and [RAG](https://ericjoyboy.github.io/aws-genai-study-coach/rag/). It keeps completion counts in your browser. The local app has its own study history, spaced repetition and optional integrations.
 
 Make an architecture decision, compare the alternatives and open the passage that explains the trade-off. Review with spaced repetition or try a guided RAG case and come back seven days later for a new scenario.
 
@@ -59,15 +59,29 @@ Use **History** to resume a session or retry missed questions. The original atte
 
 ## Exam coverage
 
-The [practice bank](content/questions.json) contains **115 questions and 115 flashcards** across all **98 skills, 20 objectives and five domains** in the [study plan](content/tasks.json). There are 92 single-answer questions and 23 that require two answers. Each option has its own explanation.
+The [practice bank](content/questions.json) contains **197 questions and 197 flashcards** across all **98 skills, 20 objectives and five domains** in the [study plan](content/tasks.json). There are 169 single-answer questions and 28 that require two answers. Each option has its own explanation.
 
 - **Study path → Practice by skill** lets you focus on one decision.
 - **[Quiz](http://127.0.0.1:8765/#quiz)** lets you choose a domain, objective and question count.
 - **Statistics → Exam skills** distinguishes skills in the catalog, skills currently available for practice and skills you have attempted.
 
-Coverage means that each skill has at least one question. It does not predict an exam score. Compare the [coverage matrix](MATRICE-AIP-C01.md) with the [AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html).
+Each skill has at least two practice scenarios. Coverage measures the material available and cannot predict an exam score. Compare the [coverage matrix](MATRICE-AIP-C01.md) with the [AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html).
 
-Of the 98 skills, 82 have one scenario, 15 have two, and one has three. [Suggest a missing scenario or flag a question](https://github.com/EricJoyBoy/aws-genai-study-coach/issues/new/choose).
+### Scenario Expansion and Exam Reasoning
+
+The 82 new cases bring 97 skills to two scenarios each. Skill 1.5.4 has three. Each scenario has its own flashcard and review history. The independent checks used by guided practice remain separate.
+
+1. Open a [practice set](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/#objectives) or choose a skill in the local study path.
+2. Submit an answer to reveal **Exam Reasoning**. Find the highlighted constraint in the question and explain why the tempting alternative fails.
+3. Use **What changed?** to try another case on the same skill. On the website, it opens in a new tab so the current quiz stays in place. In the app, you can resume previous sessions in History.
+
+### Comparison Hub
+
+Open the [public hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) or the [local hub](http://127.0.0.1:8765/#comparisons). Highlight a column, pick a case, predict the best choice and reveal its decision diagram. Switch cases to see which requirement changes the answer. Each comparison links to two practice questions and the relevant AWS documentation.
+
+Start with [Semantic search vs Hybrid search](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/semantic-vs-hybrid-search/) or [Grounding vs Relevance](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/grounding-vs-relevance/).
+
+[Suggest a missing scenario or flag a question](https://github.com/EricJoyBoy/aws-genai-study-coach/issues/new/choose).
 
 <a name="studiare-nella-libreria"></a>
 
@@ -77,9 +91,10 @@ Of the 98 skills, 82 have one scenario, 15 have two, and one has three. [Suggest
 | --- | --- |
 | [Lessons](http://127.0.0.1:8765/#lessons) | Read eight offline lessons covering 15 priority skills. Search by topic or skill number, work through a scenario and launch its quiz or flashcards. |
 | [Guides](http://127.0.0.1:8765/#guides) | Explore 58 English readings across seven phases. Filter by domain, objective, skill or access. The summaries and worked examples are available offline. **Open original** opens the external source. |
+| [Comparisons](http://127.0.0.1:8765/#comparisons) | Compare eight design decisions, work through paired cases and launch a related quiz. |
 | [Notes](http://127.0.0.1:8765/#library) | Search the optional reference vault by keyword or function name. Open a result at the matching passage, mark it as read or save it as a favorite. |
 
-The reference vault adds 97 notes to the eight bundled lessons, bringing the Library total to **105**. Guides appear in a separate tab. One guide may cover several skills, and two readings can lead to the same question. Use **Practice case** to switch between cases on a shared guide.
+The reference vault adds 97 notes to the eight bundled lessons, bringing the Library total to **105**. Guides and comparisons have their own tabs. One guide may cover several skills, and two readings can lead to the same question. Use **Practice case** to switch between cases on a shared guide.
 
 **Phase 4** offers two ways to practice the same 14 implementation skills. Start with [Set 1 · Core](http://127.0.0.1:8765/#guides/phase/4), then try [Set 2 · Applied](http://127.0.0.1:8765/#guides/phase/4/2) to see how a change in requirements affects your decision. Each set has 14 questions and 14 flashcards. Search for `CertUp Italian` in Guides to find optional Italian readings on agent memory, MCP tools and inference modes. The **Italian link** label identifies these three guides.
 
@@ -163,6 +178,8 @@ npm --prefix frontend ci
 npm --prefix frontend run build:pages
 npm --prefix frontend run test:pages
 ```
+
+Edit the [comparison data](frontend/app/comparisons.ts) for both builds. Every practice link must point to an existing question. Each question’s reasoning cue must appear in its prompt and its paired question must cover the same skill.
 
 The [generator](frontend/website/build.tsx) reuses the dashboard styles and illustrations. It renders English HTML, metadata, structured data and a [sitemap](https://ericjoyboy.github.io/aws-genai-study-coach/sitemap.xml) under `frontend/website/dist/`. The build validates the public file list, page metadata and internal links. The browser test serves the generated files in an isolated Chrome session.
 

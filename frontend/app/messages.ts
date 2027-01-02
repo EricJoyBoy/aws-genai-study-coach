@@ -58,6 +58,7 @@ const pages: Record<string, string> = {
   library: "Library",
   lessons: "Lessons",
   guides: "Guides",
+  comparisons: "Comparison Hub",
   quiz: "Quiz",
   flashcards: "Flashcards",
   history: "History",

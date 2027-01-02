@@ -20,6 +20,7 @@ import {
   useCoach,
 } from "./model";
 import { GuideLinks } from "./GuideCard";
+import { ExamReasoning } from "./Reasoning";
 
 const labels = {
   guided: "Guided practice",
@@ -511,6 +512,7 @@ export function Exercise({ id }: { id: string }) {
                 ))}
               </div>
             )}
+            {f.reasoning && <ExamReasoning detail={f.reasoning} />}
             {a.options.map((o, i) => (
               <p key={o.id}>
                 <b>{String.fromCharCode(i + 65)} · </b>

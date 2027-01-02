@@ -1,6 +1,6 @@
 # Study Coach · Le 97 note bastano per AIP-C01?
 
-> **Catalog update** · This document records the earlier audit and plan. The [current edition](../MATRICE-AIP-C01.md#current-coverage-after-phase-7) adds [eight English lessons](../content/lessons), applies the six technical corrections in Study Coach and covers all 98 skills with 115 questions and 115 flashcards, including [14 additional Phase 4 cases](http://127.0.0.1:8765/#guides/phase/4/2). The reference vault is unchanged.
+> **Catalog update** · This document records the earlier audit and plan. The [current edition](../MATRICE-AIP-C01.md#current-coverage-after-phase-7) adds [eight English lessons](../content/lessons), applies the six technical corrections in Study Coach and covers all 98 skills with 197 questions and 197 flashcards, including [14 additional Phase 4 cases](http://127.0.0.1:8765/#guides/phase/4/2). The reference vault is unchanged.
 
 **Ricerca del 1° gennaio 2027** · AWS Certified Generative AI Developer – Professional
 
