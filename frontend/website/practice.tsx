@@ -1,10 +1,12 @@
 import { ArrowRight, BookOpen, ChevronRight, Layers, ListChecks, RotateCcw } from "lucide-react";
 import { ExamReasoning } from "../app/Reasoning.js";
+import { quickCheck } from "../app/studyPlan.js";
 import {
   domains,
   featured,
   href,
   lessons,
+  questions,
   tasks,
   taskPath,
   type Question,
@@ -128,12 +130,15 @@ function Session({ items, mode, other }: { items: Question[]; mode: Mode; other:
             <span>{isQuiz ? "Retry quiz" : "Review deck"}</span>
           </button>
           <button className="primary" data-repeat hidden>
-            Review missed cards
+            {isQuiz ? "Review mistakes" : "Review missed cards"}
           </button>
           <a className="link" href={other}>
             {isQuiz ? "Try flashcards" : "Take the quiz"} <ArrowRight size={16} />
           </a>
         </div>
+        <a href={href()} className="link">
+          Back to Today <ArrowRight size={16} />
+        </a>
       </div>
     </section>
   );
@@ -156,6 +161,7 @@ function Directory({ mode }: { mode: Mode }) {
             .map((t) => (
               <a
                 className="activity"
+                data-ids={t.questions.map((q) => q.id).join(" ")}
                 key={t.id}
                 href={href(t.path + (mode === "quiz" ? "" : "#flashcards"))}
               >
@@ -175,18 +181,20 @@ function Directory({ mode }: { mode: Mode }) {
   );
 }
 
-export function Practice({ mode }: { mode: Mode }) {
+export function Practice({ mode, mixed = false }: { mode: Mode; mixed?: boolean }) {
   const quiz = mode === "quiz";
   return (
     <>
       <div className="section-title">
-        <h2>RAG and hybrid search</h2>
+        <h2 data-session-name="">
+          {mixed ? "One scenario per exam domain" : "RAG and hybrid search"}
+        </h2>
         <a href="#objectives" className="link">
           Browse all objectives <ArrowRight size={16} />
         </a>
       </div>
       <Session
-        items={featured}
+        items={mixed ? quickCheck.map((id) => questions.find((q) => q.id === id)!) : featured}
         mode={mode}
         other={href(quiz ? "flashcards/" : "practice-questions/")}
       />
@@ -196,9 +204,15 @@ export function Practice({ mode }: { mode: Mode }) {
             Comparison Hub <ArrowRight size={16} />
           </a>
         )}
-        <a className="link" href={href("rag/")}>
-          <BookOpen size={16} /> Study the RAG guide
-        </a>
+        {mixed ? (
+          <a className="link" href={href("practice-questions/")}>
+            RAG and hybrid search <ArrowRight size={16} />
+          </a>
+        ) : (
+          <a className="link" href={href("rag/")}>
+            <BookOpen size={16} /> Study the RAG guide
+          </a>
+        )}
       </div>
       <Directory mode={mode} />
     </>

@@ -4,6 +4,8 @@ This log tracks changes to [AWS GenAI Study Coach](README.md) by date, newest fi
 
 ## Unreleased
 
+- Updated Today in the local app and [on GitHub Pages](https://ericjoyboy.github.io/aws-genai-study-coach/). Smart Hero offers a five-domain quick check, resumes interrupted quizzes and targets mistakes or weaker domains.
+- Personalized Today’s plan to fit the selected study time and recent activity. Smart Progress separates objective coverage, first-try accuracy, quiz results and domain mastery. Existing public activity still counts toward coverage.
 - Updated the [AIP-C01 study guide](README.md) with direct links to free online practice and a comparison of online and offline study options.
 - Added 82 practice questions and matching flashcards. All 98 skills now have at least two scenarios, with 197 questions in total.
 - Added Exam Reasoning after grading. Each review highlights the decisive wording, identifies a distractor and links to a different case on the same skill.

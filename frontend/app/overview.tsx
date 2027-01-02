@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { t } from "./messages";
+import { comparisons, comparisonTitle } from "./comparisons";
 import { GuideLinks } from "./GuideCard";
 import { CheckRow, CoachStats } from "./Coaching";
 import { readLocal, storeLocal } from "./navigation";
@@ -10,16 +11,7 @@ import {
   CalendarClock,
   Check,
   ChevronRight,
-  Clock3,
   Layers,
-  ListChecks,
-  Network,
-  Boxes,
-  ShieldCheck,
-  Gauge,
-  SearchCheck,
-  Target,
-  Timer,
   RotateCcw,
 } from "lucide-react";
 import {
@@ -27,202 +19,139 @@ import {
   tasks,
   lookup,
   metrics,
-  State,
   useCoach,
   nextStep,
   done,
-  rag,
   isCorrect,
+  score,
+  type Session,
+  type State,
 } from "./model";
+import {
+  activities,
+  dayKey,
+  dayStatus,
+  recommend,
+  relatedLabel,
+  spent,
+  type Activity,
+  type Day,
+} from "./studyPlan";
+import {
+  ActivityLabel,
+  DailyStatus,
+  DomainIcon,
+  Domains,
+  Hero,
+  Summary,
+  TimePicker,
+} from "./Dashboard";
 
-const icons = [Boxes, Network, ShieldCheck, Gauge, SearchCheck];
-export function DomainIcon({ i }: { i: number }) {
-  const Icon = icons[i];
-  return (
-    <span className={"tile d" + i}>
-      <Icon size={21} />
-    </span>
-  );
+function round(session?: Session) {
+  if (!session) return;
+  return {
+    ids: session.items.map((q) => q.id),
+    answered: nextStep(session),
+    correct: score(session),
+  };
 }
-const dayKey = () => new Date().toLocaleDateString("sv-SE");
-type Activity = {
-  type: "read" | "quiz" | "cards";
-  title: string;
-  mins: number;
-  ids: string[];
-  baseline: number;
-  ratings?: Record<string, number>;
-  skip?: boolean;
-};
-type Plan = { minutes: number; activities: Activity[] };
-function planToday(state: State, minutes: number): Plan {
-  const { errors, covered, attempted } = metrics(state);
-  const activities: Activity[] = [];
-  let left = minutes;
+function adapt(state: State) {
+  const stats = metrics(state);
+  const current = state.history.find((s) => !done(s));
+  const recent = state.history.find(done);
   const due = state.questions
     .filter((q) => q.reviews && q.due)
-    .sort((a, b) => a.dueAt!.localeCompare(b.dueAt!));
-  const available = state.questions.filter(
-    (q) => !attempted.some((x) => x.id === q.id),
+    .sort((a, b) => a.dueAt!.localeCompare(b.dueAt!))
+    .map((q) => q.id);
+  const rated = new Set(
+    state.questions.filter((q) => q.reviews).map((q) => q.id),
   );
-  const sorted = available.sort(
-    (a, b) =>
-      Number(covered.has(a.task)) - Number(covered.has(b.task)) ||
-      weights[Number(b.task[0]) - 1] - weights[Number(a.task[0]) - 1],
-  );
-  function cards(ids: string[], title: string) {
-    const count = Math.min(ids.length, 5, left);
-    if (!count) return;
-    activities.push({
-      type: "cards",
-      title,
-      mins: count,
-      ids: ids.slice(0, count),
-      baseline: 0,
-      ratings: Object.fromEntries(
-        state.questions.map((q) => [q.id, q.reviews]),
-      ),
-    });
-    left -= count;
-  }
-  function quiz(ids: string[], title: string) {
-    const count = Math.min(ids.length, Math.floor(left / 2));
-    if (!count) return;
-    activities.push({
-      type: "quiz",
-      title,
-      mins: count * 2,
-      ids: ids.slice(0, count),
-      baseline: state.history.length,
-    });
-    left -= count * 2;
-  }
-  if (due.length)
-    cards(
-      due.map((q) => q.id),
-      "Cards due for review",
-    );
-  if (errors.length)
-    quiz(
-      errors.map((q) => q.id),
-      "Review mistakes",
-    );
-  const first = !state.history.length;
-  const nextNote = first ? "Hybrid Search" : sorted[0]?.note;
-  const notes = [...new Set([nextNote, ...tasks.flatMap((t) => t.notes)])]
-    .map((title) => title && lookup(state, title))
-    .filter((n) => n && !n.read);
-  function reading() {
-    const n = notes.shift();
-    if (left >= 5 && n) {
-      activities.push({
-        type: "read",
-        title: n.title,
-        ids: [n.id],
-        mins: 5,
-        baseline: 0,
-      });
-      left -= 5;
-    }
-  }
-  if (first || left >= 15) reading();
-  const pilot = rag(state.questions);
-  if (first && pilot.length) quiz(pilot, "RAG and hybrid search");
-  else
-    quiz(
-      (available.length ? sorted : state.questions)
-        .slice(0, 5)
-        .map((q) => q.id),
-      available.length ? "New objectives" : "Mixed review",
-    );
-  if (!due.length)
-    cards(
-      state.questions.filter((q) => !q.reviews).map((q) => q.id),
-      "New flashcards",
-    );
-  while (left >= 5 && notes.length) reading();
-  return { minutes, activities };
-}
-function PlanPanel() {
-  const { state, openNote, go, start, busy } = useCoach();
-  const key = "study-plan-" + dayKey();
-  const [plan, save] = useState<Plan>(
-    () => readLocal<Plan | null>(key, null) ?? planToday(state, 20),
-  );
-  useEffect(() => storeLocal(key, plan), [key, plan]);
-  const { activities, minutes } = plan;
-
-  const update = (target: Activity) =>
-    save({
-      ...plan,
-      activities: activities.map((a) =>
-        a === target ? { ...a, skip: !a.skip } : a,
-      ),
-    });
-  const items = activities.map((a) => {
-    const pending =
-      a.type === "cards"
-        ? a.ids.filter((id) =>
-            state.questions.some(
-              (q) => q.id === id && q.reviews <= (a.ratings?.[id] ?? 0),
-            ),
-          )
-        : [];
-    const session = state.history
-      .slice(0, Math.max(0, state.history.length - a.baseline))
-      .find((s) => a.ids.every((id) => s.items.some((q) => q.id === id)));
-    const note = state.notes.find((n) => n.id === a.ids[0]);
-    const completed =
-      a.type === "read"
-        ? note?.read
-        : a.type === "cards"
-          ? pending.length === 0
-          : session && done(session);
-    const Icon =
-      a.type === "read" ? BookOpen : a.type === "quiz" ? ListChecks : Layers;
-    const title = a.type === "read" ? a.title : t.label(a.title);
-    const label =
-      a.type === "read"
-        ? t.reading
-        : a.type === "quiz"
-          ? t.questions(a.ids.length)
-          : t.cards(pending.length);
-    function run() {
-      if (a.type === "read") {
-        openNote(a.title);
-        return;
-      }
-      if (a.type === "cards") {
-        go(
-          "flashcards/" +
-            (pending.length ? pending : a.ids)
-              .map(encodeURIComponent)
-              .join(","),
-        );
-        return;
-      }
-      if (session) {
-        go("quiz/" + session.id + "/" + nextStep(session));
-        return;
-      }
-      start(a.ids, title);
-    }
-    return { a, title, completed, Icon, label, run };
+  const rec = recommend({
+    items: state.questions,
+    history: stats.attempted,
+    grades: new Map(
+      stats.attempted.map((q) => [
+        q.id,
+        { first: isCorrect(q), latest: isCorrect(stats.latest.get(q.id)!) },
+      ]),
+    ),
+    current: round(current),
+    last: round(recent),
+    due,
+    rated,
   });
+  return { rec, current, due, rated, stats };
+}
+type Preferences = { minutes: number; skip: string[]; baseline: Day };
+function PlanPanel({
+  home,
+  launch,
+}: {
+  home: ReturnType<typeof adapt>;
+  launch: () => void;
+}) {
+  const { state, openNote, go, start, busy } = useCoach();
+  const { rec, due, stats } = home;
+  const today = dayKey();
+  const key = "study-plan-" + today;
+  const totals: Day = {
+    comparisons: state.history.filter(
+      (s) =>
+        s.label === relatedLabel &&
+        s.items.length === 1 &&
+        s.items[0].answeredAt &&
+        dayKey(new Date(s.items[0].answeredAt)) === today,
+    ).length,
+    questions: state.history.reduce(
+      (sum, s) =>
+        sum +
+        s.items.filter(
+          (q) =>
+            q.selected &&
+            dayKey(new Date(q.answeredAt || s.createdAt)) === today,
+        ).length,
+      0,
+    ),
+    cards: stats.reviews,
+    readings: stats.notesRead,
+  };
+  const [prefs, save] = useState<Preferences>(() => {
+    const old = readLocal<Partial<Preferences>>(key, {});
+    const minutes = old.minutes ?? readLocal<number>("study-minutes", 20);
+    return {
+      minutes: [10, 15, 20, 30, 45].includes(minutes) ? minutes : 20,
+      skip: Array.isArray(old.skip) ? old.skip : [],
+      baseline: old.baseline ?? { ...totals, questions: 0, comparisons: 0 },
+    };
+  });
+  const { minutes, skip, baseline } = prefs;
+  useEffect(() => {
+    storeLocal(key, prefs);
+    storeLocal("study-minutes", minutes);
+  }, [key, prefs, minutes]);
+  const day = {
+    comparisons: Math.max(
+      0,
+      (totals.comparisons ?? 0) - (baseline.comparisons ?? 0),
+    ),
+    questions: Math.max(0, totals.questions - baseline.questions),
+    cards: Math.max(0, totals.cards - baseline.cards),
+    readings: Math.max(0, totals.readings - baseline.readings),
+  };
   const checks = (state.coach?.checks ?? []).filter((c) => c.due);
   const reserved = checks.filter((c) => !c.deferred && c.available).length * 2;
-  let budget = minutes - reserved;
-  const visible = items.filter((item) => {
-    if (!reserved || item.a.skip || item.completed) return true;
-    if (item.a.mins > budget) return false;
-    budget -= item.a.mins;
-    return true;
-  });
-  const remaining =
-    reserved +
-    visible
-      .filter((i) => !i.a.skip && !i.completed)
-      .reduce((sum, i) => sum + i.a.mins, 0);
+  const notes = state.notes
+    .filter((n) => !n.read && lookup(state, n.title))
+    .sort((a, b) => Number(!!b.lesson) - Number(!!a.lesson))
+    .map((n) => n.title);
+  const rows = activities(rec, minutes - reserved, due, day, notes);
+  function run(row: Activity) {
+    if (row.kind === "resume") return launch();
+    if (row.kind === "read") return openNote(row.title);
+    if (row.kind === "cards")
+      return go("flashcards/" + row.ids.map(encodeURIComponent).join(","));
+    start(row.ids, row.title);
+  }
   return (
     <section className="panel plan">
       <div className="section-title">
@@ -232,83 +161,79 @@ function PlanPanel() {
             title={t.recalculate}
             aria-label={t.recalculate}
             className="icon"
-            onClick={() => save(planToday(state, minutes))}
+            onClick={() => save({ minutes, skip: [], baseline: totals })}
           >
             <RotateCcw size={15} />
           </button>
-          <label className="minutes">
-            <Timer size={16} />
-            <select
-              aria-label={t.timeToday}
-              value={minutes}
-              onChange={(e) => save(planToday(state, Number(e.target.value)))}
-            >
-              {[10, 15, 20, 30, 45].map((n) => (
-                <option value={n} key={n}>
-                  {n} min
-                </option>
-              ))}
-            </select>
-          </label>
+          <TimePicker
+            extended
+            minutes={minutes}
+            change={(value) => save({ ...prefs, minutes: value })}
+          />
         </div>
       </div>
+      <DailyStatus label={dayStatus(day, minutes)} />
       {checks.map((c) => (
         <CheckRow key={c.id} check={c} />
       ))}
-      {visible.map(({ a, title, Icon, label, run, completed }, i) => (
-        <div className={"activity " + (a.skip ? "deferred" : "")} key={i}>
-          <button
-            onClick={run}
-            disabled={busy || a.skip}
-            className="row-action"
-          >
-            <span className={"tile " + (completed ? "good" : a.type)}>
-              {completed ? <Check /> : <Icon />}
-            </span>
-            <span className="grow">
-              <strong>{title}</strong>
-              <small>
-                {a.skip
-                  ? t.postponed
-                  : completed
-                    ? t.completed
-                    : label + " · " + a.mins + " min"}
-              </small>
-            </span>
-          </button>
-          {!completed && (
+      {rows.map((row) => {
+        const id = row.kind + ":" + row.title;
+        const postponed = skip.includes(id);
+        return (
+          <div key={id} className={"activity" + (postponed ? " deferred" : "")}>
+            <button
+              className="row-action"
+              disabled={busy || postponed}
+              onClick={() => run(row)}
+            >
+              <ActivityLabel row={row} postponed={postponed} />
+            </button>
             <button
               className="icon postpone"
-              onClick={() => update(a)}
-              title={a.skip ? t.restore : t.postpone}
+              onClick={() =>
+                save({
+                  ...prefs,
+                  skip: postponed
+                    ? skip.filter((s) => s !== id)
+                    : [...skip, id],
+                })
+              }
+              title={postponed ? t.restore : t.postpone}
+              aria-label={postponed ? t.restore : t.postpone}
             >
-              {a.skip ? <RotateCcw size={17} /> : <CalendarClock size={17} />}
+              {postponed ? (
+                <RotateCcw size={17} />
+              ) : (
+                <CalendarClock size={17} />
+              )}
             </button>
-          )}
-          {!a.skip && (
-            <button
-              className="icon"
-              aria-label={t.open + " " + title}
-              onClick={run}
-              disabled={busy}
-            >
-              <ChevronRight size={19} />
-            </button>
-          )}
-        </div>
-      ))}
-      {visible.length < items.length && (
+            {!postponed && (
+              <button
+                className="icon"
+                aria-label={t.open + " " + row.title}
+                onClick={() => run(row)}
+                disabled={busy}
+              >
+                <ChevronRight size={19} />
+              </button>
+            )}
+          </div>
+        );
+      })}
+      {!rows.length && !checks.length && (
         <p className="quiet pb-3">
-          {items.length - visible.length} more activities outside this budget.
-          Increase your time to include them.
+          {spent(day) >= minutes
+            ? "You’ve met today’s goal. Increase your time or recalculate to keep studying."
+            : t.noActivities}
         </p>
       )}
-      {!activities.length && !checks.length && (
-        <p className="quiet">{t.noActivities}</p>
-      )}
-      {items.some((i) => i.a.skip) && (
+      {skip.length > 0 && (
         <p className="quiet pb-3">
-          {remaining} {t.remaining}
+          {reserved +
+            rows
+              .filter((r) => !skip.includes(r.kind + ":" + r.title))
+              .reduce((sum, r) => sum + r.minutes, 0)}{" "}
+          {t.remaining}
         </p>
       )}
     </section>
@@ -317,122 +242,69 @@ function PlanPanel() {
 
 export function Home() {
   const { state, start, go, busy } = useCoach();
-  const { covered, notesRead, attempted, errors, reviews } = metrics(state);
-  const current = state.history.find((s) => !done(s));
-  const remaining = state.questions.filter(
-    (q) => !attempted.some((a) => a.id === q.id),
+  const home = adapt(state);
+  const { rec, current, rated, stats } = home;
+  const comparison = comparisons.find((item) =>
+    item.practice.some(([id]) => rec.misses.includes(id)),
   );
-  const pilot = rag(state.questions);
-  const first = !attempted.length && pilot.length > 0;
-  const ids = first
-    ? pilot
-    : (errors.length ? errors : remaining.length ? remaining : state.questions)
-        .slice(0, 5)
-        .map((q) => q.id);
-  const label =
-    current?.label ||
-    (first
-      ? "RAG and hybrid search"
-      : errors.length
-        ? "Review mistakes"
-        : remaining.length
-          ? "New objectives"
-          : "Mixed review");
-  const length = current
-    ? current.items.length - nextStep(current)
-    : ids.length;
-  const pct = Math.round((covered.size / tasks.length) * 100);
   function launch() {
     if (current) go("quiz/" + current.id + "/" + nextStep(current));
-    else start(ids, label);
+    else start(rec.hero.ids, rec.hero.label);
   }
   return (
     <div className="stack">
-      <section className="hero">
-        <div className="eyebrow">
-          <Target size={17} />
-          {current ? t.inProgress : t.recommended}
-        </div>
-        <h2>{t.label(label)}</h2>
-        <p>
-          <ListChecks size={17} />
-          {t.questions(length)}
-          <span /> <Clock3 size={16} />
-          {length * 2} min
-        </p>
-        <button onClick={launch} disabled={busy || !length}>
-          {current ? t.resumeQuiz : t.startQuiz} <ArrowRight size={18} />
-        </button>
-      </section>
+      {rec.remaining > 0 ? (
+        <Hero rec={rec} disabled={busy} launch={launch} />
+      ) : (
+        <section className="hero">
+          <h2>Explore the library</h2>
+          <button onClick={() => go("library")}>
+            Browse lessons <ArrowRight size={18} />
+          </button>
+        </section>
+      )}
       <div className="dashboard">
-        <PlanPanel key={dayKey()} />
-        <section className="panel summary">
-          <div className="section-title">
-            <h2>{t.progress}</h2>
-            <a className="icon" title={t.openStats} href="#statistics">
+        <PlanPanel home={home} launch={launch} key={dayKey()} />
+        <Summary
+          rec={rec}
+          total={tasks.length}
+          more={
+            <a
+              className="icon"
+              title={t.openStats}
+              aria-label={t.openStats}
+              href="#statistics"
+            >
               <ArrowUpRight size={20} />
             </a>
-          </div>
-          <div className="summary-body">
-            <div
-              className="progress-ring"
-              style={{
-                background:
-                  "conic-gradient(var(--brand) " + pct + "%,#edeafb 0)",
-              }}
-            >
-              <div>
-                <b>{pct}%</b>
-                <small>{t.coverage}</small>
-              </div>
-            </div>
-            <div className="legend">
-              {[
-                [t.objectives, covered.size, tasks.length],
-                [t.notesRead, notesRead, state.notes.length],
-                [t.questionCount, attempted.length, state.catalogSize],
-              ].map(([name, n, total]) => (
-                <p key={name}>
-                  <span />
-                  {name}
-                  <strong>
-                    {n} <em>/ {total}</em>
-                  </strong>
-                </p>
-              ))}
-            </div>
-          </div>
-          <a href="#flashcards" className="foot-link">
-            <Layers size={17} />
-            {reviews
-              ? t.reviews(reviews)
-              : t.availableCards(state.questions.length)}
-            <ChevronRight size={17} />
-          </a>
-        </section>
+          }
+          counts={
+            <>
+              <span>{stats.notesRead} notes read</span>
+              <span>{rec.stats.tried} questions tried</span>
+              <span>{rated.size} cards rated</span>
+            </>
+          }
+          footer={
+            comparison ? (
+              <a className="foot-link" href={"#comparisons/" + comparison.slug}>
+                <BookOpen size={17} />
+                {comparisonTitle(comparison)}
+                <ChevronRight size={17} />
+              </a>
+            ) : (
+              <a href="#flashcards" className="foot-link">
+                <Layers size={17} />
+                {stats.reviews
+                  ? t.reviews(stats.reviews)
+                  : t.availableCards(state.questions.length)}
+                <ChevronRight size={17} />
+              </a>
+            )
+          }
+        />
       </div>
-      <section className="domain-block">
-        <div className="section-title">
-          <h2>{t.examDomains}</h2>
-          <a href="#path" className="link">
-            {t.viewPath} <ArrowRight size={16} />
-          </a>
-        </div>
-        <div className="domain-grid">
-          {t.domains.map((name, i) => (
-            <a key={i} href={"#path/" + (i + 1)} className="panel domain">
-              <div className="flex items-center justify-between">
-                <DomainIcon i={i} />
-                <small>{weights[i]}%</small>
-              </div>
-              <strong>{name}</strong>
-              <small>
-                {t.domain} {i + 1}
-              </small>
-            </a>
-          ))}
-        </div>
-      </section>
+      <Domains rec={rec} weights={weights} path="#path" domainPath="#path/" />
     </div>
   );
 }

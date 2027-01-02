@@ -21,9 +21,9 @@ Study Coach is a free, open-source study guide for the **AWS Certified Generativ
 
 [Quick start](#quick-start) · [First session](#your-first-20-minutes) · [Library](#library) · [Guided practice](#guided-practice-and-independent-checks) · [Source tutor](#source-tutor) · [Backups](#data-and-backups) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
 
-[![Study Coach dashboard showing a 20-minute plan, the RAG and hybrid search quiz, reading progress and the five exam domains](docs/dashboard.png)](docs/dashboard.png)
+[![Study Coach dashboard with a five-domain quick check, a 20-minute plan and separate progress measures](docs/dashboard.png)](docs/dashboard.png)
 
-*The Today dashboard with the optional reference vault connected. Select the screenshot to view it at full resolution.*
+*The local Today dashboard with a synthetic vault. Select the screenshot to view it at full resolution.*
 
 [Watch the 67-second demo](https://github.com/EricJoyBoy/aws-genai-study-coach/releases/download/v0.1.0/Study-Coach-demo.mp4) · [Try the demo profile](docs/user-guide/demo.md) · [Architecture](ARCHITECTURE.md) · [Tutor benchmarks](docs/evaluation/RESULTS.md) · [Contributing](CONTRIBUTING.md)
 
@@ -47,15 +47,21 @@ If you prefer containers, use `docker compose up --build --wait` and open [port 
 
 ## Your first 20 minutes
 
-Open **Today** and choose a session length. For a first session, try this sequence.
+Open [**Today**](https://ericjoyboy.github.io/aws-genai-study-coach/) and choose 10, 15 or 20 minutes. The local app also offers 30 and 45 minutes. A fresh 20-minute plan starts with these activities.
 
 | Time | Activity | What to do |
 | --- | --- | --- |
-| 5 min | Read | Open **Hybrid Search** if you have the reference vault. Otherwise, search [Guides](http://127.0.0.1:8765/#guides) for `1.5.1` and read **Chunking technical manuals**. |
-| 10 min | Practice | Start **RAG and hybrid search**. Answer five scenarios and read the feedback for each choice. Follow a source link to investigate a mistake. |
-| 5 min | Review | Open **New flashcards**, recall each answer before revealing it, then rate how easily you remembered it. The FSRS scheduler uses your ratings to plan future reviews. |
+| 10 min | Quick check | [Try five scenarios](https://ericjoyboy.github.io/aws-genai-study-coach/quick-check/), one per exam domain. Read Exam Reasoning after checking each answer. |
+| 5 min | Flashcards | Recall each answer before revealing it. Rate it to update your progress. The local app schedules future reviews with FSRS. |
+| 5 min | Related scenario | Apply the same skill to a new case and explain which requirement changes the decision. |
 
-Use **History** to resume a session or retry missed questions. The original attempt stays in your history. **Statistics** shows first-answer accuracy, reading progress and card reviews separately.
+**Smart Hero** resumes an unfinished quiz at the first unanswered question. When you finish, it prioritizes missed questions, then recommends practice in a weaker domain when at least two domains have enough graded answers to compare. You can still open the [RAG and hybrid search quiz](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) directly.
+
+**Today’s plan** adjusts as you work. Times are estimates. Your time preference carries over to the next day. The local app also accounts for scheduled cards and independent checks.
+
+**Your progress** shows how many of the 20 objectives you have practiced, your accuracy on the first recorded grade per question and your current or last quiz. A successful retry clears the mistake and preserves your first score. Each domain shows its exam weight separately from mastery, which uses first-try accuracy after five distinct graded questions. These measures describe practice performance only.
+
+On GitHub Pages, quiz progress stays in this browser when storage is available. The website remembers one unfinished quiz and its most recent result. Earlier activity without grades still counts toward coverage. The offline app keeps separate data and a full quiz history.
 
 ## Exam coverage
 

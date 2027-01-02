@@ -123,11 +123,13 @@ try {
       name,
     );
   }
-  await button("Start quiz").waitFor();
+  await button("Start quick check").waitFor();
   assert.equal(await page.title(), "Today · Study Coach");
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator(".language-switch").count(), 0);
-  await text("RAG and hybrid search").first().waitFor();
+  await text("Try 5 exam scenarios").waitFor();
+  assert.equal(await page.locator(".plan .activity").count(), 3);
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "—");
   await snap("home");
   await page.setViewportSize({ width: 320, height: 800 });
   await snap("small");
@@ -162,15 +164,27 @@ try {
       "Hybrid Search",
     );
     await page.locator('a[href="#today"]').first().click();
+    // The reference reader just used one five-minute block. Verify the adjusted
+    // plan before starting a fresh budget for the same checks as a clean profile.
+    await text("Done today · 1 reading").waitFor();
+    await page.getByLabel("Study time today").selectOption("10");
+    await text("2 questions · 4 min").waitFor();
+    await text("1 card · 1 min").waitFor();
+    await button("Recalculate plan").click();
   }
   await page.getByLabel("Study time today").selectOption("10");
+  assert.equal(await page.locator(".plan .activity").count(), 1);
   await page.getByTitle("Skip for today").first().click();
   await page.getByText("Postponed", { exact: true }).first().waitFor();
   await page.getByTitle("Restore", { exact: true }).first().click();
+  await page.getByLabel("Study time today").selectOption("15");
+  assert.equal(await page.locator(".plan .activity").count(), 2);
   await page.getByLabel("Study time today").selectOption("20");
-  await button("Start quiz").click();
+  await button("Start quick check").click();
+  const firstSet = ["rag-01", "agent-01", "safety-01", "cost-01", "eval-01"];
   for (let i = 0; i < 5; i++) {
-    const q = questions[i];
+    const q = questions.find((q) => q.id === firstSet[i]);
+    assert.equal(q.task[0], String(i + 1));
     await text(q.question).waitFor();
     if (!i) await snap("quiz");
     const opt = q.options.find((o) => q.correct.includes(o.id) === !!i);
@@ -236,12 +250,23 @@ try {
       assert.equal(saved.history.length, 1);
       assert.equal(saved.history[0].items.filter((x) => x.selected).length, 1);
     }
-    await button(i === 4 ? "View results" : "Next question").click();
+    if (i === 1) {
+      await page.goto(url + "/#today");
+      await page.reload();
+      await text("Question 3 of 5").first().waitFor();
+      await snap("resume");
+      await button("Resume quiz").click();
+    } else await button(i === 4 ? "View results" : "Next question").click();
   }
   await text("4 / 5 correct").waitFor();
   await page.reload();
   await text("4 / 5 correct").waitFor();
-  await button("Review mistakes").click();
+  await page.goto(url + "/#today");
+  await button("Review 1 mistake").waitFor();
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "80%");
+  assert.equal(await page.locator(".progress-ring b").innerText(), "25%");
+  await snap("mistakes");
+  await button("Review 1 mistake").click();
   await text(
     questions[0].options.find((o) => questions[0].correct.includes(o.id)).text,
   ).click();

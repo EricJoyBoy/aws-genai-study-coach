@@ -152,6 +152,18 @@ export const pages: Page[] = [
     type: "LearningResource",
   },
   {
+    path: "quick-check/",
+    title: "AIP-C01 Quick Check · Five AWS GenAI Exam Scenarios",
+    heading: "AIP-C01 quick check",
+    subtitle: "Scenario practice · Answer explanations and AWS references",
+    description:
+      "Start with one original AWS GenAI practice question for each AIP-C01 domain. Check your reasoning and choose what to study next.",
+    content: <Practice mode="quiz" mixed />,
+    parent: "practice-questions/",
+    type: "LearningResource",
+    keywords: "quick check mixed practice quiz",
+  },
+  {
     path: "practice-questions/",
     title: "AWS AIP-C01 Practice Questions with Explanations",
     heading: "AIP-C01 practice questions",
@@ -224,9 +236,11 @@ function Meta({ page: p }: { page: Page }) {
   const url = new URL(p.path, root).href,
     image = new URL("assets/dashboard.png", root).href;
   const title = p.title.length > 46 || p.title.includes("|") ? p.title : p.title + " | Study Coach";
-  const trail = pages.filter(
-    (item) => item.path === "" || item.path === p.parent || item.path === p.path,
-  );
+  const trail = [
+    pages[0],
+    ...pages.filter((item) => item.path === p.parent),
+    ...(p.path ? [p] : []),
+  ];
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -304,7 +318,7 @@ function Meta({ page: p }: { page: Page }) {
           />
         </>
       )}
-      <script defer src={href("assets/site.js")} />
+      <script type="module" src={href("assets/site.js")} />
     </head>
   );
 }

@@ -204,6 +204,7 @@ export function metrics({ history, questions, notes }: State) {
   const reviews = questions.reduce((sum, q) => sum + q.reviews, 0);
   return {
     attempted,
+    latest,
     errors,
     covered,
     reviews,
