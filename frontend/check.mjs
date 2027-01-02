@@ -164,6 +164,13 @@ try {
       "Hybrid Search",
     );
     await page.locator('a[href="#today"]').first().click();
+    // The reference reader just used one five-minute block. Verify the adjusted
+    // plan before starting a fresh budget for the same checks as a clean profile.
+    await text("Done today · 1 reading").waitFor();
+    await page.getByLabel("Study time today").selectOption("10");
+    await text("2 questions · 4 min").waitFor();
+    await text("1 card · 1 min").waitFor();
+    await button("Recalculate plan").click();
   }
   await page.getByLabel("Study time today").selectOption("10");
   assert.equal(await page.locator(".plan .activity").count(), 1);
