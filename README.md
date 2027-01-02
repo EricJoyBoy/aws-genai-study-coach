@@ -1,4 +1,8 @@
-# AWS GenAI Study Coach
+# AWS AIP-C01 Study Guide & Practice Questions — Study Coach
+
+Study Coach is a free, open-source study guide for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam. Practice all **98 exam skills** across five domains with **197 scenario-based questions** and **197 flashcards**. Each answer choice comes with an explanation.
+
+[**Start studying for free**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Comparison Hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
 
 [![CI](https://github.com/EricJoyBoy/aws-genai-study-coach/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/EricJoyBoy/aws-genai-study-coach/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/EricJoyBoy/aws-genai-study-coach)](https://github.com/EricJoyBoy/aws-genai-study-coach/releases/latest)
@@ -9,15 +13,11 @@
 [![Skills with practice](https://img.shields.io/badge/skills-98%2F98-6746c3)](MATRICE-AIP-C01.md)
 [![Questions and cards](https://img.shields.io/badge/questions%20%2F%20cards-197%20%2F%20197-6746c3)](content/questions.json)
 
-[**Study online**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Comparison Hub](https://ericjoyboy.github.io/aws-genai-study-coach/comparisons/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
+**Study online** without installing anything or signing in to AWS. Explore eight lessons, eight interactive comparisons, 20 practice sets and short guides to [Amazon Bedrock](https://ericjoyboy.github.io/aws-genai-study-coach/bedrock/) and [RAG](https://ericjoyboy.github.io/aws-genai-study-coach/rag/). The site tracks completed activities in your browser.
 
-Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **197 scenario questions and 197 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
+**[Install the app](#quick-start)** for offline study, quiz history and spaced repetition. Try a guided RAG case, then test the same skill in a new scenario seven days later.
 
-The English website includes eight lessons, eight interactive comparisons, 20 practice sets and two short guides on [Amazon Bedrock](https://ericjoyboy.github.io/aws-genai-study-coach/bedrock/) and [RAG](https://ericjoyboy.github.io/aws-genai-study-coach/rag/). It keeps completion counts in your browser. The local app has its own study history, spaced repetition and optional integrations.
-
-Make an architecture decision, compare the alternatives and open the passage that explains the trade-off. Review with spaced repetition or try a guided RAG case and come back seven days later for a new scenario.
-
-The English study library includes **8 lessons and 58 guides**. You can search the bundled material without an AWS account, connect your own Obsidian vault or opt in to Amazon Bedrock for answers with citations.
+**Check the sources** in the local library of 8 lessons and 58 guides. Search the bundled material without an AWS account, connect your own Obsidian vault or opt in to Amazon Bedrock for answers with citations.
 
 [Quick start](#quick-start) · [First session](#your-first-20-minutes) · [Library](#library) · [Guided practice](#guided-practice-and-independent-checks) · [Source tutor](#source-tutor) · [Backups](#data-and-backups) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
 
