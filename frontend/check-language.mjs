@@ -25,8 +25,8 @@ export async function checkLanguage({ page, url, snap, hasVault, questions }) {
   );
   assert.equal(await button("Italiano").count(), 0);
   assert.equal(await button("English").count(), 0);
-  await text("RAG and hybrid search").waitFor();
-  await text("Review mistakes").waitFor();
+  await text("Quick check").waitFor();
+  await text("Review 1 mistake").waitFor();
   await text("4 / 5").click();
   await text("4 / 5 correct").waitFor();
   await text(questions[0].question).click();

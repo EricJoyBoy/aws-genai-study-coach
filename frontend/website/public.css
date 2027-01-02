@@ -46,11 +46,8 @@ body {
 .hero .start {
   width: fit-content;
 }
-.minutes {
-  gap: 6px;
-  padding: 8px 11px;
-  font-size: 12px;
-  font-weight: 600;
+.minutes select {
+  cursor: pointer;
 }
 .progress-ring {
   background: #eef0f7;

@@ -7,12 +7,9 @@ import {
   Check,
   ChevronRight,
   CircleHelp,
-  Clock3,
   Download,
   ExternalLink,
   Layers,
-  ListChecks,
-  Sparkles,
 } from "lucide-react";
 import {
   domains,
@@ -27,145 +24,115 @@ import {
   type StudyLesson,
 } from "./content.js";
 
-const plan = [
-  {
-    title: "Read about hybrid search",
-    detail: "RAG study guide · 5 min",
-    path: "rag/",
-    icon: BookOpen,
-    color: "read",
-  },
-  {
-    title: "RAG and hybrid search",
-    detail: "5 questions · 10 min",
-    path: "practice-questions/",
-    icon: ListChecks,
-    color: "quiz",
-  },
-  {
-    title: "Review flashcards",
-    detail: "5 cards · 5 min",
-    path: "flashcards/",
-    icon: Layers,
-    color: "cards",
-  },
-];
-function DomainTiles() {
+import { activities, recommend, type Activity } from "../app/studyPlan.js";
+import { Hero, Domains, Summary, PlanLink, DailyStatus, TimePicker } from "../app/Dashboard.js";
+
+const catalog = questions.map(({ id, task, skill }) => ({ id, task, skill }));
+const reviewLinks = comparisons.map((item) => ({
+  ids: item.practice.map(([id]) => id),
+  path: href("comparisons/" + item.slug + "/"),
+  title: comparisonTitle(item),
+}));
+const rec = recommend({ items: catalog, grades: new Map(), due: [], rated: new Set() });
+const initial = activities(rec, 20, [], { questions: 0, cards: 0, readings: 0 });
+const links = {
+  quiz: href("quick-check/"),
+  cards: href("flashcards/"),
+};
+function Counts() {
+  const rows = [
+    ["lesson", "lessons read", lessons.map((l) => l.path)],
+    ["quiz", "questions tried", []],
+    ["card", "cards rated", []],
+  ] as const;
   return (
-    <section className="domain-block">
+    <>
+      {rows.map(([key, label, ids]) => (
+        <span key={key}>
+          <b data-progress={key} data-items={ids.join(" ")}>
+            0
+          </b>{" "}
+          {label}
+        </span>
+      ))}
+    </>
+  );
+}
+function Plan({ rows }: { rows: Activity[] }) {
+  return (
+    <section className="panel plan">
       <div className="section-title">
-        <h2>Exam domains</h2>
-        <a className="link" href={href("aip-c01/")}>
-          View study path <ArrowRight size={16} />
-        </a>
+        <h2>Today’s plan</h2>
+        <TimePicker minutes={20} />
       </div>
-      <div className="domain-grid">
-        {domains.map(({ title, icon: Icon, weight }, i) => (
-          <a className="panel domain" href={href("aip-c01/#domain-" + (i + 1))} key={title}>
-            <div className="section-title">
-              <span className={"tile d" + i}>
-                <Icon />
-              </span>
-              <small>{weight}%</small>
-            </div>
-            <strong>{title}</strong>
-            <small>Domain {i + 1}</small>
-          </a>
+      <DailyStatus label="" />
+      <div data-activities="">
+        {rows.map((row, i) => (
+          <PlanLink
+            key={i}
+            row={row}
+            href={
+              row.kind === "cards"
+                ? links.cards
+                : row.kind === "related"
+                  ? href(
+                      taskPath(questions.find((q) => q.id === row.ids[0])!.task) + "#" + row.ids[0],
+                    )
+                  : links.quiz
+            }
+          />
         ))}
       </div>
+      <p className="goal-note quiet" hidden>
+        You’ve met today’s goal. Increase your time or use the banner to keep studying.
+      </p>
+      <p data-storage-warning="" hidden>
+        Browser storage is unavailable. Progress may be lost when you leave this page.
+      </p>
     </section>
   );
 }
 
-function Progress() {
-  const rows = [
-    { key: "lesson", label: "Lessons read", items: lessons.map((l) => l.path) },
-    {
-      key: "quiz",
-      label: "Questions tried",
-      items: questions.map((q) => q.id),
-    },
-    { key: "card", label: "Cards reviewed", items: questions.map((q) => q.id) },
-  ];
-  return (
-    <section className="panel summary">
-      <div className="section-title">
-        <h2>Your progress</h2>
-        <a className="icon" aria-label="How progress works" href="#progress-info">
-          <CircleHelp size={18} />
-        </a>
-      </div>
-      <div className="summary-body">
-        <div className="progress-ring" aria-hidden="true">
-          <div>
-            <b>0%</b>
-            <small>Completed</small>
-          </div>
-        </div>
-        <div className="legend">
-          {rows.map((row) => (
-            <p key={row.key}>
-              <span />
-              {row.label}
-              <strong>
-                <b data-progress={row.key} data-items={row.items.join(" ")}>
-                  0
-                </b>
-                <em> / {row.items.length}</em>
-              </strong>
-            </p>
-          ))}
-        </div>
-      </div>
-      <a className="foot-link" href={href("flashcards/")}>
-        <Layers size={17} /> Review flashcards <ArrowRight size={16} />
-      </a>
-    </section>
-  );
-}
 export function Home() {
   return (
     <>
-      <section className="hero">
-        <span className="eyebrow">
-          <Sparkles size={16} /> Recommended quiz
-        </span>
-        <h2>RAG and hybrid search</h2>
-        <p>
-          <ListChecks size={17} /> 5 questions <span />
-          <Clock3 size={16} /> 10 min
-        </p>
-        <a className="start" href={href("practice-questions/")}>
-          Start quiz <ArrowRight size={18} />
-        </a>
-      </section>
-      <div className="dashboard">
-        <section className="panel plan">
-          <div className="section-title">
-            <h2>Today’s plan</h2>
-            <span className="minutes">
-              <Clock3 size={14} />
-              20 min
-            </span>
-          </div>
-          {plan.map(({ title, detail, path, icon: Icon, color }) => (
-            <a href={href(path)} key={title} className="activity">
-              <div className="row-action">
-                <span className={"tile " + color}>
-                  <Icon />
-                </span>
-                <div>
-                  <strong>{title}</strong>
-                  <small>{detail}</small>
-                </div>
-              </div>
-              <ChevronRight className="quiet" size={17} />
+      <Hero rec={rec} href={links.quiz} />
+      <div
+        className="dashboard"
+        data-catalog={JSON.stringify(catalog)}
+        data-goals={tasks.length}
+        data-quiz={links.quiz}
+        data-cards={links.cards}
+      >
+        <Plan rows={initial} />
+        <Summary
+          rec={rec}
+          total={tasks.length}
+          more={
+            <a className="icon" aria-label="How progress works" href="#progress-info">
+              <CircleHelp size={18} />
             </a>
-          ))}
-        </section>
-        <Progress />
+          }
+          counts={<Counts />}
+          footer={
+            <a
+              className="foot-link"
+              data-review-links={JSON.stringify(reviewLinks)}
+              href={href("flashcards/")}
+            >
+              <Layers size={17} />
+              <span>Review flashcards</span>
+              <ArrowRight size={16} />
+            </a>
+          }
+        />
       </div>
-      <DomainTiles />
+      <Domains
+        rec={rec}
+        weights={domains.map((d) => d.weight)}
+        path={href("aip-c01/")}
+        domainPath={href("aip-c01/#domain-")}
+      />
       <a className="panel pad section-title" href={href("comparisons/")}>
         <h2>Comparison Hub</h2>
         <span className="link">
@@ -175,10 +142,10 @@ export function Home() {
       <section className="panel pad stack compact prose">
         <h2>Preparing for the AIP-C01 exam</h2>
         <p>
-          Start with a retrieval problem. A parts assistant can describe a product but keeps missing
-          its manual when a customer gives the exact product code. Read the{" "}
-          <a href={href("rag/")}>RAG guide</a>, try the five scenarios above, then explain your
-          choices from memory.
+          Take the <a href={links.quiz}>five-question quick check</a> to sample every exam domain.
+          Read Exam Reasoning after each answer and try a related scenario with a different
+          requirement. For retrieval practice, explore the <a href={href("rag/")}>RAG guide</a> and
+          the <a href={href("practice-questions/")}>RAG and hybrid search quiz</a>.
         </p>
         <p>
           For a broader review, use the <a href={href("aip-c01/")}>AIP-C01 study path</a> to explore{" "}
@@ -188,10 +155,15 @@ export function Home() {
         </p>
         <h3 id="progress-info">How progress works</h3>
         <p>
-          Each lesson you mark as read, question you check and card you rate counts once. Your
-          percentage tracks coverage. To check accuracy, use the score at the end of each quiz. This
-          site stores progress in this browser when local storage is available. Clearing site data
-          resets it.
+          Course coverage counts objectives with at least one checked answer. Quiz accuracy uses the
+          first recorded grade for each question. Earlier attempts without a grade count toward
+          coverage only. A successful retry clears the mistake while preserving your first score.
+          Domain mastery measures your first attempts in practice. Your exam result can differ.
+        </p>
+        <p>
+          Your plan uses estimated study times and resets each day. This site stores progress and
+          your current quiz in this browser when local storage is available. Clearing site data
+          resets them.
         </p>
         <p>
           For offline study, spaced repetition and session history,{" "}
@@ -357,7 +329,7 @@ export function Install() {
         loading="lazy"
         width="2880"
         height="2000"
-        alt="The local Study Coach dashboard showing a 20-minute plan, the RAG quiz and the five exam domains."
+        alt="The Study Coach dashboard showing a 20-minute plan, the quick check and the five exam domains."
       />
       <h2>Keep your study records local</h2>
       <p>

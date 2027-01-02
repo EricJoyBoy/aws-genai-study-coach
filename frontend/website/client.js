@@ -1,4 +1,5 @@
 // Progressive enhancement. All study material is present in the static HTML.
+import { activities, dayKey, dayStatus, quickCheck, recommend, spent } from "./studyPlan.js";
 const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -58,26 +59,164 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// One flag per item keeps concurrent tabs independent. Storage may be disabled.
+// Keep v1 completion flags. A checked question on an older page has no known score.
 const prefix = "aws-genai-study-coach:v1:";
 const temporary = new Map();
-function done(key) {
+let available = true;
+function load(key) {
+  if (temporary.has(key)) return temporary.get(key);
   try {
-    return localStorage.getItem(prefix + key) === "1";
+    return JSON.parse(localStorage.getItem(prefix + key) || "null");
   } catch {
-    return temporary.get(key) === true;
+    available = false;
+    return null;
   }
 }
-function record(key, value = true) {
-  temporary.set(key, value);
+function save(key, value) {
   try {
-    if (value) localStorage.setItem(prefix + key, "1");
-    else localStorage.removeItem(prefix + key);
+    if (value === null) localStorage.removeItem(prefix + key);
+    else localStorage.setItem(prefix + key, JSON.stringify(value));
   } catch {
-    /* Keep the current session usable without persistence. */
+    temporary.set(key, value);
+    available = false;
   }
 }
+const done = (key) => load(key) === 1;
+const record = (key, value = true) => save(key, value ? 1 : null);
+function today() {
+  const day = load("day");
+  return day?.date === dayKey() &&
+    ["questions", "cards", "readings", "comparisons"].every(
+      (k) => Number.isSafeInteger(day[k]) && day[k] >= 0,
+    )
+    ? day
+    : { date: dayKey(), questions: 0, cards: 0, readings: 0, comparisons: 0 };
+}
+function logActivity(kind, amount = 1) {
+  const day = today();
+  day[kind] = Math.max(0, (day[kind] ?? 0) + amount);
+  save("day", day);
+}
+function getRound(key, allowed) {
+  const round = load(key);
+  if (
+    !Array.isArray(round?.ids) ||
+    !round.ids.length ||
+    new Set(round.ids).size !== round.ids.length ||
+    !round.ids.every((id) => allowed.has(id)) ||
+    !Array.isArray(round.results) ||
+    !round.results.every((hit) => typeof hit === "boolean") ||
+    (key === "active"
+      ? round.results.length >= round.ids.length
+      : round.results.length !== round.ids.length)
+  )
+    return;
+  return {
+    ids: round.ids,
+    results: round.results,
+    answered: round.results.length,
+    correct: round.results.filter(Boolean).length,
+  };
+}
+
 const read = find("[data-read]");
+const dashboard = find("[data-catalog]");
+const items = dashboard ? JSON.parse(dashboard.dataset.catalog) : [];
+const allowed = new Set(items.map((item) => item.id));
+const templates = new Map(all(".plan [data-kind]").map((a) => [a.dataset.kind, a.cloneNode(true)]));
+function practiceLink(kind, ids) {
+  const path = kind === "cards" ? dashboard.dataset.cards : dashboard.dataset.quiz;
+  if (kind === "quiz" && ids.join() === quickCheck.join()) return path;
+  return (
+    path + "#" + (kind === "resume" || kind === "related" ? kind : "set") + "=" + ids.join(",")
+  );
+}
+function refreshDashboard() {
+  const grades = new Map();
+  const rated = new Set();
+  for (const { id } of items) {
+    const first = load("first:" + id),
+      latest = load("latest:" + id);
+    if (typeof first === "boolean" || done("quiz:" + id)) {
+      grades.set(id, {
+        first: typeof first === "boolean" ? first : undefined,
+        latest: typeof latest === "boolean" ? latest : undefined,
+      });
+    }
+    if (done("card:" + id)) rated.add(id);
+  }
+  const rec = recommend({
+    items,
+    grades,
+    current: getRound("active", allowed),
+    last: getRound("last", allowed),
+    due: [],
+    rated,
+  });
+  const { stats, hero } = rec;
+  const set = (selector, text) => {
+    find(selector).textContent = text;
+  };
+  set(".hero h2", hero.title);
+  set("[data-action]", hero.button);
+  set("[data-kicker]", hero.kicker);
+  set("[data-count]", rec.count);
+  set("[data-duration]", rec.remaining * 2 + " min");
+  find(".hero .start").href = practiceLink(hero.kind === "resume" ? "resume" : "quiz", hero.ids);
+  for (const label of all("[data-progress]")) {
+    label.textContent =
+      label.dataset.progress === "quiz"
+        ? stats.tried
+        : label.dataset.progress === "card"
+          ? rated.size
+          : label.dataset.items.split(" ").filter((id) => done("lesson:" + id)).length;
+  }
+  const pct = Math.round((stats.objectives.size * 100) / Number(dashboard.dataset.goals));
+  find(".progress-ring").style.background = "conic-gradient(var(--brand) " + pct + "%,#edeafb 0)";
+  set(".progress-ring b", pct + "%");
+  set("[data-objectives]", stats.objectives.size);
+  set("[data-accuracy]", stats.accuracy === null ? "—" : stats.accuracy + "%");
+  set("[data-session-label]", rec.sessionLabel);
+  set("[data-session-score]", rec.sessionValue);
+  for (const el of all("[data-mastery]")) el.textContent = stats.domains[el.dataset.mastery].label;
+  const value = load("minutes");
+  const minutes = [10, 15, 20].includes(value) ? value : 20;
+  find(".minutes select").value = String(minutes);
+  find(".minutes").hidden = false;
+  const day = today(),
+    label = dayStatus(day, minutes);
+  find(".day-status").hidden = !label;
+  set(".day-status span", label);
+  const rows = activities(rec, minutes, [], day);
+  find("[data-activities]").replaceChildren(
+    ...rows.map((row) => {
+      const a = templates.get(row.kind === "resume" ? "quiz" : row.kind).cloneNode(true);
+      a.href = practiceLink(row.kind, row.ids);
+      find("strong", a).textContent = row.title;
+      find("small", a).textContent = row.detail + " · " + row.minutes + " min";
+      return a;
+    }),
+  );
+  find(".goal-note").hidden = rows.length > 0;
+  if (!rows.length)
+    set(
+      ".goal-note",
+      spent(day) >= minutes
+        ? "You’ve met today’s goal. Increase your time or use the banner to keep studying."
+        : "Increase your study time to fit another activity.",
+    );
+  find("[data-storage-warning]").hidden = available;
+  const link = find(".summary .foot-link");
+  const match = JSON.parse(link.dataset.reviewLinks).find((c) =>
+    c.ids.some((id) => rec.misses.includes(id)),
+  );
+  link.href = match
+    ? match.path
+    : rec.cards.length
+      ? practiceLink("cards", rec.cards.slice(0, 5))
+      : dashboard.dataset.cards;
+  find("span", link).textContent = match ? match.title : "Review flashcards";
+}
 function refresh() {
   if (read) {
     const value = done("lesson:" + read.dataset.read);
@@ -89,44 +228,26 @@ function refresh() {
       ? "Read again "
       : "Read lesson ";
   }
-  const ring = find(".progress-ring");
-  if (!ring) return;
-  let completed = 0,
-    total = 0;
-  const counts = all("[data-progress]").map((label) => {
-    const ids = label.dataset.items.split(" ");
-    const count = ids.filter((id) => done(label.dataset.progress + ":" + id)).length;
-    label.textContent = count;
-    total += ids.length;
-    completed += count;
-    return count;
-  });
-  const a = (counts[0] / total) * 100,
-    b = a + (counts[1] / total) * 100,
-    c = (completed / total) * 100;
-  ring.style.background =
-    "conic-gradient(#7353ef 0 " +
-    a +
-    "%, #498eef " +
-    a +
-    "% " +
-    b +
-    "%, #ff994e " +
-    b +
-    "% " +
-    c +
-    "%, #eef0f7 " +
-    c +
-    "% 100%)";
-  find("b", ring).textContent = (completed && c < 1 ? "<1" : Math.floor(c)) + "%";
+  if (dashboard) refreshDashboard();
 }
 if (read) {
   read.hidden = false;
   read.onclick = () => {
     const key = "lesson:" + read.dataset.read;
-    record(key, !done(key));
+    const value = !done(key);
+    record(key, value);
+    logActivity("readings", value ? 1 : -1);
     refresh();
   };
+}
+if (dashboard) {
+  find(".minutes select").onchange = (e) => {
+    save("minutes", Number(e.target.value));
+    refreshDashboard();
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshDashboard();
+  });
 }
 refresh();
 addEventListener("pageshow", refresh);
@@ -136,19 +257,80 @@ function focusOn(element) {
   element.focus({ preventScroll: true });
   element.scrollIntoView({ block: "start" });
 }
-function setupSession(section) {
+// A custom set can span several objectives. Only load the static pages named
+// in this directory, never a URL supplied in the fragment or browser storage.
+async function loadSet(section, ids) {
+  const directory = new Map();
+  for (const a of all("#objectives [data-ids]")) {
+    for (const id of a.dataset.ids.split(" ")) directory.set(id, a.pathname);
+  }
+  if (ids.length > 30 || new Set(ids).size !== ids.length || !ids.every((id) => directory.has(id)))
+    throw new Error("Unknown set");
+  const bank = new Map();
+  function collect(root) {
+    for (const item of all("#" + section.id + " [data-item]", root)) {
+      bank.set(item.dataset.item, item);
+    }
+  }
+  collect(document);
+  const paths = new Set(ids.filter((id) => !bank.has(id)).map((id) => directory.get(id)));
+  await Promise.all(
+    [...paths].map(async (path) => {
+      const response = await fetch(path, { mode: "same-origin", redirect: "error" });
+      if (!response.ok) throw new Error("Objective unavailable");
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      collect(doc);
+    }),
+  );
+  if (ids.some((id) => !bank.has(id))) throw new Error("Incomplete set");
+  const result = find("[data-results]", section);
+  section.replaceChildren(...ids.map((id) => bank.get(id)), result);
+}
+async function setupSession(section) {
   const cards = section.dataset.session === "flashcards";
+  const name = find("[data-session-name]");
+  const requested = name && location.hash.match(/^#(resume|set|related)=([a-z0-9,-]+)$/);
+  let related = false;
+  if (requested) {
+    section.hidden = true;
+    name.textContent = "Loading practice…";
+    try {
+      const ids = requested[2].split(",");
+      await loadSet(section, ids);
+      related = requested[1] === "related" && ids.length === 1;
+      name.textContent = cards
+        ? "Your review deck"
+        : related
+          ? "Compare the requirements"
+          : "Your practice set";
+    } catch {
+      name.textContent = "This set is unavailable. Showing the introductory set instead.";
+    }
+    section.hidden = false;
+  }
   const items = all("[data-item]", section);
   const result = find("[data-results]", section);
   const repeat = find("[data-repeat]", result);
   let queue = items,
     index = 0,
     score = 0,
-    missed = [];
-  function start(nextQueue) {
+    missed = [],
+    results = [];
+  function start(nextQueue, restore = false) {
     queue = nextQueue;
     index = score = 0;
     missed = [];
+    results = [];
+    if (restore && !cards) {
+      const ids = queue.map((q) => q.dataset.item);
+      const active = getRound("active", new Set(ids));
+      if (active && active.ids.join() === ids.join()) {
+        index = active.answered;
+        score = active.correct;
+        results = active.results.slice();
+        missed = queue.filter((_, i) => results[i] === false);
+      }
+    }
     for (const item of items) {
       item.hidden = true;
       const details = find("details", item);
@@ -187,7 +369,7 @@ function setupSession(section) {
       }
     }
     result.hidden = true;
-    queue[0].hidden = false;
+    queue[index].hidden = false;
   }
   function advance() {
     queue[index].hidden = true;
@@ -221,7 +403,7 @@ function setupSession(section) {
   }
   const restart = find("[data-restart]", result);
   restart.onclick = () => {
-    if (!cards && queue.length === 1) {
+    if (!cards && queue.length === 1 && !requested && items.length > 1) {
       location.hash = "quiz";
       return;
     }
@@ -243,6 +425,7 @@ function setupSession(section) {
         if (known) score++;
         else missed.push(item);
         record("card:" + id);
+        logActivity("cards");
         advance();
       }
       find("[data-got]", item).onclick = () => rate(true);
@@ -270,7 +453,19 @@ function setupSession(section) {
         if (input.checked !== right) correct = false;
       }
       if (correct) score++;
+      else missed.push(item);
       record("quiz:" + id);
+      if (typeof load("first:" + id) !== "boolean") save("first:" + id, correct);
+      save("latest:" + id, correct);
+      logActivity("questions");
+      if (related) logActivity("comparisons");
+      results.push(correct);
+      const ids = queue.map((q) => q.dataset.item);
+      if (results.length === ids.length) {
+        save("last", { ids, results });
+        // A related single case opened in another tab must not discard the original quiz.
+        if (load("active")?.ids?.join?.() === ids.join()) save("active", null);
+      } else save("active", { ids, results });
       find("[data-controls]", item).hidden = true;
       const feedback = find("[data-graded]", item),
         message = find("strong", feedback);
@@ -294,7 +489,7 @@ function setupSession(section) {
     if (current === target) return;
     current = target;
     find("span", restart).textContent = target ? "Start full quiz" : "Retry quiz";
-    start(target ? [target] : items);
+    start(target ? [target] : items, true);
   }
   selectCase();
   addEventListener("hashchange", selectCase);

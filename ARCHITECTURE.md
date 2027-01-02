@@ -58,3 +58,4 @@ The [static website](frontend/website/build.tsx) renders a separate collection o
 | [003](docs/architecture/decisions/003-review.md) | Separate spaced review and transfer checks |
 | [004](docs/architecture/decisions/004-bedrock.md) | Enable inference only after confirmation |
 | [005](docs/architecture/decisions/005-citations.md) | Bind citations to the selected revision |
+| [006](docs/architecture/decisions/006-study-home.md) | Share study recommendations across two separate progress stores |

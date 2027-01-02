@@ -5,7 +5,7 @@
   "scripts": {
     "build": "next build --webpack",
     "build:pages": "tsc -p website/tsconfig.json && node website/.build/website/build.js && node --check website/client.js && python3 website/check.py",
-    "test:pages": "node website/browser.mjs",
+    "test:pages": "node --test website/plan.test.mjs && node website/browser.mjs",
     "typecheck": "tsc --noEmit",
     "test:browser": "node check.mjs"
   },

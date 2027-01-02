@@ -361,6 +361,35 @@ kbd {
   font-weight: 480;
   font-size: 14px;
 }
+.hero p b {
+  font-weight: inherit;
+}
+.plan .section-title {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plan .day-status {
+  color: #157552;
+  font-size: 12px;
+  font-weight: 580;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0;
+}
+.day-status[hidden] {
+  display: none;
+}
+.plan .goal-note,
+.plan [data-storage-warning] {
+  font-size: 13px;
+  padding: 5px 0 15px;
+}
+.mastery-help {
+  color: #606b83;
+  font-size: 12px;
+  margin-top: 12px;
+}
 .hero p span {
   border-radius: 50%;
   height: 4px;
@@ -506,6 +535,35 @@ a.activity:hover strong,
   display: flex;
   flex-direction: column;
   align-self: stretch;
+}
+.study-counts {
+  display: flex;
+  gap: 5px 14px;
+  font-size: 12px;
+  flex-wrap: wrap;
+  color: #566077;
+  padding-bottom: 14px;
+}
+.study-counts b,
+.legend b {
+  font-weight: inherit;
+}
+.dashboard .plan {
+  align-self: stretch;
+}
+.domain .section-title {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.summary .legend p {
+  white-space: normal;
+}
+.summary .legend strong {
+  white-space: nowrap;
+}
+.summary .legend p span {
+  flex-shrink: 0;
 }
 .summary .icon {
   background: #f6f7fc;
@@ -1023,8 +1081,9 @@ dialog::backdrop,
         90deg,
         #5832cc 0%,
         #5935cfec 25%,
-        #603bd8aa 46%,
-        #6743dd00 70%
+        #5936ceeb 48%,
+        #5935cf99 64%,
+        #6743dd00 78%
       ),
       url(/summit.svg);
     background-position:
@@ -1048,6 +1107,8 @@ dialog::backdrop,
   }
   .hero p {
     font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
   }
   .hero .eyebrow {
     font-size: 10px;

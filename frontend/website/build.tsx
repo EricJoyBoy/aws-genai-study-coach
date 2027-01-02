@@ -12,6 +12,7 @@ const files: Record<string, string> = {
   "summit.svg": "public/summit.svg",
   "dashboard.png": "../docs/dashboard.png",
   "site.js": "website/client.js",
+  "studyPlan.js": "website/.build/app/studyPlan.js",
   "lucide-license.txt": "node_modules/lucide-react/LICENSE",
   "tailwind-license.txt": "node_modules/tailwindcss/LICENSE",
 };

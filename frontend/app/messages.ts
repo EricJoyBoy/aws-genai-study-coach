@@ -1,10 +1,4 @@
-const domains = [
-  "Models and data",
-  "Implementation",
-  "Security and governance",
-  "Optimization",
-  "Testing and troubleshooting",
-];
+import { domainNames as domains } from "./studyPlan";
 // Only recognize labels stored by previous releases. Keep note names intact.
 const sessionTitles = new Map<string, string>([
   ["Carte in scadenza", "Cards due for review"],

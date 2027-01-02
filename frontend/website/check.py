@@ -62,7 +62,7 @@ documents = {root + p.relative_to(out).as_posix().removesuffix("index.html"): Do
              for p in out.rglob("index.html")}
 assert root in documents and sorted(urls) == sorted(documents)
 assets = {"assets/" + name for name in (
-    "icon.svg", "summit.svg", "dashboard.png", "site.js", "site.css", "inter.woff2",
+    "icon.svg", "summit.svg", "dashboard.png", "site.js", "studyPlan.js", "site.css", "inter.woff2",
     "manrope.woff2", "lucide-license.txt", "tailwind-license.txt", "inter-license.txt",
     "manrope-license.txt",
 )}

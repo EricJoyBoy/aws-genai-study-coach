@@ -43,9 +43,23 @@ try {
   await go("");
   await page.evaluate(() => document.fonts.ready);
   await capture("desktop");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await capture("first-mobile");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const time = page.getByLabel("Study time today");
+  for (const [minutes, rows] of [
+    ["10", 1],
+    ["15", 2],
+    ["20", 3],
+  ]) {
+    await time.selectOption(minutes);
+    assert.equal(await page.locator(".plan .activity").count(), rows);
+  }
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "—");
   await click(".hero .start");
   let session = page.locator("#quiz");
   async function answer() {
+    await session.locator("[data-controls]:visible").waitFor();
     const question = session.locator("[data-item]:visible");
     assert.ok(await question.locator(".exam-reasoning").isHidden());
     const check = question.locator("[data-check]");
@@ -65,7 +79,20 @@ try {
     assert.ok(await question.locator(".feedback p").first().isVisible());
     await question.locator("[data-next]").click();
   }
-  for (let i = 0; i < 5; i++) await answer();
+  for (let i = 0; i < 5; i++) {
+    if (i === 2) {
+      await go("");
+      assert.equal(await page.locator(".hero h2").innerText(), "Question 3 of 5");
+      await capture("resume");
+      await click(".hero .start");
+    }
+    await session.locator("[data-controls]:visible").waitFor();
+    assert.match(
+      await session.locator("[data-item]:visible .tag").innerText(),
+      new RegExp("Skill " + (i + 1) + "[.]"),
+    );
+    await answer();
+  }
   assert.match(await session.locator("[data-results] p").innerText(), /5 of 5/);
   await click("#quiz [data-restart]");
   await click('#quiz [data-item]:visible input[data-answer="no"] >> nth=0');
@@ -79,7 +106,7 @@ try {
   assert.ok(multi > 0);
   const length = await session.locator("[data-item]").count();
   for (let i = 0; i < length; i++) await answer();
-  await click("#quiz [data-results] a");
+  await click('#quiz [data-results] a[href="#flashcards"]');
   await page.locator("#flashcards:visible").waitFor();
   async function rate(again) {
     await click(".flash:visible summary");
@@ -98,6 +125,7 @@ try {
     String(length + 5),
     String(length),
   ]);
+  assert.match(await page.locator("[data-mastery]").nth(2).innerText(), /Mastery 100%/);
   await click('nav a[href$="/comparisons/"]');
   assert.equal(await page.locator(".compare-card").count(), 8);
   await capture("hub");
@@ -123,6 +151,80 @@ try {
   await click(".hamburger");
   await click('nav a[href$="/rag/"]');
   await page.waitForURL(root + "rag/");
+  // Test a fresh learner, including two mistakes and a visit between grading and Next.
+  await page.evaluate(() => localStorage.clear());
+  await go("");
+  await time.selectOption("15");
+  await page.reload();
+  assert.equal(await time.inputValue(), "15");
+  await time.selectOption("20");
+  await click(".hero .start");
+  for (let n = 0; n < 2; n++) {
+    await click('#quiz [data-item]:visible input[data-answer="no"] >> nth=0');
+    await click("#quiz [data-item]:visible [data-check]");
+    if (!n) await click("#quiz [data-item]:visible [data-next]");
+  }
+  await go("");
+  assert.equal(await page.locator(".hero h2").innerText(), "Question 3 of 5");
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "0%");
+  await click(".hero .start");
+  for (let i = 0; i < 3; i++) await answer();
+  assert.match(await session.locator("[data-results] p").innerText(), /3 of 5/);
+  await go("");
+  assert.equal(await page.locator(".hero .start").innerText(), "Review 2 mistakes");
+  assert.equal(await page.locator(".progress-ring b").innerText(), "25%");
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "60%");
+  assert.match(
+    await page.locator(".summary .foot-link").getAttribute("href"),
+    /semantic-vs-hybrid-search/,
+  );
+  await capture("review");
+  await click(".hero .start");
+  await answer();
+  await page.reload();
+  await answer();
+  assert.match(await session.locator("[data-results] p").innerText(), /2 of 2/);
+  await go("");
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "60%");
+  assert.equal(await page.locator("[data-session-score]").innerText(), "2 / 2");
+  assert.equal(await page.locator(".hero .start").innerText(), "Start quiz");
+  // Related practice and cards can span objectives, without exposing extra answers.
+  await click(".hero .start");
+  await session.locator("[data-controls]:visible").waitFor();
+  assert.equal(await session.locator("[data-item]").count(), 5);
+  assert.equal(await session.locator("[data-item]:visible").getAttribute("data-item"), "rag-02");
+  await go("");
+  await click(".summary .foot-link");
+  await page.getByRole("heading", { name: "Your review deck" }).waitFor();
+  assert.equal(await page.locator(".flash:visible").count(), 1);
+  assert.equal(await page.locator(".flash").count(), 5);
+  await rate(false);
+  // Old completion flags provide coverage only. A damaged session must not block study.
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem("aws-genai-study-coach:v1:quiz:rag-01", "1");
+    localStorage.setItem("aws-genai-study-coach:v1:active", '{"ids":["missing"],"results":[]}');
+  });
+  await go("");
+  assert.equal(await page.locator(".progress-ring b").innerText(), "5%");
+  assert.equal(await page.locator("[data-accuracy]").innerText(), "—");
+  assert.equal(await page.locator('[data-progress="quiz"]').innerText(), "1");
+  const blocked = await tab();
+  await blocked.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new Error("disabled");
+      },
+    }),
+  );
+  await blocked.goto(root);
+  assert.ok(await blocked.locator("[data-storage-warning]").isVisible());
+  await blocked.locator(".hero .start").click();
+  await blocked.locator("#quiz [data-controls]:visible").waitFor();
+  await blocked.locator('#quiz [data-item]:visible input[data-answer="yes"]').check();
+  await blocked.locator("#quiz [data-item]:visible [data-check]").click();
+  assert.equal(await blocked.locator("[role=status]:visible").innerText(), "Correct");
+  await blocked.close();
   for (const url of paths) {
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
