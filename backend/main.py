@@ -54,7 +54,7 @@ def read_content(content):
     return tasks, questions, excluded
 
 
-def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow):
+def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow, demo=False):
     load_dotenv(ROOT / ".env")
     data = Path(data_dir or os.environ.get("DATA_DIR", ROOT / "data")).expanduser()
     source = Path(vault_path or os.environ.get("VAULT_PATH") or DEFAULT_VAULT).expanduser()
@@ -167,7 +167,7 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
                 refs = sources.visible(app.state.refs.get(note["id"], []), suspended)
                 note["sources"] = sorted({r["status"] for r in refs})
             return {**info, **app.state.index.report, **guide_payload(bank), "error": app.state.error,
-                    "coach": coaching.summary(db, app.state.coaching, bank, clock()),
+                    "demo": demo, "coach": coaching.summary(db, app.state.coaching, bank, clock()),
                     "catalogSize": len(app.state.bank),
                     "catalogSkills": sorted({q.skill for q in app.state.bank.values()}),
                     "suspended": {**app.state.excluded, **suspended},
@@ -266,7 +266,7 @@ def create_app(*, data_dir=None, vault_path=None, content_dir=None, clock=utcnow
         return {"ok": True}
 
     coaching.mount(app, database, path, lock, clock)
-    tutor.mount(app, database, path, lock)
+    tutor.mount(app, database, path, lock, demo=demo)
     static = ROOT / "frontend/out"
     if static.is_dir():
         app.mount("/", StaticFiles(directory=static, html=True))

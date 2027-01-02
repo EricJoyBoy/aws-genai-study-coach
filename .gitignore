@@ -26,6 +26,9 @@ __pycache__/
 node_modules/
 .next/
 coverage/
+.coverage
+.coverage.*
+htmlcov/
 cdk.out/
 
 /frontend/out/

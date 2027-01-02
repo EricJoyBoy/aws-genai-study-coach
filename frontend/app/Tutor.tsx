@@ -336,9 +336,11 @@ export function Tutor({ initial, from }: { initial?: string; from?: string }) {
               ? "guided practice"
               : "library"}
         </button>
-        <a className="link" href="#settings">
-          Tutor settings
-        </a>
+        {!state.demo && (
+          <a className="link" href="#settings">
+            Tutor settings
+          </a>
+        )}
       </div>
       <section className="panel pad stack compact">
         <h2>Ask about these sources</h2>

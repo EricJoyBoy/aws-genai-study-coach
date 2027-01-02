@@ -82,11 +82,25 @@ export default function App() {
   useStudyActivity(state, visit ? "library" : page, id);
   const inGuides = page === "guides";
   const inLessons = page === "lessons";
-  const tutorRoute = page === "tutor" ? route :
-    inGuides && origin.from?.startsWith("tutor") ? origin.from : undefined;
+  const tutorRoute =
+    page === "tutor"
+      ? route
+      : inGuides && origin.from?.startsWith("tutor")
+        ? origin.from
+        : undefined;
   const guidePhase = inGuides && id === "phase" ? Number(step) : 0;
-  const searchPage = guidePhase ? route : inGuides ? "guides" : inLessons ? "lessons" : "library";
-  const searchLabel = inGuides ? t.searchGuides : inLessons ? "Search lessons or skills" : t.search;
+  const searchPage = guidePhase
+    ? route
+    : inGuides
+      ? "guides"
+      : inLessons
+        ? "lessons"
+        : "library";
+  const searchLabel = inGuides
+    ? t.searchGuides
+    : inLessons
+      ? "Search lessons or skills"
+      : t.search;
   const search = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   function notify(msg: string) {
@@ -214,9 +228,11 @@ export default function App() {
     else notify("No questions are available for this selection.");
   }
   const active = state.history.find((s) => s.id === id);
-  const independent = page === "coach" && state.coach?.attempts.some(
-    a => a.id === id && a.kind === "check" && !a.ended
-  );
+  const independent =
+    page === "coach" &&
+    state.coach?.attempts.some(
+      (a) => a.id === id && a.kind === "check" && !a.ended,
+    );
   const sessionOrigin = page === "quiz" && !!id;
   const backPage =
     sessionOrigin && active
@@ -308,7 +324,13 @@ export default function App() {
                     key={key}
                     href={"#" + key}
                     aria-current={
-                      (inGuides || inLessons || page === "tutor" ? "library" : page === "coach" ? "quiz" : page) === key ? "page" : undefined
+                      (inGuides || inLessons || page === "tutor"
+                        ? "library"
+                        : page === "coach"
+                          ? "quiz"
+                          : page) === key
+                        ? "page"
+                        : undefined
                     }
                     onClick={() => setMenu(false)}
                   >
@@ -366,38 +388,55 @@ export default function App() {
             </button>
             <div className="heading">
               <h1>
-                {independent ? "Independent check" : inGuides || inLessons ? t.pages.library : t.pages[page] || t.pages.today}
+                {independent
+                  ? "Independent check"
+                  : inGuides || inLessons
+                    ? t.pages.library
+                    : t.pages[page] || t.pages.today}
               </h1>
               {page === "today" && <p>{today}</p>}
             </div>
-            {!independent && <label className="search">
-              <Search size={18} />
-              <input
-                ref={search}
-                type="search"
-                maxLength={250}
-                placeholder={searchLabel + "..."}
-                aria-label={searchLabel}
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  go(searchPage);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") go(searchPage);
-                }}
-              />
-              <kbd>⌘ K</kbd>
-            </label>}
+            {!independent && (
+              <label className="search">
+                <Search size={18} />
+                <input
+                  ref={search}
+                  type="search"
+                  maxLength={250}
+                  placeholder={searchLabel + "..."}
+                  aria-label={searchLabel}
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    go(searchPage);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") go(searchPage);
+                  }}
+                />
+                <kbd>⌘ K</kbd>
+              </label>
+            )}
           </header>
+          {state.demo && (
+            <p className="notice">
+              Demo · Synthetic notes · Temporary progress · Bedrock disabled
+            </p>
+          )}
           {state.error && page !== "settings" && (
             <a href="#settings" className="notice">
               {t.setupVault} <ArrowRight size={16} />
             </a>
           )}
-          {tutorRoute && <div hidden={page !== "tutor"}>
-            <Tutor key={tutorRoute} initial={tutorRoute.split("/")[1]} from={origin.from}/>
-          </div>}
+          {tutorRoute && (
+            <div hidden={page !== "tutor"}>
+              <Tutor
+                key={tutorRoute}
+                initial={tutorRoute.split("/")[1]}
+                from={origin.from}
+              />
+            </div>
+          )}
           {page === "tutor" ? null : page === "coach" && id ? (
             <Exercise key={id} id={id} />
           ) : page === "quiz" && active ? (

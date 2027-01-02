@@ -1,0 +1,41 @@
+{
+  "passes": 5,
+  "original": {
+    "answerable": 75,
+    "unsupported": 25,
+    "declined": 25,
+    "baseline": {
+      "recall@1": 0.0667,
+      "recall@3": 0.0667,
+      "mrr@3": 0.0667,
+      "p50_ms": 2.65,
+      "p95_ms": 7.61
+    },
+    "tutor": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "mrr@3": 1.0,
+      "p50_ms": 4.7,
+      "p95_ms": 6.96
+    }
+  },
+  "probes": {
+    "answerable": 25,
+    "unsupported": 0,
+    "declined": 0,
+    "baseline": {
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "mrr@3": 0.0,
+      "p50_ms": 5.47,
+      "p95_ms": 6.98
+    },
+    "tutor": {
+      "recall@1": 0.4,
+      "recall@3": 1.0,
+      "mrr@3": 0.7,
+      "p50_ms": 4.69,
+      "p95_ms": 5.94
+    }
+  }
+}

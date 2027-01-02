@@ -209,18 +209,20 @@ function PlanPanel() {
     }
     return { a, title, completed, Icon, label, run };
   });
-  const checks = (state.coach?.checks ?? []).filter(c => c.due);
-  const reserved = checks.filter(c=>!c.deferred && c.available).length * 2;
+  const checks = (state.coach?.checks ?? []).filter((c) => c.due);
+  const reserved = checks.filter((c) => !c.deferred && c.available).length * 2;
   let budget = minutes - reserved;
-  const visible = items.filter(item => {
+  const visible = items.filter((item) => {
     if (!reserved || item.a.skip || item.completed) return true;
     if (item.a.mins > budget) return false;
     budget -= item.a.mins;
     return true;
   });
-  const remaining = reserved + visible
-    .filter((i) => !i.a.skip && !i.completed)
-    .reduce((sum, i) => sum + i.a.mins, 0);
+  const remaining =
+    reserved +
+    visible
+      .filter((i) => !i.a.skip && !i.completed)
+      .reduce((sum, i) => sum + i.a.mins, 0);
   return (
     <section className="panel plan">
       <div className="section-title">
@@ -250,7 +252,9 @@ function PlanPanel() {
           </label>
         </div>
       </div>
-      {checks.map(c=><CheckRow key={c.id} check={c}/>)}
+      {checks.map((c) => (
+        <CheckRow key={c.id} check={c} />
+      ))}
       {visible.map(({ a, title, Icon, label, run, completed }, i) => (
         <div className={"activity " + (a.skip ? "deferred" : "")} key={i}>
           <button
@@ -293,8 +297,15 @@ function PlanPanel() {
           )}
         </div>
       ))}
-      {visible.length < items.length && <p className="quiet pb-3">{items.length - visible.length} more activities outside this budget. Increase your time to include them.</p>}
-      {!activities.length && !checks.length && <p className="quiet">{t.noActivities}</p>}
+      {visible.length < items.length && (
+        <p className="quiet pb-3">
+          {items.length - visible.length} more activities outside this budget.
+          Increase your time to include them.
+        </p>
+      )}
+      {!activities.length && !checks.length && (
+        <p className="quiet">{t.noActivities}</p>
+      )}
       {items.some((i) => i.a.skip) && (
         <p className="quiet pb-3">
           {remaining} {t.remaining}

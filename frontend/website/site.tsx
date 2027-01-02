@@ -380,6 +380,9 @@ export function Site({ page }: { page: Page }) {
           <div className="stack">{page.content}</div>
           <footer>
             <span>Independent study project. Unaffiliated with Amazon Web Services.</span>
+            <a className="link" href="https://github.com/EricJoyBoy/aws-genai-study-coach/blob/main/content/LICENSE.md">
+              Original study material © EricJoyBoy · CC BY 4.0
+            </a>
             <a className="link" href={href("installation/")}>
               Get the offline app <Download size={15} />
             </a>

@@ -1,5 +1,14 @@
 # AWS GenAI Study Coach
 
+[![CI](https://github.com/EricJoyBoy/aws-genai-study-coach/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/EricJoyBoy/aws-genai-study-coach/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/EricJoyBoy/aws-genai-study-coach)](https://github.com/EricJoyBoy/aws-genai-study-coach/releases/latest)
+[![Software license](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Learning material license](https://img.shields.io/badge/content-CC%20BY%204.0-276749)](content/LICENSE.md)
+[![Python versions](https://img.shields.io/badge/Python-3.11%2B-3776ab)](#quick-start)
+[![CI minimum coverage](https://img.shields.io/badge/Python%20coverage%20gate-80%25-276749)](.github/workflows/ci.yml)
+[![Skills with practice](https://img.shields.io/badge/skills-98%2F98-6746c3)](MATRICE-AIP-C01.md)
+[![Questions and cards](https://img.shields.io/badge/questions%20%2F%20cards-115%20%2F%20115-6746c3)](content/questions.json)
+
 [**Study online**](https://ericjoyboy.github.io/aws-genai-study-coach/) · [AIP-C01 study path](https://ericjoyboy.github.io/aws-genai-study-coach/aip-c01/) · [Practice questions](https://ericjoyboy.github.io/aws-genai-study-coach/practice-questions/) · [Flashcards](https://ericjoyboy.github.io/aws-genai-study-coach/flashcards/)
 
 Prepare for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam with **115 scenario questions and 115 flashcards** covering all **98 exam skills**. Study Coach runs locally and works offline after setup.
@@ -16,6 +25,8 @@ The English study library includes **8 lessons and 58 guides**. You can search t
 
 *The Today dashboard with the optional reference vault connected. Select the screenshot to view it at full resolution.*
 
+[Watch the 67-second demo](https://github.com/EricJoyBoy/aws-genai-study-coach/releases/download/v0.1.0/Study-Coach-demo.mp4) · [Try the demo profile](docs/user-guide/demo.md) · [Architecture](ARCHITECTURE.md) · [Tutor benchmarks](docs/evaluation/RESULTS.md) · [Contributing](CONTRIBUTING.md)
+
 ## Quick start
 
 On macOS or Linux, install Python 3.11 or later with `venv` and SQLite FTS5, Node.js 20.9 or later, and npm. The first run needs an internet connection to install dependencies.
@@ -29,6 +40,10 @@ cd aws-genai-study-coach
 Open [Study Coach](http://127.0.0.1:8765) in your browser. Press **Ctrl+C** in the terminal to stop the server. Run `./start.sh` again to start it. The launcher reuses the installed dependencies and the compiled interface when they are up to date.
 
 To choose a Python interpreter for the initial setup, run `PYTHON=python3.13 ./start.sh`.
+
+For a disposable session, run `./start.sh --demo` and open [the demo on port 8766](http://127.0.0.1:8766). It uses a synthetic note, temporary progress and no cloud inference.
+
+If you prefer containers, use `docker compose up --build --wait` and open [port 8765](http://127.0.0.1:8765). Choose one launcher at a time for that port. Docker uses a separate volume. [Docker setup and backup instructions](docs/development/docker.md)
 
 ## Your first 20 minutes
 
@@ -51,6 +66,8 @@ The [practice bank](content/questions.json) contains **115 questions and 115 fla
 - **Statistics → Exam skills** distinguishes skills in the catalog, skills currently available for practice and skills you have attempted.
 
 Coverage means that each skill has at least one question. It does not predict an exam score. Compare the [coverage matrix](MATRICE-AIP-C01.md) with the [AWS exam guide](https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html).
+
+Of the 98 skills, 82 have one scenario, 15 have two, and one has three. [Suggest a missing scenario or flag a question](https://github.com/EricJoyBoy/aws-genai-study-coach/issues/new/choose).
 
 <a name="studiare-nella-libreria"></a>
 
@@ -100,6 +117,8 @@ Open **Library → Source tutor** or select **Ask about these sources** after re
 Select up to 12 sources. If you select one note, you can narrow the search to one section. **Preview sources** searches locally and returns up to three passages. Open a citation to inspect the relevant line or guide. Bundled lessons and guide summaries are searchable without a vault.
 
 ### Optional Amazon Bedrock answers
+
+Review the [minimum permissions for direct model invocation](docs/development/bedrock.md) and [security boundaries](SECURITY.md) before enabling cloud features.
 
 Bedrock is off whenever the server starts. To enable it, first run Study Coach once, then install the optional SDK from the project root.
 
@@ -171,6 +190,12 @@ ALL_NOTES=1 npm --prefix frontend run test:browser
 ```
 
 The tutor evaluation reports where the expected passages ranked. The full reader test checks 360 code blocks and 1,184 internal links across all 105 notes and lessons.
+
+## Project documentation and licenses
+
+[Documentation index](docs/README.md) · [Contributor guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Private vulnerability reporting](SECURITY.md)
+
+The original software and technical documentation use the [MIT license](LICENSE). Original learning materials use [CC BY 4.0](content/LICENSE.md). External references, user notes and third-party assets retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Sources and acknowledgments
 

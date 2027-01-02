@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement to a study session.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to learn or do?
+      description: Describe one concrete example and your current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would improve the experience?
+      description: Include any offline, accessibility, privacy or cost considerations.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would you check the result?
+    validations:
+      required: true

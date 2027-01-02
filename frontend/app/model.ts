@@ -107,6 +107,7 @@ export type CoachCheck = {
   attempt: string | null;
 };
 export type State = {
+  demo?: boolean;
   coach?: {
     lessons: { id: string; title: string; skill: string }[];
     attempts: CoachAttempt[];

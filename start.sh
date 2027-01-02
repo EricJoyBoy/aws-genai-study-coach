@@ -9,14 +9,17 @@ fail() {
 }
 
 force=0
+demo=0
 case "$*" in
   "") ;;
   --rebuild) force=1 ;;
+  --demo) demo=1 ;;
   -h|--help)
-    echo "Uso: ./start.sh [--rebuild]"
-    echo "Con --rebuild ricompila il frontend anche se le sorgenti sono invariate."
+    echo "Usage: ./start.sh [--rebuild | --demo]"
+    echo "  --rebuild  Rebuild the frontend even when sources are unchanged."
+    echo "  --demo     Use a temporary profile and synthetic notes with cloud requests disabled."
     exit 0 ;;
-  *) fail "Usa ./start.sh oppure ./start.sh --rebuild." ;;
+  *) fail "Run ./start.sh --help for available options." ;;
 esac
 
 export NEXT_TELEMETRY_DISABLED=1
@@ -94,5 +97,8 @@ if [[ "$force" == 1 || ! -f frontend/out/index.html || ! -d frontend/out/_next/s
   ui_hash > "$build_stamp"
 fi
 
-echo "Study Coach su http://127.0.0.1:8765 — premi Ctrl+C per fermarlo."
+if [[ "$demo" == 1 ]]; then
+  exec "$python_bin" -m backend.demo
+fi
+echo "Study Coach at http://127.0.0.1:8765 — press Ctrl+C to stop."
 exec "$python_bin" -m uvicorn backend.main:app --host 127.0.0.1 --port 8765

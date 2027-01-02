@@ -30,7 +30,8 @@ type Origin = {
 };
 type Entry = { origin: Origin; visit?: Visit };
 const searchable = (path: string) =>
-  ["library", "lessons", "guides"].includes(path) || path.startsWith("guides/phase/");
+  ["library", "lessons", "guides"].includes(path) ||
+  path.startsWith("guides/phase/");
 
 // Keep in-progress choices with the browser entry, never in the progress database.
 export function useEntryState<T>(key: string, initial: T) {

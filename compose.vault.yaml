@@ -1,0 +1,9 @@
+services:
+  coach:
+    volumes:
+      - type: bind
+        source: ${STUDY_COACH_VAULT:?Set STUDY_COACH_VAULT to the absolute path of your Markdown directory}
+        target: /vault
+        read_only: true
+        bind:
+          create_host_path: false

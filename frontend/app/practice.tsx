@@ -401,7 +401,7 @@ export function Run({
               </p>
             ))}
             <References q={q} />
-            <FollowUp origin={s.id} question={q}/>
+            <FollowUp origin={s.id} question={q} />
           </div>
         )}
       </section>
